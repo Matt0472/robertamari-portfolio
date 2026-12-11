@@ -1,6 +1,6 @@
 ---
 /*
- * The book, as a chapter: the real book in hand at the centre, lit from behind like its lantern,
+ * The book, as a chapter: a photo of the real book at the centre, lit from behind like its lantern,
  * with the story on one side and its characters on the other; then where to buy it, and the
  * four values that keep the lantern lit, glowing one by one like LUCE in the opening (DES-08).
  */
@@ -124,7 +124,7 @@ const hasSide = characters.length > 0 || origin.length > 0;
                 ))}
               </ul>
             )}
-            {book.purchase_note && <p class="buy__note">{book.purchase_note}</p>}
+            {book.purchase_note && <p class="buy__note" set:html={emphasize(book.purchase_note)} />}
           </div>
         </div>
       )
@@ -183,7 +183,7 @@ const hasSide = characters.length > 0 || origin.length > 0;
     line-height: var(--leading-snug);
   }
 
-  /* The book in hand, lit from behind */
+  /* The real book, lit from behind */
   .book__visual {
     grid-area: visual;
     position: relative;
@@ -336,6 +336,12 @@ const hasSide = characters.length > 0 || origin.length > 0;
     font-size: var(--text-lg);
     font-style: italic;
     line-height: var(--leading-snug);
+  }
+
+  /* Words marked with *…* in the CMS: colour and weight set them apart in a note already in italic */
+  .buy__note :global(em) {
+    color: var(--mark);
+    font-weight: var(--weight-medium);
   }
 
   /* ---- the four values: a lantern panel, each value a light that comes on ---- */

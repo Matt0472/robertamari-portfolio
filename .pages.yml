@@ -157,7 +157,7 @@ content:
             component: link
             list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
             description: "Un pulsante per ogni negozio, dentro la finestrella ad arco. Il primo è quello più in evidenza, ed è anche il link che Google collega al libro; gli altri sono più discreti. Ogni pulsante si apre in una nuova scheda e compare solo se ha sia il testo sia l'indirizzo. Se non ci sono pulsanti né nota, la finestrella non compare"
-          - { name: purchase_note, label: Nota sotto i pulsanti, type: string, description: "Una riga in corsivo sotto i pulsanti d'acquisto, es. per dire che il libro si trova anche in libreria. Compare anche senza pulsanti. Se è vuota non compare" }
+          - { name: purchase_note, label: Nota sotto i pulsanti, type: text, description: "Qualche riga in corsivo sotto i pulsanti d'acquisto, es. per invitare a comprare il libro in libreria. Le parole tra due asterischi, es. «la tua *libreria di fiducia*», compaiono colorate e più marcate. Compare anche senza pulsanti. Se è vuota non compare" }
           - { name: values_title, label: Titolo dei valori, type: string, description: "Es. «I quattro valori che tengono accesa la *lanterna*». Una parola tra due asterischi compare in corsivo colorato" }
           - name: values
             label: I valori
@@ -187,9 +187,9 @@ content:
             fields:
               - { name: title, label: Titolo, type: string, description: "Il nome del materiale, es. «La mindfulness della lanterna». Senza titolo il materiale non compare" }
               - { name: text, label: Testo, type: text, description: "Una o due frasi su che cosa c'è dentro, es. «Un piccolo rito della buonanotte in quattro passi». Se è vuoto non compare" }
-              - { name: file, label: File PDF, type: file, options: { media: downloads }, description: "Il PDF che si scarica con il pulsante: caricalo da qui. Per metterne una versione nuova, carica il file nuovo e sceglilo qui. Sopra il pulsante il sito scrive da solo il tipo e il peso del file, es. «PDF · 267 KB»: non serve scriverli nel testo. Senza file, o se il file non c'è più, il materiale non compare" }
+              - { name: file, label: File PDF, type: file, options: { media: downloads }, description: "Il PDF che si scarica con il pulsante: caricalo da qui. Per metterne una versione nuova, carica il file nuovo e sceglilo qui. Sopra il pulsante il sito scrive da solo il tipo e il peso del file, es. «PDF · 267 KB»: non serve scriverli nel testo. Se cambi il PDF, controlla che titolo, testo e anteprima parlino ancora di quello nuovo. Senza file, o se il file non c'è più, il materiale non compare" }
               - { name: preview, label: Anteprima, type: image, description: "Facoltativa: un'immagine della prima pagina del PDF, così si vede com'è prima di scaricarlo. Compare come un foglio appoggiato sul tavolo, un po' inclinato, con un secondo foglio bianco sotto. Il riquadro ha le proporzioni di un foglio A4 verticale: un'immagine di altre proporzioni viene tagliata ai bordi. Serve anche la descrizione qui sotto: senza, l'anteprima non compare. Se è vuota, o senza descrizione, al suo posto compare un foglio bianco con il disegno di un documento" }
-              - { name: preview_alt, label: Descrizione dell'anteprima, type: text, description: "Cosa si vede nell'anteprima, in una frase, per chi non vede, es. «La prima pagina della scheda: un rito della buonanotte in quattro passi». Senza descrizione l'anteprima non compare. Se cambi l'anteprima, aggiorna anche questa" }
+              - { name: preview_alt, label: Descrizione dell'anteprima, type: text, description: "Cosa si vede nell'anteprima, in una frase, per chi non vede, es. «La prima pagina: un rito della buonanotte in quattro passi». Senza descrizione l'anteprima non compare. Se cambi l'anteprima, aggiorna anche questa" }
 
       - name: award
         label: "5 · Il premio"
@@ -225,7 +225,7 @@ content:
             label: Che cosa portano a casa i bambini
             component: titled_text
             list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-            description: "Un obiettivo per voce, con un titolo breve e una frase. Se la lista è vuota non compaiono"
+            description: "Un obiettivo per voce, con un titolo breve e una frase. Sugli schermi larghi stanno a due a due; se sono in numero dispari, l'ultimo occupa tutta la riga e chiude l'elenco. Se la lista è vuota non compaiono"
           - { name: audience_title, label: Titolo di «Per chi è», type: string, description: "Il titoletto in piccolo e maiuscolo nella scheda con il pulsante per contattarti, es. «Per chi è». Qui gli asterischi non cambiano l'aspetto: il titoletto compare tutto uguale" }
           - name: audience
             label: Per chi è

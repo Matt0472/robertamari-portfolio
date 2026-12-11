@@ -43,8 +43,8 @@ sta nell'agente `design-specialist`; i **valori** stanno in `src/styles/global.c
 
 - **DES-08** — **LUCE è il concetto e lo slogan di Roberta** e deve essere chiarissimo. È una
   **parola sola**, non un acronimo: la luce interiore che ognuno porta dentro, come la lanterna del
-  libro. Apre il sito accanto a Roberta, con la sua frase «Ognuno di noi ha dentro una lanterna
-  interiore. Basta ricordarsi di tenerla sempre accesa.». I **quattro valori** che tengono accesa la
+  libro. Apre il sito accanto a Roberta, con la sua frase «Dentro ognuno di noi c'è una luce, ed è nostra
+  responsabilità prendercene cura per farla splendere.» (riformulata dall'utente l'11 dic 2026). I **quattro valori** che tengono accesa la
   lanterna sono gratitudine, gentilezza, amore per sé stessi e rispetto (per sé stessi, per gli altri
   e per tutto ciò che ci circonda). Slogan, frase e valori sono testi del CMS (`CMS-01`). Decisione
   dell'utente, 23 nov 2026.

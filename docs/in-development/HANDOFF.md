@@ -1,6 +1,6 @@
 # Handoff — sito di Roberta Mari
 
-Aggiornato: 24 nov 2026.
+Aggiornato: 12 dic 2026.
 
 ## Obiettivo
 
@@ -25,12 +25,16 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - titoli che compaiono parola per parola (`src/components/Heading.astro`);
   - linee del marchio (`src/components/Mark.astro`);
   - Lenis (`window.lenis`), spento con «riduci movimento».
-- **Corsivo nei titoli**: Roberta lo segna con `*parola*`; lo trasforma `src/lib/emphasis.ts`, solo
-  sui 20 campi titolo elencati nelle descrizioni di `.pages.yml`.
+- **Parole in evidenza**: Roberta le segna con `*parola*`; le trasforma `src/lib/emphasis.ts`, solo
+  sui campi titolo elencati nelle descrizioni di `.pages.yml` (corsivo colorato) e sulla nota
+  d'acquisto del libro (colore e peso, perché la nota è già in corsivo).
 - **Foto vere** prese dai post Instagram di Roberta, senza bambini, ritagliate e ripulite dai
   metadati, in `src/assets/images/`. Originali scaricati in `materiali/instagram/` (gitignored).
-  - In «Chi sono» c'è `roberta-sorriso.jpg`, una copertina di video da 720 px con un alone bianco:
-    è la foto più debole. Ritagliata per togliere un numero civico.
+  - In «Chi sono» c'è `roberta-primo-piano.jpg` (1175×1599, dicembre 2026). La vecchia
+    `roberta-sorriso.jpg` (copertina di video da 720 px) resta nella libreria media apposta, non
+    usata.
+  - Nel libro c'è `libro-in-libreria.jpg`: arriva da WhatsApp, solo 600×800, un po' morbida sugli
+    schermi retina. `libro-in-mano.jpg` resta perché la usa la sezione Instagram.
   - `cornaredo-locandina.jpg` è ritagliata per togliere la metà con l'evento di Halloween, che
     non era di Roberta.
 - **Immagine social** 1200×630: `src/assets/images/social.jpg`.
@@ -40,16 +44,19 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **Risorse gratuite** (`src/components/sections/Resources.astro`, tra libro e premio):
   - download libero, nessun dato raccolto;
   - PDF in `public/risorse/` tramite il media `downloads` di Pages CMS;
-  - primo materiale: «La mindfulness della lanterna». Il sorgente HTML e le anteprime sono in
-    `materiali/risorse/`, rigenerabili con Chrome headless;
+  - «La mindfulness della lanterna»: sorgente HTML e anteprime in `materiali/risorse/`,
+    rigenerabili con Chrome headless;
+  - «Le schede della lanterna» (`schede-della-lanterna.pdf`): 22 esercizi a fumetti con Belgiorno e
+    Stellafiore da colorare, più un foglio di lanterne da ritagliare. Sorgente in
+    `materiali/risorse/esercizi/`: i testi stanno in `genera.py`, che con `modello.html` produce
+    `esercizi-della-lanterna.html`, stampato in PDF con Chrome headless;
   - i metadati del PDF sono corretti con PDFKit (autrice Roberta Mari).
-- **Scheda da colorare di Belgiorno e Stellafiore: in pausa** per scelta dell'utente.
-  - Il PDF del libro in `materiali/libro/` è una **versione errata** (parole dell'utente), e le sue
-    immagini sono solo 448×640 px.
-  - I contorni di prova sono in `materiali/risorse/colorare/` (Belgiorno quasi usabile, Stellafiore
-    debole).
-  - Si riprende con la versione giusta del libro o, meglio, con i file originali dei disegni, al
-    tratto se esistono (`MEDIA-10`).
+- **Figure da colorare di Belgiorno e Stellafiore** (11 dic 2026): fatte con l'AI partendo dalle
+  tavole vere del libro (pp. 19 e 45), con `scripts/generate-colouring-page.mjs`, unica eccezione ammessa
+  (`MEDIA-10`). L'utente le ha scelte confrontandole con quelle fatte da sola descrizione.
+  - Le immagini generate sono in `materiali/immagini-ai/`; le figure pronte per le schede (linee
+    color corteccia su fondo trasparente) in `materiali/risorse/esercizi/img/`.
+  - La chiave è nel `.env` (escluso da git); la fatturazione di Google è attiva.
 - **Verifiche passate**: `npm run build`, `npm run check` (0 errori) e `npm run check:cms`; il
   worker è provato con `npm run preview:worker`, con tutti gli esiti.
 - **Revisioni** di accessibilità, codice e CMS fatte sul restyling; tutte le correzioni applicate.
@@ -68,28 +75,38 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - Riquadri Instagram: quadrati (oggi, testa tagliata nella foto al mare) o 3:4.
 - Il titolo e il pulsante della sezione Instagram dicono entrambi «Seguimi su Instagram».
 - Nome e visibilità del repository GitHub; dominio (ipotesi `robertamari.it`).
+- L'anteprima GitHub Pages vive in una sottocartella, dove `robots.txt` non vale: le pagine restano
+  `noindex`, ma i PDF e le immagini possono finire nei motori di ricerca. Da decidere: accettarlo,
+  repository privato con anteprima su Cloudflare, o niente `risorse/` nell'anteprima.
 
 ## Dati da Roberta
 
-- **Foto originali** in alta risoluzione: soprattutto un ritratto per «Chi sono», poi la
-  premiazione sul palco. Quelle di Instagram dei video sono a 720 px.
+- **Foto originali** in alta risoluzione: la premiazione sul palco e l'originale della foto del
+  libro in libreria (oggi 600 px). Quelle di Instagram dei video sono a 720 px.
 - **File originale del logo** «Radici e Orizzonti».
-- **Date e ordine delle tappe** del percorso; università della laurea; ente del master.
+- **Date e ordine delle tappe** del percorso; università della laurea; ente del master; ente e
+  anno del corso di organizzazione eventi; ente della scuola di coaching.
 - **Dettagli del laboratorio**, oggi ipotizzati (durata, gruppo, materiali, costo).
 - **Bozze nostre da confermare**:
   - i titoletti;
   - il testo dei contatti e di Instagram;
   - la scheda nell'apertura;
   - i testi dei quattro valori;
-  - la frase sul centro diurno;
   - i testi di «Risorse gratuite» (titolo, testo, descrizione del PDF, testo del pulsante) e il PDF
     «La mindfulness della lanterna», approvato dall'utente per ora;
-  - la nota sotto i pulsanti d'acquisto del libro (`book.purchase_note`): «Oppure chiedilo nella
-    tua libreria di fiducia.».
+  - titolo, testo e descrizione dell'anteprima de «Le schede della lanterna», e i testi delle
+    schede: esercizi approvati dall'utente, da far vedere a Roberta;
+  - i testi riscritti a dicembre su indicazione dell'utente, da far rileggere a Roberta: la
+    biografia e le tappe di «Chi sono» (Romagna, scuola statale, corso di organizzazione eventi,
+    scuola di coaching), sottotitolo, personaggi, valori, origine e nota d'acquisto del libro, il
+    testo del premio, il laboratorio (maschere e marionette, quinto obiettivo «I quattro valori
+    della lanterna»), la frase dell'apertura (`DES-08`).
 - **Eventi** (confermati dall'utente):
   - Bologna, 13 e 15 ottobre;
   - Cornaredo, 31 ottobre, con Roberta;
-  - Chieri, 7 novembre, e BREMA, 14 novembre: organizzati da altri, senza Roberta;
+  - Chieri, 7 novembre, e BREMA, 14 novembre: tolti l'11 dicembre, perché poi non si sono fatti;
+  - Cattolica, 16 dicembre, alla serra di piazza del Mercato comunale: da confermare con Roberta,
+    con l'indirizzo e un testo diverso da quello di Cornaredo (oggi quasi uguale);
   - Lanternata: 7-8, 14-15 e 21 novembre;
   - premiazione, 21 novembre.
 
@@ -157,14 +174,15 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
    - `.header__contact` in `Header.astro` può usare la nuova classe `.button--large`;
    - con 3 risorse a 1024 px la terza resta sola su una nuova riga;
    - la regola `CMS-17` sui file scaricabili in `public/risorse/` va proposta all'utente.
-4. `/audit` completo come quality gate, compreso il `performance-specialist`: Newsreader pesa circa
-   280 KB tra regular e italic, e `backdrop-filter` va valutato.
+4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
+   960 e 1250 px, nota d'acquisto, schede delle risorse affiancate, Event JSON-LD, caratteri
+   Newsreader senza asse ottico (−153 KB), AVIF per apertura e «Chi sono».
 5. Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`), al posto dell'anteprima GitHub Pages.
 6. Manuale per Roberta (`CMS-12`). Sezioni da scrivere:
    - Instagram;
    - foto, copertina, ISBN ed editore del libro, e la finestrella d'acquisto (pulsanti e nota);
    - «La tua parola» (LUCE);
-   - gli asterischi nei titoli;
+   - gli asterischi nei titoli e nella nota d'acquisto;
    - una foto senza descrizione non compare;
    - 404, privacy e scheda dell'apertura;
    - «Risorse gratuite»: caricare un PDF, sostituirlo con una versione nuova, togliere un
@@ -176,4 +194,9 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - Dominio, Email Routing e binding `send_email`, chiavi Turnstile. `TURNSTILE_SECRET` e
   `PUBLIC_TURNSTILE_SITE_KEY` vanno impostate insieme: se c'è solo il segreto, ogni invio fallisce.
 - `PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`).
+- `wrangler.jsonc` senza `routes` pubblica anche su `*.workers.dev`, con il build indicizzabile:
+  dichiarare il dominio in `routes` con `custom_domain: true`, oppure `workers_dev: false` e
+  `preview_urls: false` (`SEO-10`).
+- Turnstile: caricare `api.js` solo quando il modulo si avvicina (`PERF-08`) e usare la misura
+  `compact` sotto i 300 px, perché il widget normale esce dal modulo a 320 px (`RESP-02`).
 - `/audit` senza bloccanti di accessibilità (`A11Y-01`).

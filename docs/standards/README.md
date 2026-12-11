@@ -44,7 +44,8 @@ nel codice li cita**. Quando una lezione dell'handoff diventa una regola stabile
 - **Solo la produzione sul dominio definitivo è indicizzabile** (`SEO-10`).
 - **WCAG 2.2 AA è bloccante** per il lancio (`A11Y-01`).
 - **Niente volti di bambini senza consenso scritto, niente immagini AI di Roberta, dei bambini o del
-  libro** (`MEDIA-02`, `MEDIA-03`).
+  libro**, salvo le figure da colorare ricavate dalle tavole vere (`MEDIA-02`, `MEDIA-03`,
+  `MEDIA-10`).
 - **Il sito non copia stile e forme di lanternata.it e campodizucchemilano.it** (`DES-02`).
 - **Le decisioni già prese non si ripropongono** (`DES-10`).
 

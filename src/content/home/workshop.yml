@@ -2,8 +2,9 @@ label: Il laboratorio
 title: Lettura animata e laboratorio delle *lanterne*
 intro: >-
   Un incontro per bambini dai 3 ai 10 anni che unisce ascolto, emozioni e manualità.
-  Partiamo dalla storia di Belgiorno e Stellafiore, ne parliamo insieme e poi ognuno
-  costruisce la propria lanterna da portare a casa.
+  Partiamo dalla lettura animata della storia di Belgiorno e Stellafiore, poi ne
+  riprendiamo insieme i temi, in un momento in cui ogni bambino può dire la sua.
+  Per finire, ognuno crea la propria lanterna da portare a casa.
 audience_title: Per chi è
 audience:
   - title: Scuola dell'infanzia
@@ -22,7 +23,7 @@ steps:
   - title: Accoglienza
     text: Ci sediamo in cerchio, ci presentiamo e prepariamo l'ascolto con un piccolo gioco di respiro.
   - title: Lettura animata
-    text: La storia prende vita con la voce, i gesti, i suoni e qualche oggetto del bosco.
+    text: La storia prende vita con la voce e con le maschere o le marionette da dito di Belgiorno e Stellafiore.
   - title: Parliamo di emozioni
     text: Che cos'è la paura? Che cosa ci fa sentire al sicuro? Ognuno trova le sue parole, senza giudizio.
   - title: Costruiamo la lanterna
@@ -37,6 +38,8 @@ goals:
     text: Ritagliare, incollare, decorare. Ogni lanterna è diversa, come chi l'ha costruita.
   - title: Amicizia e fiducia
     text: Come Belgiorno e Stellafiore, si scopre il valore di avere qualcuno accanto.
+  - title: I quattro valori della lanterna
+    text: La consapevolezza di quanto sia importante essere grati, essere gentili, amarsi e rispettarsi.
 details_title: Informazioni pratiche
 details:
   - label: Durata

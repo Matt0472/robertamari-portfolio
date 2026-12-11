@@ -386,6 +386,11 @@ const gallery = workshop.gallery.flatMap((item) => {
       column-gap: var(--space-2xl);
     }
 
+    /* With an odd count the last goal closes the list across both columns, not alone in one */
+    .goal:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .sheet {
       padding: var(--space-2xl) var(--space-xl);
     }

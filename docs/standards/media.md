@@ -6,15 +6,21 @@ regole.
 ## Fonti e fiducia
 
 - **MEDIA-01** — **Budget zero**: nessun asset a pagamento. Si usano le foto di Roberta, i materiali
-  dell'editore e, solo per texture neutre, stock con licenza libera commerciale.
+  dell'editore e, solo per texture neutre, stock con licenza libera commerciale. Unica eccezione: le
+  generazioni di `MEDIA-10`, decise e pagate dall'utente.
 - **MEDIA-10** — Le **illustrazioni del libro** (Belgiorno, Stellafiore, il bosco) sono di Roberta e
   dell'utente, che le hanno date all'editore. Si possono usare per materiali gratuiti legati al
   libro (per esempio una scheda da colorare), **partendo dai loro file originali o dal PDF del
-  libro**: mai ridisegnate, imitate o generate con l'AI (`MEDIA-02`). Precisazione dell'utente,
-  24 nov 2026.
+  libro**. Precisazione dell'utente, 24 nov 2026.
+  - **Unica eccezione all'AI**: la versione da colorare di un personaggio per le schede gratuite si
+    può generare con l'AI (`scripts/generate-colouring-page.mjs`) **solo dando al modello la tavola vera del
+    libro** (`--from`), che la ritrae fedele nella stessa posa. Mai personaggi generati da una
+    descrizione, mai pose o scene nuove. Ogni immagine si mostra all'utente prima di usarla
+    (`MEDIA-04`). Decisione dell'utente dopo la prova di confronto, 11 dic 2026.
 - **MEDIA-02** — **Nessuna immagine generata con l'AI che mostri Roberta, i bambini, i laboratori o il
   libro**, e nessuna imitazione delle illustrazioni del libro: il sito presenta una persona reale e un
-  lavoro reale, e le illustrazioni si usano solo dai file originali (`MEDIA-10`). La verità la danno
+  lavoro reale, e le illustrazioni si usano solo dai file originali, con l'unica eccezione delle
+  figure da colorare fatte partendo dalle tavole (`MEDIA-10`). La verità la danno
   solo le foto vere.
 - **MEDIA-03** — **Bambini**: una foto in cui un bambino è riconoscibile si pubblica solo con il
   **consenso scritto** dei genitori (o della scuola che lo raccoglie). In assenza, mani, lanterne,
