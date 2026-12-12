@@ -5,9 +5,9 @@ Aggiornato: 12 dic 2026.
 ## Obiettivo
 
 Sito-portfolio a **pagina unica** di Roberta Mari (`DES-05`): prima Roberta, poi il libro, le
-risorse gratuite e il premio, poi il laboratorio, poi gli eventi, poi Instagram, e in chiusura il
-modulo di contatto (solo
-modulo ed email, niente telefono né WhatsApp). LUCE è il concetto e lo slogan centrale (`DES-08`).
+risorse gratuite e il premio, poi il laboratorio e la collaborazione con Ideando, poi gli eventi,
+poi Instagram, e in chiusura il modulo di contatto (solo modulo ed email, niente telefono né
+WhatsApp). LUCE è il concetto e lo slogan centrale (`DES-08`).
 Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferimento Canopy
 (`DES-03`).
 
@@ -51,6 +51,30 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
     `materiali/risorse/esercizi/`: i testi stanno in `genera.py`, che con `modello.html` produce
     `esercizi-della-lanterna.html`, stampato in PDF con Chrome headless;
   - i metadati del PDF sono corretti con PDFKit (autrice Roberta Mari).
+- **Collaborazione con Ideando** (12 dic 2026), tra il laboratorio e gli eventi, fuori dal menu:
+  Silvia Mannu ha creato a mano marionette, maschere, segnalibri, braccialetti, collane, un gioco
+  del tris e confezioni regalo ispirati al libro.
+  - Modello dei contenuti pronto: collezione `collaboration` in `src/content.config.ts`, contenuti
+    in `src/content/home/collaboration.yml`, voce «7 · Collaborazione» in `.pages.yml` (le voci
+    dopo sono rinumerate fino a «10 · Contatti»).
+  - Campi: etichetta, titolo, testo, pulsante (`link_label` + `partner_link`), logo con
+    descrizione, `photos` per il carosello, ognuna con la sua descrizione.
+  - Componente `src/components/sections/Collaboration.astro`: logo piccolo, pulsante «Segui
+    @ideando.labart» e carosello a scorrimento con due frecce, senza movimento automatico.
+  - Immagini in `src/assets/images/`: 12 foto `ideando-*.jpg` e `ideando-logo.jpg`, dalle foto
+    WhatsApp che l'utente ha ricevuto da Silvia, ritagliate e senza metadati. Il logo è tagliato
+    sopra email e telefono. Silvia ha dato il consenso a pubblicarli (confermato dall'utente il
+    12 dic 2026). Foto, logo e carosello a tutta larghezza approvati dall'utente; il pulsante
+    «Segui» è pieno come gli altri, su sua richiesta.
+- **Pulsanti Instagram**: il nome del profilo sta dentro il pulsante, «Segui @profilo», mai come
+  testo accanto. Vale per la sezione Instagram (`button_label`) e per Ideando (`link_label`).
+- **Scala dei fondi** (12 dic 2026, approvata dall'utente): una sola scala dall'alba al piede, un
+  passo uguale per ogni sezione, divisa in `oklab` tra mattino e crepuscolo (`DES-09`, token
+  `--tint-*` in `global.css`). Il crema scuro di `DES-03` non è più usato da nessun fondo: toglierlo
+  dalla palette è da chiedere all'utente.
+- **Menu che si accende**: la voce della sezione in vista diventa scura con un piccolo sole sotto
+  (`aria-current`); risorse e premio accendono «Il libro», Ideando «Il laboratorio».
+- **Piede**: in basso «© Roberta Mari» a sinistra, «Realizzato con ♥» al centro, privacy a destra.
 - **Figure da colorare di Belgiorno e Stellafiore** (11 dic 2026): fatte con l'AI partendo dalle
   tavole vere del libro (pp. 19 e 45), con `scripts/generate-colouring-page.mjs`, unica eccezione ammessa
   (`MEDIA-10`). L'utente le ha scelte confrontandole con quelle fatte da sola descrizione.
@@ -65,19 +89,17 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **Anteprima su GitHub Pages**: `https://matt0472.github.io/robertamari-portfolio/`, con il
   workflow `.github/workflows/pages.yml` a ogni push su `main`.
   - È statica e senza worker: il modulo dice che l'invio non è ancora attivo e propone l'email.
-  - Resta sempre `noindex`.
+  - Le pagine restano `noindex`. PDF e immagini invece possono finire su Google, perché in una
+    sottocartella `robots.txt` non vale: all'utente va bene (12 dic 2026), sono materiali gratuiti.
   - Il sito vive nella sottocartella grazie a `BASE_PATH` e `withBase()` (`CODE-13`).
-  - Cloudflare, con il worker, il dominio ed Email Routing, arriva dopo, per scelta dell'utente.
+  - L'account Cloudflare dell'utente è a disposizione: con il worker, il dominio ed Email Routing
+    prenderà il posto di questa anteprima.
 
 ## In attesa dell'utente
 
 - Giudizio sul restyling, e approvazione dei caratteri (`DES-03`).
 - Riquadri Instagram: quadrati (oggi, testa tagliata nella foto al mare) o 3:4.
-- Il titolo e il pulsante della sezione Instagram dicono entrambi «Seguimi su Instagram».
 - Nome e visibilità del repository GitHub; dominio (ipotesi `robertamari.it`).
-- L'anteprima GitHub Pages vive in una sottocartella, dove `robots.txt` non vale: le pagine restano
-  `noindex`, ma i PDF e le immagini possono finire nei motori di ricerca. Da decidere: accettarlo,
-  repository privato con anteprima su Cloudflare, o niente `risorse/` nell'anteprima.
 
 ## Dati da Roberta
 
@@ -86,10 +108,14 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **File originale del logo** «Radici e Orizzonti».
 - **Date e ordine delle tappe** del percorso; università della laurea; ente del master; ente e
   anno del corso di organizzazione eventi; ente della scuola di coaching.
-- **Dettagli del laboratorio**, oggi ipotizzati (durata, gruppo, materiali, costo).
+- **Dettagli del laboratorio**, oggi ipotizzati (durata, materiali, costo). Il gruppo, fino a 50
+  bambini, l'ha deciso l'utente il 12 dic 2026.
 - **Bozze nostre da confermare**:
   - i titoletti;
-  - il testo dei contatti e di Instagram;
+  - il testo dei contatti e di Instagram, compreso il pulsante «Segui @piccolicuoriconsapevoli»;
+  - «Collaborazioni» con Ideando: etichetta, titolo, testo e testo del pulsante («Segui
+    @ideando.labart»), e le descrizioni del logo e delle 12 foto del carosello; l'invito finale a
+    scrivere a Silvia su Instagram l'ha chiesto l'utente;
   - la scheda nell'apertura;
   - i testi dei quattro valori;
   - i testi di «Risorse gratuite» (titolo, testo, descrizione del PDF, testo del pulsante) e il PDF
@@ -122,6 +148,13 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - Collana: «Nuove Voci – Fabulae»;
   - Età di lettura: «Dai 3 anni»;
   - Formati: «Libro cartaceo ed eBook».
+
+## Tolto dal laboratorio
+
+- **La nota finale del laboratorio** (`workshop.note`), tolta con il suo campo su richiesta esplicita
+  dell'utente (12 dic 2026), non persa per errore. Il testo era: «È perfetto in autunno e in
+  inverno, ma si adatta a ogni periodo dell'anno e a esigenze particolari. Scrivimi e lo
+  costruiamo insieme.»
 
 ## Cosa ha funzionato
 
@@ -173,13 +206,27 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
    - ~~editore letto dall'etichetta «Editore»~~: risolto, ora è il campo `book.publisher`;
    - `.header__contact` in `Header.astro` può usare la nuova classe `.button--large`;
    - con 3 risorse a 1024 px la terza resta sola su una nuova riga;
-   - la regola `CMS-17` sui file scaricabili in `public/risorse/` va proposta all'utente.
+   - la regola `CMS-17` sui file scaricabili in `public/risorse/` va proposta all'utente;
+   - il sole della voce di menu accesa (`--sun` in `Header.astro`) copia la misura del puntino di
+     `.tag--lit` in `global.css`: farne un token unico;
+   - sul telefono il «Contattami» fluttuante può coprire le frecce del carosello di Ideando in certi
+     punti dello scorrimento (al tocco; la tastiera è a posto), con il `responsive-specialist`.
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
-   960 e 1250 px, nota d'acquisto, schede delle risorse affiancate, Event JSON-LD, caratteri
+   960 e 1250 px, nota d'acquisto, Event JSON-LD, caratteri
    Newsreader senza asse ottico (−153 KB), AVIF per apertura e «Chi sono».
-5. Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`), al posto dell'anteprima GitHub Pages.
-6. Manuale per Roberta (`CMS-12`). Sezioni da scrivere:
-   - Instagram;
+5. Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`), al posto
+   dell'anteprima GitHub Pages. L'account c'è.
+6. Pages CMS: collegare `app.pagescms.org` al repository e dare accesso a Roberta. `.pages.yml` è
+   pronto e controllato da `npm run check:cms`. Ogni salvataggio di Roberta è un commit su `main`,
+   quindi una pubblicazione.
+7. Manuale per Roberta (`CMS-12`). Sezioni da scrivere:
+   - Instagram, con il pulsante «Segui» a cui il sito aggiunge il nome del profilo;
+   - Collaborazione (Ideando): testo, logo, foto del carosello; il pulsante (per un profilo
+     Instagram si scrive solo «Segui», il sito aggiunge il nome; per un altro sito il testo intero);
+     sul telefono le foto orizzontali vengono più basse; le frecce spariscono se le foto ci stanno
+     tutte;
+   - il menu in alto: la voce si accende da sola mentre si legge la sua sezione; Risorse gratuite e
+     Premio accendono «Il libro», Collaborazioni accende «Il laboratorio»;
    - foto, copertina, ISBN ed editore del libro, e la finestrella d'acquisto (pulsanti e nota);
    - «La tua parola» (LUCE);
    - gli asterischi nei titoli e nella nota d'acquisto;

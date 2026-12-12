@@ -29,6 +29,7 @@ const gallery = workshop.gallery.flatMap((item) => {
 <section
   id="laboratorio"
   class="section section--rise workshop"
+  data-nav="laboratorio"
   tabindex="-1"
   aria-labelledby={workshop.title ? 'workshop-title' : undefined}
 >
@@ -124,8 +125,6 @@ const gallery = workshop.gallery.flatMap((item) => {
           </div>
         )
       }
-
-      {workshop.note && <p class="sheet__note">{workshop.note}</p>}
 
       <a class="button sheet__action" href={withBase('/#contatti')}>
         {settings.contact_button}
@@ -347,17 +346,6 @@ const gallery = workshop.gallery.flatMap((item) => {
 
   .sheet__detail dd {
     color: var(--ink);
-  }
-
-  .sheet__note {
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--color-peach-light) 60%, transparent);
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-style: italic;
-    line-height: var(--leading-snug);
   }
 
   .sheet__action {

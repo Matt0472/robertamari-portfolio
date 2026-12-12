@@ -30,7 +30,7 @@ const education = about.education.filter((item) => item.title);
 const path = about.path.filter((step) => step.title || step.text);
 ---
 
-<section id="chi-sono" class="section about" tabindex="-1" aria-labelledby={about.title ? 'about-title' : undefined}>
+<section id="chi-sono" class="section about" data-nav="chi-sono" tabindex="-1" aria-labelledby={about.title ? 'about-title' : undefined}>
   <div class="container">
     <div class="about__intro">
       <div class="section-head about__head">

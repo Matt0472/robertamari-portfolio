@@ -126,6 +126,41 @@ const navigation = await getNavigation();
       if (event.matches && isOpen()) setOpen(false);
     });
   }
+
+  /*
+   * The link of the section being read is lit (aria-current). A section opts in with
+   * data-nav="<anchor>", so several can light one link; the opening, Instagram and the contact
+   * section carry none, and while they hold the middle of the view nothing is lit.
+   */
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'));
+  // Compared by hash only: on the preview every href carries the base path.
+  const spied = Array.from(menu?.querySelectorAll<HTMLAnchorElement>('a[href*="#"]') ?? [])
+    .map((link) => ({ link, anchor: new URL(link.href).hash.slice(1) }))
+    .filter(({ anchor }) => sections.some((section) => section.dataset.nav === anchor));
+
+  if (spied.length > 0 && 'IntersectionObserver' in window) {
+    const crossing = new Set<Element>();
+    const light = () => {
+      // A rising section overlaps the end of the one before it: the later one, drawn on top, wins.
+      const current = sections.findLast((section) => crossing.has(section))?.dataset.nav;
+      for (const { link, anchor } of spied) {
+        if (anchor === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    // A band across the middle of the view: the section crossing it is the one being read.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) crossing.add(entry.target);
+          else crossing.delete(entry.target);
+        }
+        light();
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
 </script>
 
 <style>
@@ -215,6 +250,8 @@ const navigation = await getNavigation();
   }
 
   .header__links a {
+    --horizon: 0.55rem; /* the line under the label, clear of the letters */
+    --sun: 0.4375rem; /* the lit dot the site's labels already carry (.tag--lit) */
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -231,18 +268,42 @@ const navigation = await getNavigation();
     content: '';
     position: absolute;
     inset-inline: 0;
-    bottom: 0.55rem;
+    bottom: var(--horizon);
     border-top: var(--line-thin) solid var(--mark);
     transform: scaleX(0);
     transition: transform var(--duration-base) var(--ease-out);
   }
 
-  .header__links a:hover {
+  /*
+   * The section being read: a small sun rests on that line, and hovering draws the horizon through
+   * it, the mark of Radici e Orizzonti. A shape as well as a colour (A11Y-04), drawn as a border so
+   * forced colours keep it.
+   */
+  .header__links a::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--horizon) + (var(--line-thin) - var(--sun)) / 2);
+    width: var(--sun);
+    height: var(--sun);
+    margin-inline: auto;
+    border: calc(var(--sun) / 2) solid var(--color-ember-light);
+    border-radius: 50%;
+    box-shadow: var(--ring-golden);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .header__links a:is(:hover, [aria-current]) {
     color: var(--ink);
   }
 
   .header__links a:hover::after {
     transform: scaleX(1);
+  }
+
+  .header__links a[aria-current]::before {
+    opacity: 1;
   }
 
   .header__actions {
@@ -391,6 +452,19 @@ const navigation = await getNavigation();
 
     .header[data-open] .header__links a::after {
       display: none;
+    }
+
+    /* In the sheet the sun follows the label, which takes the ember italic of the titles' word */
+    .header[data-open] .header__links a::before {
+      position: static;
+      flex: none;
+      order: 1;
+      margin-inline-start: var(--space-sm);
+    }
+
+    .header[data-open] .header__links a[aria-current] {
+      color: var(--mark);
+      font-style: italic;
     }
 
     .header[data-open] .header__actions {

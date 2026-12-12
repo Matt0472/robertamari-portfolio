@@ -190,9 +190,27 @@ const workshop = defineCollection({
     goals: list(titledText),
     details_title: text,
     details: list(entry),
-    note: text,
     gallery: list(z.object({ image: text, image_alt: text }).transform(describedImage('image', 'image_alt'))),
   }),
+});
+
+// A partner who made objects inspired by the book; not in the menu.
+const collaboration = defineCollection({
+  loader: section('collaboration.yml'),
+  schema: z
+    .object({
+      label: text,
+      title: text,
+      text,
+      link_label: text,
+      partner_link: text,
+      logo: text,
+      logo_alt: text,
+      photos: list(
+        z.object({ image: text, image_alt: text }).transform(describedImage('image', 'image_alt')),
+      ),
+    })
+    .transform(describedImage('logo', 'logo_alt')),
 });
 
 // Headings of the events section; the events themselves are the `events` collection.
@@ -281,6 +299,7 @@ export const collections = {
   resources,
   award,
   workshop,
+  collaboration,
   eventsSection,
   instagram,
   contact,

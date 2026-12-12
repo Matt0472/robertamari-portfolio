@@ -29,18 +29,24 @@
    */
   --color-paper: color-mix(in srgb, var(--color-cream) 45%, white); /* cards on cream: violet 7.6:1 */
   --color-ember-deep: color-mix(in srgb, var(--color-ember) 70%, var(--color-bark)); /* evening, pressed: cream 8.1:1 */
-  --color-dusk: color-mix(in srgb, var(--color-bark) 80%, var(--color-ember)); /* footer: cream 11.2:1, golden 5.6:1 */
   --color-control: color-mix(in srgb, var(--color-bark-light) 70%, var(--color-cream)); /* field borders: 3.5:1 */
   --color-sheet: white; /* printed paper, as the free downloads look */
 
-  /* The day of light (DES-09): each section's ground, warming from dawn to evening */
-  --tint-dawn: var(--color-sky-light);
-  --tint-morning: var(--color-cream);
-  --tint-day: var(--color-cream-dark);
-  --tint-afternoon: color-mix(in srgb, var(--color-cream-dark) 55%, var(--color-peach-light)); /* ember 6.0:1 */
-  --tint-sunset: var(--color-peach-light);
-  --tint-dusk: color-mix(in srgb, var(--color-peach-light) 45%, var(--color-peach)); /* violet 5.7:1, ember 5.1:1 */
-  --tint-evening: var(--color-ember-deep);
+  /*
+   * The day of light (DES-09): each section's ground, one step warmer than the one above it.
+   * The light steps divide morning→dusk evenly in oklab, so each boundary reads as the same step;
+   * ember on dusk (4.7:1) is the limit of how warm the last one may go.
+   */
+  --tint-dawn: var(--color-sky-light); /* the opening, melting into the morning */
+  --tint-morning: var(--color-cream); /* who she is */
+  --tint-late-morning: color-mix(in oklab, var(--tint-morning), var(--tint-dusk) 17%); /* the book */
+  --tint-noon: color-mix(in oklab, var(--tint-morning), var(--tint-dusk) 33%); /* resources and the award */
+  --tint-afternoon: color-mix(in oklab, var(--tint-morning), var(--tint-dusk) 50%); /* the workshop */
+  --tint-golden-hour: color-mix(in oklab, var(--tint-morning), var(--tint-dusk) 67%); /* collaborations */
+  --tint-sunset: color-mix(in oklab, var(--tint-morning), var(--tint-dusk) 83%); /* events */
+  --tint-dusk: color-mix(in srgb, var(--color-peach) 80%, var(--color-peach-light)); /* Instagram */
+  --tint-evening: var(--color-ember-deep); /* contact, the lantern lit: cream 8.1:1 */
+  --tint-roots: color-mix(in srgb, var(--color-bark) 80%, var(--color-ember)); /* the footer, under the horizon: cream 11.2:1, golden 5.6:1 */
 
   /* Context: what text, marks and lines use on the current ground. .evening switches them. */
   --ink: var(--color-bark); /* headings */

@@ -15,7 +15,8 @@ Australia), il libro e il premio.
 
 **È prima di tutto un portfolio, su una pagina unica** (`DES-05`): prima Roberta, poi il libro, le
 risorse gratuite e il premio, poi il laboratorio che propone (lettura animata + costruzione della lanterna) a scuole
-dell'infanzia e primarie, biblioteche, librerie ed eventi, poi gli eventi fatti. Si chiude con il
+dell'infanzia e primarie, biblioteche, librerie ed eventi, poi la collaborazione con Ideando
+(creazioni fatte a mano ispirate al libro), poi gli eventi fatti. Si chiude con il
 **modulo di contatto**: solo modulo ed email, niente telefono né WhatsApp.
 Roberta aggiorna il sito **in autonomia** da Pages CMS.
 

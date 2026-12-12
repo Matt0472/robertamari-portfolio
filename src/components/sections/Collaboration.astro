@@ -1,0 +1,474 @@
+---
+/*
+ * The collaboration, in the golden hour after the workshop: who made what from the book, signed
+ * with the partner's own logo, then a strip of the pieces. Every photo stands at one height and
+ * whole, in its own proportions, along a horizon that lights up as the strip is travelled. Nothing
+ * moves on its own (DES-07). Rendered only with a title, a text or a photo.
+ */
+import { Image } from 'astro:assets';
+import Heading from '../Heading.astro';
+import Icon from '../Icon.astro';
+import NewTabHint from '../NewTabHint.astro';
+import { getSection, instagramHandle, paragraphs } from '../../lib/content';
+import { resolveImage } from '../../lib/images';
+
+const collaboration = await getSection('collaboration');
+
+// The strip's height in rem from phones up: the one source for both the styles and the photo sizes.
+const STRIP_HEIGHT = { phone: 17, tablet: 20, desktop: 22 };
+const REM = 16;
+const stripHeights = `--strip-phone: ${STRIP_HEIGHT.phone}rem; --strip-tablet: ${STRIP_HEIGHT.tablet}rem; --strip-desktop: ${STRIP_HEIGHT.desktop}rem`;
+
+const title = collaboration.title.trim();
+const text = paragraphs(collaboration.text);
+const logo = resolveImage(collaboration.logo);
+const link = collaboration.link_label.trim() ? collaboration.partner_link.trim() : '';
+// The handle (and the Instagram icon) only for an Instagram profile: for a post or any other site
+// instagramHandle() gives the address back unchanged.
+const profileHandle = link ? instagramHandle(link) : '';
+const handle = profileHandle.startsWith('@') ? profileHandle : '';
+
+const photos = collaboration.photos.flatMap((photo) => {
+  const image = resolveImage(photo.image);
+  if (!image) return [];
+  const ratio = image.width / image.height;
+  const rem = (height: number) => `${(height * ratio).toFixed(2)}rem`;
+  // The width the photo takes at each strip height, at 1x and 2x, never above the original.
+  const heights = Object.values(STRIP_HEIGHT).flatMap((height) => [height, height * 2]);
+  const widths = [...new Set(heights.map((height) => Math.min(Math.round(height * REM * ratio), image.width)))];
+  return [
+    {
+      image,
+      alt: photo.image_alt,
+      ratio: ratio.toFixed(4),
+      widths,
+      sizes: `(width >= 64rem) ${rem(STRIP_HEIGHT.desktop)}, (width >= 40rem) ${rem(STRIP_HEIGHT.tablet)}, ${rem(STRIP_HEIGHT.phone)}`,
+    },
+  ];
+});
+---
+
+{
+  (title || text.length > 0 || photos.length > 0) && (
+    <section
+      id="collaborazioni"
+      tabindex="-1"
+      class="section section--rise collaboration"
+      data-nav="laboratorio"
+      aria-labelledby={title ? 'collaboration-title' : undefined}
+    >
+      <div class="container collaboration__head">
+        <div class="section-head collaboration__words">
+          {collaboration.label && (
+            <p class="tag tag--lit" data-reveal>
+              {collaboration.label}
+            </p>
+          )}
+          {title && <Heading id="collaboration-title" text={title} />}
+          {text.length > 0 && (
+            <div class="collaboration__text">
+              {text.map((paragraph, index) => (
+                <p data-reveal style={`--order: ${index}`}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {(logo || link) && (
+          <div class="collaboration__partner" data-reveal style="--order: 1">
+            {logo && (
+              <div class="collaboration__logo">
+                <Image
+                  src={logo}
+                  alt={collaboration.logo_alt}
+                  widths={[160, 240, 320, 480]}
+                  sizes="(width >= 60rem) 14rem, 9.5rem"
+                  class="collaboration__logo-image"
+                />
+              </div>
+            )}
+            {link && (
+              <a class="button" href={link} target="_blank" rel="noopener">
+                {handle && <Icon name="instagram" size={18} />}
+                {collaboration.link_label} {handle}
+                {handle && <span class="sr-only"> su Instagram</span>}
+                <NewTabHint />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      {photos.length > 0 && (
+        <div
+          class="carousel"
+          role="region"
+          aria-roledescription="carosello"
+          aria-label="Le foto dei lavori"
+          style={stripHeights}
+          data-reveal
+          data-carousel
+        >
+          {/* Horizontal gestures scroll the strip natively; vertical ones still glide the page with Lenis */}
+          <ul
+            id="collaboration-strip"
+            class="carousel__track"
+            role="list"
+            tabindex="0"
+            data-lenis-prevent-horizontal
+            data-carousel-track
+          >
+            {photos.map((photo, index) => (
+              <li class="carousel__slide" aria-label={`${index + 1} di ${photos.length}`} style={`--ratio: ${photo.ratio}`}>
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  widths={photo.widths}
+                  sizes={photo.sizes}
+                  class="carousel__photo"
+                />
+              </li>
+            ))}
+          </ul>
+
+          <div class="container carousel__bar">
+            <span class="carousel__horizon" aria-hidden="true" />
+            {/* Shown by the script, and only when the strip overflows: without it the buttons would do nothing */}
+            <div class="carousel__controls" hidden data-carousel-controls>
+              <button
+                class="carousel__button"
+                type="button"
+                aria-label="Foto precedente"
+                aria-controls="collaboration-strip"
+                aria-disabled="true"
+                data-carousel-prev
+              >
+                <Icon name="chevron-left" size={20} />
+              </button>
+              <button
+                class="carousel__button"
+                type="button"
+                aria-label="Foto successiva"
+                aria-controls="collaboration-strip"
+                data-carousel-next
+              >
+                <Icon name="chevron-right" size={20} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .collaboration {
+    --tint: var(--tint-golden-hour);
+  }
+
+  .collaboration__head {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .collaboration__text {
+    display: grid;
+    gap: var(--space-md);
+    max-width: var(--measure);
+  }
+
+  /* The partner's signature: the logo, mounted like a print, and the way to follow them */
+  .collaboration__partner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .collaboration__logo {
+    flex: none;
+    width: 9.5rem;
+    padding: var(--space-xs);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .collaboration__logo-image {
+    width: 100%;
+    border-radius: calc(var(--radius-lg) - var(--space-xs));
+  }
+
+  /*
+   * The strip runs the full width of the page, its photos lined up with the text at rest and
+   * travelling out past the screen's edge, never sliced by the container's.
+   */
+  .carousel {
+    --strip-inset: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter));
+    --strip-height: var(--strip-phone); /* set from STRIP_HEIGHT in the frontmatter */
+    margin-top: var(--space-2xl);
+  }
+
+  .carousel__track {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-end;
+    /* Below, room for the photos' shadows, which the scroller would otherwise cut */
+    padding: var(--space-sm) var(--strip-inset) var(--space-xl);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--strip-inset);
+    scrollbar-width: none;
+    list-style: none;
+    container-type: inline-size;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel__track:focus-visible {
+    outline-offset: calc(-1 * var(--focus-width));
+    border-radius: var(--radius-md);
+  }
+
+  .carousel__slide {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /*
+   * One height for all, each photo whole in its own proportions. A photo wider than a phone's
+   * strip is scaled down to fit it, so it is still seen whole, standing on the same line.
+   */
+  .carousel__photo {
+    width: auto;
+    max-width: none;
+    height: min(var(--strip-height), 100cqi / var(--ratio));
+    border-radius: var(--radius-lg);
+    background: var(--color-peach-light);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* The horizon under the strip, with the two buttons at its end */
+  .carousel__bar {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: center;
+    min-height: var(--target-min);
+  }
+
+  .carousel__horizon {
+    position: relative;
+    flex: 1;
+    height: var(--line-thick);
+    overflow: hidden;
+  }
+
+  .carousel__horizon::before,
+  .carousel__horizon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .carousel__horizon::before {
+    top: calc(50% - var(--line-thin) / 2);
+    bottom: auto;
+    height: var(--line-thin);
+    background: var(--line);
+  }
+
+  .carousel__controls {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .carousel__button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: var(--line-thin) solid var(--line);
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--mark);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .carousel__button:hover {
+    transform: translateY(-2px);
+  }
+
+  .carousel__button:active {
+    transform: translateY(1px) scale(0.96);
+    transition-duration: var(--duration-fast);
+  }
+
+  .carousel__button:focus-visible {
+    border-radius: 50%;
+  }
+
+  /*
+   * At an end: flat, its chevron faded, and it no longer lifts. It keeps its focus, so Tab is not
+   * lost, and only its inside fades, so the focus ring stays at full strength.
+   */
+  .carousel__button[aria-disabled='true'] {
+    border-color: var(--line-soft);
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+    transform: none;
+  }
+
+  .carousel__button[aria-disabled='true'] :global(.icon) {
+    opacity: 0.4;
+  }
+
+  /*
+   * The lit stretch of the horizon follows the strip's own scroll: the browser drives it, no
+   * script runs per frame (CODE-10). Without scroll timelines the horizon stays a plain line. It
+   * stays under reduced motion too: it stands in for the hidden scrollbar and moves only with the
+   * visitor's own scrolling, never on its own (DES-07).
+   */
+  @supports (timeline-scope: --a) {
+    .carousel {
+      timeline-scope: --collaboration-strip;
+    }
+
+    .carousel__track {
+      scroll-timeline: --collaboration-strip x;
+    }
+
+    .carousel__horizon::after {
+      background: var(--mark);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: carousel-travel auto linear both;
+      animation-timeline: --collaboration-strip;
+    }
+  }
+
+  @keyframes carousel-travel {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (width >= 40rem) {
+    .collaboration__text {
+      font-size: var(--text-lg);
+    }
+
+    .carousel {
+      --strip-height: var(--strip-tablet);
+    }
+  }
+
+  @media (width >= 60rem) {
+    .collaboration__head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--space-3xl);
+      align-items: end;
+    }
+
+    .collaboration__partner {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .collaboration__logo {
+      width: 14rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .carousel {
+      --strip-height: var(--strip-desktop);
+      margin-top: var(--space-3xl);
+    }
+
+    .carousel__track {
+      gap: var(--space-lg);
+    }
+  }
+</style>
+
+<script>
+  /*
+   * The strip's two buttons. A step brings the first photo not wholly in view to the start, so no
+   * photo is skipped, whatever its width; a swipe, a trackpad and the arrow keys scroll it natively.
+   * Their state follows the strip's scroll position, the only exact signal of its two ends once snap
+   * points and the insets are in play, read by a passive listener on the strip alone (never the
+   * page, CODE-10) that writes an attribute only when it flips.
+   */
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
+  const controls = carousel?.querySelector<HTMLElement>('[data-carousel-controls]');
+  const previous = carousel?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const next = carousel?.querySelector<HTMLButtonElement>('[data-carousel-next]');
+
+  if (track && controls && previous && next) {
+    const slides = [...track.children] as HTMLElement[];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const disabled = (button: HTMLButtonElement) => button.getAttribute('aria-disabled') === 'true';
+    const setDisabled = (button: HTMLButtonElement, value: boolean) => {
+      if (disabled(button) !== value) button.setAttribute('aria-disabled', String(value));
+    };
+
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      setDisabled(previous, track.scrollLeft <= 1);
+      setDisabled(next, track.scrollLeft >= end - 1);
+    };
+
+    const step = (direction: 1 | -1) => {
+      const inset = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
+      const view = track.clientWidth - 2 * inset;
+      const position = track.scrollLeft;
+      // Where each photo starts, as a scroll position: the snap points of the strip
+      const starts = slides.map((slide) => slide.offsetLeft - inset);
+      let left: number;
+      if (direction > 0) {
+        // No photo is wider than the view (the styles cap it), so the first one cut off can lead
+        const index = slides.findIndex((slide, i) => starts[i] + slide.offsetWidth > position + view + 1);
+        left = index === -1 ? track.scrollWidth : starts[index];
+      } else {
+        // The photo just before the first one in view ends at the far edge, with as many before it as fit
+        const first = starts.findIndex((start) => start >= position - 1);
+        const before = (first === -1 ? slides.length : first) - 1;
+        if (before < 0) {
+          left = 0;
+        } else {
+          const end = starts[before] + slides[before].offsetWidth;
+          const index = starts.findIndex((start) => start >= end - view - 1);
+          left = starts[index === -1 ? before : Math.min(index, before)];
+        }
+      }
+      track.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    previous.addEventListener('click', () => {
+      if (!disabled(previous)) step(-1);
+    });
+    next.addEventListener('click', () => {
+      if (!disabled(next)) step(1);
+    });
+    track.addEventListener('scroll', update, { passive: true });
+
+    // Few photos that all fit need no buttons and no stop for the keyboard.
+    new ResizeObserver(() => {
+      const overflowing = track.scrollWidth - track.clientWidth > 1;
+      controls.hidden = !overflowing;
+      track.tabIndex = overflowing ? 0 : -1;
+      update();
+    }).observe(track);
+  }
+</script>

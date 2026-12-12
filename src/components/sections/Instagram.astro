@@ -1,6 +1,6 @@
 ---
 /*
- * Instagram, at sunset: a few of the author's posts set on a gentle arc, like the sun of the mark,
+ * Instagram, at dusk: a few of the author's posts set on a gentle arc, like the sun of the mark,
  * each opening its post; the button leads to the profile in settings.
  * Rendered only when there is something to show.
  */
@@ -42,13 +42,12 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
             <div class="instagram__invite" data-reveal>
               {instagram.text && <p class="instagram__text">{instagram.text}</p>}
               {profile && (
-                <p class="instagram__follow">
+                <p>
                   <a class="button" href={profile} target="_blank" rel="noopener">
                     <Icon name="instagram" size={18} />
-                    {instagram.button_label}
+                    {instagram.button_label} {instagramHandle(profile)}
                     <NewTabHint />
                   </a>
-                  <span class="instagram__handle">{instagramHandle(profile)}</span>
                 </p>
               )}
             </div>
@@ -107,19 +106,6 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
     gap: var(--space-lg);
     align-content: end;
     max-width: 34rem;
-  }
-
-  .instagram__follow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm) var(--space-md);
-    align-items: center;
-  }
-
-  .instagram__handle {
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
   }
 
   .instagram__posts {

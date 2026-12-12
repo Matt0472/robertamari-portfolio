@@ -23,7 +23,7 @@ const hasBuy = links.length > 0 || Boolean(book.purchase_note);
 const hasSide = characters.length > 0 || origin.length > 0;
 ---
 
-<section id="libro" class="section section--rise book" tabindex="-1" aria-labelledby={book.title ? 'book-title' : undefined}>
+<section id="libro" class="section section--rise book" data-nav="libro" tabindex="-1" aria-labelledby={book.title ? 'book-title' : undefined}>
   <div class="container">
     <div class="section-head section-head--center">
       {book.label && <p class="tag tag--lit" data-reveal>{book.label}</p>}
@@ -151,7 +151,7 @@ const hasSide = characters.length > 0 || origin.length > 0;
 
 <style>
   .book {
-    --tint: var(--tint-day);
+    --tint: var(--tint-late-morning);
   }
 
   .book .section-head {

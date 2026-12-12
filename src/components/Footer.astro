@@ -78,24 +78,24 @@ const year = new Date().getFullYear();
         {`© ${year} ${settings.name}`}
         {settings.vat_number && <span>{` · P. IVA ${settings.vat_number}`}</span>}
       </p>
-      {privacy && <p><a href={withBase('/privacy/')}>{privacy.data.title}</a></p>}
       {/* Screen readers hear «Realizzato con amore da Mattia Pedone»: the heart is drawn, the word is read. */}
-      <p class="footer__credit">
+      <p>
         {'Realizzato con '}<Icon name="heart" size={16} class="footer__heart" /><span class="sr-only">amore</span>{' da '}<a
           href="https://mapped-dev.it"
           target="_blank"
           rel="noopener">Mattia Pedone<NewTabHint /></a
         >
       </p>
+      {privacy && <p class="footer__privacy"><a href={withBase('/privacy/')}>{privacy.data.title}</a></p>}
     </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    --mark: var(--color-golden); /* 5.6:1 on dusk: here it may carry text */
+    --mark: var(--color-golden); /* 5.6:1 on the roots: here it may carry text */
     padding-block: var(--space-2xl) var(--space-xl);
-    background: var(--color-dusk);
+    background: var(--tint-roots);
   }
 
   /* The sun on the horizon with its roots: the page ends where the mark begins */
@@ -176,10 +176,6 @@ const year = new Date().getFullYear();
     color: var(--ink);
   }
 
-  .footer__credit {
-    margin-inline-start: auto;
-  }
-
   .footer__heart {
     display: inline-block;
     vertical-align: -0.15em;
@@ -191,11 +187,15 @@ const year = new Date().getFullYear();
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
       gap: var(--space-2xl);
     }
-  }
 
-  @media (width < 48rem) {
-    .footer__credit {
-      margin-inline-start: 0;
+    /* Copyright at the start, the credit truly centred, the privacy link at the end */
+    .footer__base {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .footer__privacy {
+      justify-self: end;
     }
   }
 </style>

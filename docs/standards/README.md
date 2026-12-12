@@ -64,6 +64,6 @@ regressioni. Si sistemano quando si tocca quel codice (`GIT-06`).
 | Dove | Regola | Perché è ancora lì |
 |---|---|---|
 | Commenti in italiano in `wrangler.jsonc` e `.gitignore` | `CODE-01` | Fuori dal rifacimento di `src/`; si convertono alla prossima modifica di quei file |
-| Immagine social verticale (la copertina) invece di 1200×630 | `SEO-04` | Manca l'immagine orizzontale dedicata |
+| PDF e immagini dell'anteprima GitHub Pages indicizzabili: `robots.txt` in una sottocartella non vale | `SEO-10` | Accettato dall'utente il 12 dic 2026, sono materiali gratuiti; finisce con il passaggio a Cloudflare |
 | Dettagli del laboratorio e frasi della biografia ipotizzati | `CMS-10` | Bozze in attesa di Roberta; l'elenco è nell'handoff |
 | Foto prese dai post Instagram di Roberta (risoluzione dei video: 720 px) | `MEDIA-01` | In attesa degli originali da Roberta |

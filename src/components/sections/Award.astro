@@ -18,7 +18,7 @@ const hasContent = Boolean(award.title || award.competition || award.detail || t
 
 {
   hasContent && (
-    <section class="section award" aria-labelledby={award.title ? 'award-title' : undefined}>
+    <section class="section award" data-nav="libro" aria-labelledby={award.title ? 'award-title' : undefined}>
       <div class="container">
         <div class:list={['award__band', { 'award__band--photo': image }]}>
           <div class="award__text">
@@ -72,10 +72,16 @@ const hasContent = Boolean(award.title || award.competition || award.detail || t
 }
 
 <style>
-  /* Still the book's daylight: the band continues its section */
+  /* Still the noon of the resources above: the band continues their ground */
   .award {
+    display: flow-root; /* the band's top margin stays on this ground, not on the page behind it */
     padding-top: 0;
-    background: var(--tint-day);
+    background: var(--tint-noon);
+  }
+
+  /* With nothing to download the resources are not there: keep the book's ground, with no seam */
+  :global(.book) + .award {
+    background: var(--tint-late-morning);
   }
 
   /* A warm band, glowing like the midday sun behind the photo */

@@ -14,6 +14,7 @@ type Section =
   | 'resources'
   | 'award'
   | 'workshop'
+  | 'collaboration'
   | 'eventsSection'
   | 'instagram'
   | 'contact';
@@ -34,10 +35,13 @@ export function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
-/** Instagram handle from a profile URL. */
+// Instagram's own paths (a post, a reel, a story...) are not profiles.
+const instagramPaths = /^(p|reels?|tv|stories|explore)$/i;
+
+/** Instagram handle from a profile URL; any other address comes back unchanged. */
 export function instagramHandle(url: string): string {
-  const match = url.match(/instagram\.com\/([^/?#]+)/i);
-  return match ? `@${match[1]}` : url;
+  const name = url.match(/instagram\.com\/([^/?#]+)/i)?.[1];
+  return name && !instagramPaths.test(name) ? `@${name}` : url;
 }
 
 /**

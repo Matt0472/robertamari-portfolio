@@ -32,8 +32,10 @@ sta nell'agente `design-specialist`; i **valori** stanno in `src/styles/global.c
   propone. La copertina del libro sta nella sezione del libro, non nell'apertura (decisione
   dell'utente, 23 nov 2026).
 - **DES-05** — **È prima di tutto un portfolio**, su una **pagina unica** che segue Roberta: chi è,
-  il libro, le risorse gratuite da scaricare e il premio, il laboratorio che propone, gli eventi
-  fatti, organizzati o a cui ha partecipato, e in chiusura il modulo di contatto. **Nessuna azione domina l'apertura**: foto, nome
+  il libro, le risorse gratuite da scaricare e il premio, il laboratorio che propone, le
+  collaborazioni (oggi Ideando, che ha creato a mano marionette e maschere del libro: decisione
+  dell'utente, 12 dic 2026), gli eventi fatti, organizzati o a cui ha partecipato, e in chiusura il
+  modulo di contatto. **Nessuna azione domina l'apertura**: foto, nome
   e un'intro brevissima. L'unica azione ricorrente è **«Contattami»**, che porta al modulo
   `#contatti`; scoprire e comprare il libro sono subordinate. **Una sola etichetta per intento** su
   tutto il sito. Il contatto è **solo modulo ed email**: niente telefono né WhatsApp (decisioni
@@ -66,9 +68,15 @@ sta nell'agente `design-specialist`; i **valori** stanno in `src/styles/global.c
   - **Morbidezza e rotondità**: cornici ad arco per le foto, schede leggere sospese, etichette e
     pulsanti arrotondati, ombre morbide e calde.
   - **Titoli** in serif con una parola in corsivo color brace.
-  - **La pagina è una giornata**: alba nell'apertura (cielo che sfuma nel crema), giorno nelle
-    sezioni centrali, tramonto pesca verso Eventi e Instagram, sera con la lanterna accesa nei
-    contatti (brace e oro).
+  - **La pagina è una giornata**, una sola scala di fondi dall'apertura fino al piede: alba
+    nell'apertura (cielo che sfuma nel crema), mattino crema in «Chi sono», poi ogni sezione un
+    passo più calda di quella sopra (tarda mattina il libro, mezzogiorno le risorse e il premio,
+    pomeriggio il laboratorio, ora dorata le collaborazioni, tramonto gli eventi, crepuscolo pesca
+    Instagram), sera con la lanterna accesa nei contatti (brace e oro) e, sotto l'orizzonte, il
+    piede più scuro delle radici. I passi chiari sono uguali tra loro e si vedono a ogni confine, ma
+    restano calmi: un minimo di stacco, mai blocchi di colore (`DES-10`). Il più caldo è limitato
+    dal contrasto della brace (`A11Y-02`). Una sezione che continua quella sopra (il premio dopo le
+    risorse) ne tiene il fondo. Approvata dall'utente sulla pagina vera, 12 dic 2026.
   - **Personalità prima di tutto**: nessuna parte del sito sembra un template neutro.
 
 ## Decisioni già prese — non riproporre

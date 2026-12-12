@@ -62,7 +62,7 @@ content:
           - { name: role, label: Chi sei in una riga, type: string, description: "Compare nel titolo della scheda del browser e in fondo a ogni pagina, es. «Autrice · Letture animate e laboratori per bambini». Se è vuoto non compare" }
           - { name: contact_button, label: Testo del pulsante per contattarti, type: string, required: true, description: "Il pulsante che porta al modulo di contatto: in alto nella pagina, nella sezione del laboratorio e, sul telefono, nel pulsante che resta in un angolo mentre scorri. È lo stesso ovunque, es. «Contattami»" }
           - { name: email, label: Email, type: string, description: "Compare nella sezione Contatti, nel pulsante per scriverti un'email, e in fondo a ogni pagina. Se è vuota non compare. Attenzione: i messaggi del modulo arrivano alla casella impostata dal tecnico, che non cambia da qui" }
-          - { name: instagram, label: Profilo Instagram, type: string, description: "L'indirizzo completo del profilo, es. https://www.instagram.com/piccolicuoriconsapevoli/. Compare come icona in alto, nella sezione Instagram (il pulsante e il tuo nome, es. @piccolicuoriconsapevoli) e in fondo alla pagina. Se è vuoto, icona, pulsante e nome non compaiono" }
+          - { name: instagram, label: Profilo Instagram, type: string, description: "L'indirizzo completo del profilo, es. https://www.instagram.com/piccolicuoriconsapevoli/. Compare come icona in alto, nel pulsante della sezione Instagram, es. «Segui @piccolicuoriconsapevoli», e in fondo alla pagina. Se è vuoto, non compare da nessuna parte" }
           - { name: area, label: Dove lavori, type: string, description: "Compare nella sezione Contatti e in fondo alla pagina, es. «Milano e dintorni, e anche più lontano su richiesta». Se è vuoto non compare" }
           - { name: vat_number, label: Partita IVA, type: string, description: "Se c'è, compare in fondo a ogni pagina (per legge, se l'attività ha la partita IVA). Se è vuota non compare" }
           - { name: seo_description, label: Descrizione per Google, type: text, description: "Non compare nella pagina: è il testo che Google e i social mostrano sotto il titolo del sito. Al massimo 2 frasi (circa 155 caratteri)" }
@@ -187,7 +187,7 @@ content:
             fields:
               - { name: title, label: Titolo, type: string, description: "Il nome del materiale, es. «La mindfulness della lanterna». Senza titolo il materiale non compare" }
               - { name: text, label: Testo, type: text, description: "Una o due frasi su che cosa c'è dentro, es. «Un piccolo rito della buonanotte in quattro passi». Se è vuoto non compare" }
-              - { name: file, label: File PDF, type: file, options: { media: downloads }, description: "Il PDF che si scarica con il pulsante: caricalo da qui. Per metterne una versione nuova, carica il file nuovo e sceglilo qui. Sopra il pulsante il sito scrive da solo il tipo e il peso del file, es. «PDF · 267 KB»: non serve scriverli nel testo. Se cambi il PDF, controlla che titolo, testo e anteprima parlino ancora di quello nuovo. Senza file, o se il file non c'è più, il materiale non compare" }
+              - { name: file, label: File PDF, type: file, options: { media: downloads }, description: "Il PDF che si scarica con il pulsante: caricalo da qui. Per metterne una versione nuova, carica il file nuovo e sceglilo qui. Se cambi il PDF, controlla che titolo, testo e anteprima parlino ancora di quello nuovo. Senza file, o se il file non c'è più, il materiale non compare" }
               - { name: preview, label: Anteprima, type: image, description: "Facoltativa: un'immagine della prima pagina del PDF, così si vede com'è prima di scaricarlo. Compare come un foglio appoggiato sul tavolo, un po' inclinato, con un secondo foglio bianco sotto. Il riquadro ha le proporzioni di un foglio A4 verticale: un'immagine di altre proporzioni viene tagliata ai bordi. Serve anche la descrizione qui sotto: senza, l'anteprima non compare. Se è vuota, o senza descrizione, al suo posto compare un foglio bianco con il disegno di un documento" }
               - { name: preview_alt, label: Descrizione dell'anteprima, type: text, description: "Cosa si vede nell'anteprima, in una frase, per chi non vede, es. «La prima pagina: un rito della buonanotte in quattro passi». Senza descrizione l'anteprima non compare. Se cambi l'anteprima, aggiorna anche questa" }
 
@@ -243,7 +243,6 @@ content:
             component: entry
             list: { collapsible: { collapsed: true, summary: "{fields.label}: {fields.value}" } }
             description: "Durata, gruppo, materiali, spazio, costo: un'informazione per voce, con etichetta e valore. Se la lista è vuota, le informazioni pratiche non compaiono"
-          - { name: note, label: Nota finale, type: text, description: "Una frase che chiude la sezione, prima del pulsante per contattarti. Se è vuota non compare" }
           - name: gallery
             label: Foto dai laboratori
             type: object
@@ -253,8 +252,30 @@ content:
               - { name: image, label: Foto, type: image, description: "Serve anche la descrizione qui sotto: senza, la foto non compare" }
               - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede. Senza descrizione la foto non compare" }
 
+      - name: collaboration
+        label: "7 · Collaborazione"
+        type: file
+        path: src/content/home/collaboration.yml
+        format: yaml
+        fields:
+          - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, es. «Collaborazioni». Questa sezione non ha una voce nel menu in alto. Se è vuota non compare" }
+          - { name: title, label: Titolo, type: string, description: "Per far risaltare una parola in corsivo colorato, mettila tra due asterischi, es. «Creato a mano, *da cuore a cuore*». Senza asterischi il titolo compare tutto normale. Se titolo, testo e foto sono tutti vuoti, la sezione non compare" }
+          - { name: text, label: Testo, type: text, description: "Chi ha collaborato con te e che cosa ha creato, in poche frasi, es. le marionette e le maschere ispirate al libro. Lascia una riga vuota tra un paragrafo e l'altro. Se è vuoto non compare" }
+          - { name: link_label, label: Testo del pulsante, type: string, description: "Il pulsante che porta alla pagina di chi ha collaborato con te, e si apre in una nuova scheda. Se l'indirizzo qui sotto è un profilo Instagram, scrivi solo la parola prima del nome, es. «Segui»: il sito aggiunge il nome del profilo e il pulsante diventa «Segui @ideando.labart». Per un altro sito il nome non si aggiunge: scrivi il testo intero, es. «Visita il sito di Ideando». Se il testo o l'indirizzo sono vuoti, il pulsante non compare" }
+          - { name: partner_link, label: Dove porta il pulsante, type: string, description: "L'indirizzo completo della pagina o del profilo, che inizia con https://, es. https://www.instagram.com/ideando.labart/. Se è vuoto, il pulsante non compare" }
+          - { name: logo, label: Logo, type: image, description: "Il logo di chi ha collaborato con te, es. quello di Ideando con il fiore: compare in piccolo nella sezione. Usa una versione del logo senza numeri di telefono né indirizzi email scritti dentro: chi vuole conoscere il suo lavoro lo trova dal pulsante. Serve anche la descrizione qui sotto: senza, il logo non compare. Se è vuoto non compare" }
+          - { name: logo_alt, label: Descrizione del logo, type: text, description: "Che cosa c'è nel logo, in una frase, per chi non vede, con le parole scritte dentro, es. «Il logo di Ideando: da cuore a cuore, creazioni handmade di Silvia Mannu». Senza descrizione il logo non compare. Se cambi il logo, aggiorna anche questa" }
+          - name: photos
+            label: Le foto del carosello
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.image_alt}" } }
+            description: "Le foto dei lavori, in un carosello, nell'ordine di questa lista. Compaiono intere, senza tagli, ognuna con le sue proporzioni e tutte alla stessa altezza: verticali e orizzontali si possono mescolare. Solo sul telefono le foto orizzontali si rimpiccioliscono per restare intere, quindi risultano più basse delle verticali. Chi visita il sito le scorre con due frecce, o con il dito sul telefono; non si muovono mai da sole. Se sono poche e ci stanno tutte, le frecce non servono e non compaiono. Funziona meglio con 8-12 foto. Se in una foto si riconosce un bambino, serve il consenso scritto dei genitori. Se la lista è vuota, il carosello non compare; se sono vuoti anche il titolo e il testo, la sezione non compare"
+            fields:
+              - { name: image, label: Foto, type: image, description: "Una foto di un lavoro, verticale o orizzontale: compare intera. Serve anche la descrizione qui sotto: senza, la foto non compare" }
+              - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede, es. «Belgiorno, il riccio, come marionetta da dito in feltro marrone». Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
+
       - name: eventsSection
-        label: "7 · Eventi: titoli della sezione"
+        label: "8 · Eventi: titoli della sezione"
         type: file
         path: src/content/home/events.yml
         format: yaml
@@ -267,7 +288,7 @@ content:
           - { name: link_label, label: Testo del link di un evento, type: string, description: "Il testo del link alla pagina di un evento, quando l'evento ne ha una, es. «Maggiori informazioni». Se è vuoto, al suo posto compare il nome del sito a cui porta il link" }
 
       - name: instagram
-        label: "8 · Instagram"
+        label: "9 · Instagram"
         type: file
         path: src/content/home/instagram.yml
         format: yaml
@@ -275,7 +296,7 @@ content:
           - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, es. «Instagram»" }
           - { name: title, label: Titolo, type: string, description: "Per far risaltare una parola in corsivo colorato, mettila tra due asterischi, es. «Seguimi su *Instagram*». Senza asterischi il titolo compare tutto normale" }
           - { name: text, label: Testo, type: text, description: "Una o due frasi su cosa racconti su Instagram. Se è vuoto non compare" }
-          - { name: button_label, label: Testo del pulsante, type: string, description: "Il pulsante che porta al tuo profilo, con accanto il tuo nome (es. @piccolicuoriconsapevoli). Il profilo si cambia nelle Impostazioni. Se il testo o il profilo sono vuoti, non compaiono né il pulsante né il nome" }
+          - { name: button_label, label: Testo del pulsante, type: string, description: "La parola prima del tuo nome Instagram, dentro il pulsante che porta al tuo profilo, es. «Segui»: il pulsante diventa «Segui @piccolicuoriconsapevoli». Il nome lo aggiunge il sito dal profilo, che si cambia nelle Impostazioni. Se il testo o il profilo sono vuoti, il pulsante non compare" }
           - name: posts
             label: I post
             type: object
@@ -287,7 +308,7 @@ content:
               - { name: link, label: Link al post, type: string, description: "L'indirizzo del post: aprilo su Instagram e copia l'indirizzo, che inizia con https://www.instagram.com/. Se è vuoto, la foto compare senza link" }
 
       - name: contact
-        label: "9 · Contatti"
+        label: "10 · Contatti"
         type: file
         path: src/content/home/contact.yml
         format: yaml
