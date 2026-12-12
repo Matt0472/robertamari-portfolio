@@ -65,7 +65,7 @@ Launch in parallel, in one message, each in **review-only** mode:
 | `performance-specialist` | Lighthouse, weight, CWV | pages; components when images, fonts or JS changed |
 | `seo-specialist` | metadata, JSON-LD, indexing gate | pages, layouts, metadata |
 | `design-specialist` | composition, hierarchy, states, motion, identity, `DES-` rules | whenever UI is in the target |
-| `cms-specialist` | hardcoded content, the four-way match, the manual | always |
+| `cms-specialist` | hardcoded content, the four-way match, the field descriptions | always |
 | `code-standards-specialist` | code form against `CODE-` rules, the worker | always |
 
 Tell each one explicitly:

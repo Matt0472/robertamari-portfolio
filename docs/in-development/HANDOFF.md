@@ -110,13 +110,18 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 
 ## Dati da Roberta
 
-- **Foto originali** in alta risoluzione: la premiazione sul palco e l'originale della foto del
-  libro in libreria (oggi 600 px). Quelle di Instagram dei video sono a 720 px.
-- **File originale del logo** «Radici e Orizzonti».
-- **Date e ordine delle tappe** del percorso; università della laurea; ente del master; ente e
-  anno del corso di organizzazione eventi; ente della scuola di coaching.
-- **Dettagli del laboratorio**, oggi ipotizzati (durata, materiali, spazio, costo). Il gruppo, fino a 50
-  bambini, l'ha deciso l'utente il 12 dic 2026.
+- **Foto originali** in alta risoluzione: la premiazione sul palco (oggi 720 px, da un video),
+  l'originale della foto del libro in libreria (oggi 600 px) e la copertina dell'editore (oggi
+  529×794). I fotogrammi dei video di Instagram (mare, «gratitudine») restano a 720 px.
+- **Logo «Radici e Orizzonti»**: il 12 dic 2026 l'utente ha mandato un JPG 1080×1080 (in
+  `materiali/logo/`, non vettoriale, angoli neri). È più ricco del segno del sito: sole pieno
+  arancio sopra l'orizzonte, tronco che scende nelle radici, colline verdi ai lati, due uccelli,
+  scritta «radici & orizzonti» in un tondo con il bordo terracotta. Il segno del sito
+  (`Mark.astro`) e la favicon vanno confrontati e, se serve, resi fedeli (`MEDIA-07`, `MEDIA-08`).
+- ~~Date e ordine delle tappe; università, master, enti dei corsi~~: per ora non si mettono
+  (decisione dell'utente, 12 dic 2026).
+- ~~Dettagli del laboratorio~~ (durata, materiali, spazio, costo): confermati così come sono il
+  12 dic 2026 (lo ha riferito l'utente). Il gruppo, fino a 50 bambini, l'ha deciso l'utente.
 - **Bozze nostre: approvate da Roberta il 12 dic 2026** (lo ha riferito l'utente). Sono tutti i
   testi scritti da noi: descrizione e dati per Google, informativa privacy (conservazione dei
   messaggi 24 mesi, fornitore di posta), apertura e scheda, introduzione, fasi e obiettivi del
@@ -127,9 +132,10 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - Bologna, 13 e 15 ottobre;
   - Cornaredo, 31 ottobre, con Roberta;
   - Chieri, 7 novembre, e BREMA, 14 novembre: tolti l'11 dicembre, perché poi non si sono fatti;
-  - Cattolica, 16 dicembre, alla serra di piazza del Mercato comunale: da confermare con Roberta,
-    con l'indirizzo; il testo nuovo («Lettura animata de…, poi ognuno costruisce e decora la sua
-    lanterna») è approvato;
+  - Cattolica, 16 dicembre alle 17, alla serra del Mercato coperto: confermato dall'utente il
+    12 dic 2026 con il punto su Google Maps («Mercato Coperto di Cattolica»); il luogo porta il nome
+    che gli dà Google, così si trova. Niente via nell'evento: lo schema non ha il campo e le fonti
+    non concordano (piazza Roosevelt 5 o piazza Mercato);
   - Lanternata: 7-8, 14-15 e 21 novembre;
   - premiazione, 21 novembre.
 
@@ -210,14 +216,14 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
      token `--sun`;
    - ~~sul telefono il «Contattami» fluttuante può coprire le frecce del carosello di Ideando~~:
      risolto, ora si scansa come la freccia «Torna su»;
-   - il menu del telefono, chiudendosi, rimette `inert = false` a tutta la pagina invece di
-     ripristinare lo stato di prima (`Header.astro`): oggi è innocuo, perché le due cose a galla
-     nascoste restano `visibility: hidden`;
-   - a 400 % di zoom (320×256) «Contattami» e «Torna su» coprono buona parte dello schermo: decidere
-     con il `design-specialist` se nasconderli sugli schermi molto bassi (`A11Y-05`);
-   - a 1440×900 il «Contattami» della scheda del laboratorio resta quasi tutto fuori dallo schermo
-     quando prende il focus: la scheda è fissa da `height >= 54rem` ma le servono circa 62,5rem
-     (`Workshop.astro`, `A11Y-05`).
+   - ~~il menu del telefono rimetteva `inert = false` a tutta la pagina~~: risolto il 12 dic 2026,
+     la freccia «Torna su» sta in un contenitore che il menu rende inerte, e il suo `inert` resta
+     dello script;
+   - ~~a 400 % di zoom «Contattami» e «Torna su» coprivano buona parte dello schermo~~: risolto,
+     sotto i 25rem di altezza (zoom forte, telefono in orizzontale) non compaiono (`A11Y-05`);
+   - ~~a 1440×900 il «Contattami» della scheda del laboratorio restava fuori dallo schermo~~:
+     risolto, la scheda resta fissa solo se lo script misura che ci sta tutta tra la testata e i
+     pulsanti a galla, anche quando Roberta allunga le liste dal CMS (`A11Y-05`).
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
    960 e 1250 px, nota d'acquisto, ~~Event JSON-LD~~ (fatto il 12 dic), AVIF per apertura e «Chi
    sono». Newsreader resta con l'asse ottico: scelta dell'utente il 12 dic (debito noto).
@@ -226,67 +232,14 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 6. Pages CMS: collegare `app.pagescms.org` al repository e dare accesso a Roberta. `.pages.yml` è
    pronto e controllato da `npm run check:cms`. Ogni salvataggio di Roberta è un commit su `main`,
    quindi una pubblicazione.
-7. Manuale per Roberta (`CMS-12`). Sezioni da scrivere:
-   - apertura: la riga sopra il nome, la frase, la foto (cornice ad arco, verticale, viso al centro
-     e un po' di spazio sopra la testa), «La tua parola» e la scheda;
-   - Instagram, con il pulsante «Segui» a cui il sito aggiunge il nome del profilo; i post: ritaglio
-     quadrato preso un po' sotto il centro, sei post (ad arco, o righe da tre), l'indirizzo del post
-     copiato da Instagram;
-   - Collaborazione (Ideando): testo, logo, foto del carosello; il pulsante (per un profilo
-     Instagram si scrive solo «Segui», il sito aggiunge il nome; per un altro sito il testo intero);
-     le foto non si muovono mai da sole, si scorrono con le frecce o con il dito; sul telefono le
-     foto orizzontali vengono più basse; le frecce spariscono se le foto ci stanno tutte; ogni foto si apre in grande con la sua descrizione scritta sotto, quindi la descrizione
-     si legge anche;
-   - i simboli: «Tipo di tappa» nel percorso e «Simbolo» negli obiettivi del laboratorio (meglio uno
-     diverso per obiettivo; se è vuoto compare il germoglio);
-   - il menu in alto: la voce si accende da sola mentre si legge la sua sezione; Risorse gratuite e
-     Premio accendono «Il libro», Collaborazioni accende «Il laboratorio»;
-   - foto, copertina, ISBN ed editore del libro, e la finestrella d'acquisto (pulsanti e nota);
-   - «La tua parola» (LUCE);
-   - gli asterischi: funzionano nei titoli e nei titoletti delle sezioni, nel titolo del premio e
-     nei titoli di 404 e privacy; nella nota d'acquisto danno colore e peso, non il corsivo; nei
-     titoli delle tre schede del laboratorio non si vedono; nel titolo del libro compaiono come
-     sono; nel link alla privacy in fondo alla pagina e nel titolo della scheda del browser
-     spariscono;
-   - una foto senza descrizione non compare;
-   - 404 e privacy, con «Descrizione della pagina» (il testo per la condivisione; se è vuota non
-     c'è) e «Ultimo aggiornamento»;
-   - «Risorse gratuite»: caricare un PDF, sostituirlo con una versione nuova, togliere un
-     materiale, ricavare l'anteprima dalla prima pagina del PDF;
-   - come funziona: accesso da app.pagescms.org; ogni salvataggio è una pubblicazione e il sito si
-     aggiorna da solo in pochi minuti; i campi obbligatori (se uno resta vuoto il sito non si
-     aggiorna); come tornare a una versione precedente; le librerie «Immagini» e «PDF da scaricare»;
-   - impostazioni: nome, riga sotto il nome, «Contattami» unico per tutto il sito (sul telefono
-     resta in basso mentre scorri, accanto a una freccia tonda che riporta all'inizio della pagina:
-     la freccia non ha testo e non si modifica dal CMS); l'email (i messaggi del modulo arrivano
-     alla casella impostata dal tecnico: cambiarla qui non li sposta);
-     profilo Instagram, zona (scritta anche in «Zona» nelle informazioni pratiche del laboratorio:
-     se cambia, aggiornarle entrambe), partita IVA; descrizione per Google (circa 155 caratteri); il
-     mestiere per Google, che non compare sulla pagina; immagine social 1200×630, con la copertina
-     al suo posto se manca;
-   - le etichette delle sezioni sono le voci del menu: se un'etichetta è vuota, la voce sparisce;
-   - Chi sono: biografia a paragrafi (il primo più grande), formazione, percorso dalla tappa più
-     vecchia alla più recente (l'ultima si illumina);
-   - il libro: titolo senza asterischi, sottotitolo, trama (il primo paragrafo più grande),
-     personaggi, «Com'è nato», citazione senza virgolette, valori brevi e di lunghezza simile; i
-     pulsanti d'acquisto (il primo è quello in evidenza ed è il link che Google collega al libro;
-     ogni pulsante vuole testo e indirizzo); genere ed età di lettura (in cifre), che non compaiono
-     sulla pagina;
-   - il premio: foto verticale 9:16; la sezione sparisce se è tutta vuota;
-   - il laboratorio: fasi e obiettivi (con un numero dispari l'ultimo obiettivo occupa la riga), «Per
-     chi è» e «Dove si può fare», informazioni pratiche (servono etichetta e valore), foto;
-   - foto con bambini solo con il consenso scritto dei genitori, meglio mani e lanterne che volti
-     (`MEDIA-02`);
-   - eventi: aggiungerne uno, «Data» (il primo giorno) e «Data da mostrare», l'orario che sparisce
-     negli eventi passati, il passaggio da solo tra i passati, la locandina intera con la sua
-     descrizione, il «Link per informazioni» e il testo del link (se è vuoto compare il nome del
-     sito), «Bozza» per nasconderlo, la sezione che esce dal menu senza eventi;
-   - contatti: pulsante email, scelte di «Cosa ti interessa», nota sotto il pulsante, messaggio
-     dopo l'invio.
+7. ~~Manuale per Roberta~~: **non serve**, l'ha deciso l'utente il 12 dic 2026; tolto dal
+   canone (`CMS-12`–`CMS-14` e `SEO-11` ritirate) e dagli agenti. A Roberta bastano le
+   descrizioni dei campi in `.pages.yml` (`CMS-15`).
 
 ## Da chiudere prima del go-live
 
-- Foto originali al posto di quelle da 720 px; dati ipotizzati sostituiti (`CMS-10`).
+- Foto originali al posto di quelle piccole (`MEDIA-01`); i dati ipotizzati del laboratorio li ha
+  confermati Roberta il 12 dic 2026.
 - **Sito online su https://robertamari.it dal 12 dic 2026, lanciato lo stesso giorno** (runbook
   `GIT-07` percorso con l'utente):
   - Cloudflare, fatto dall'utente: zona attiva (record di register.it tolti, tenuto `_dmarc`);
@@ -314,17 +267,18 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   `not_configured` e il modulo propone l'email.
 - ~~`PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`)~~: acceso il 12 dic 2026.
 - `/audit` senza bloccanti di accessibilità (`A11Y-01`).
-- Manuale di Roberta pubblicato nel percorso riservato e consegnato (`CMS-12`, `CMS-13`).
+- ~~Manuale di Roberta pubblicato nel percorso riservato e consegnato (`CMS-12`, `CMS-13`)~~: non serve (decisione dell'utente, 12 dic 2026).
 - Pages CMS collegato e accesso di Roberta provato con un salvataggio vero; controllare allora che
   il nome dei file nuovi degli eventi segua la data dell'evento e non il giorno di creazione
   (`filename` in `.pages.yml`).
 - **Motori di ricerca, il giorno del lancio** (chiesto dall'utente il 12 dic 2026):
   - Google Search Console: ~~verificare il dominio~~ (proprietà Dominio `robertamari.it`,
     verificata dall'utente il 12 dic 2026 con un record TXT `google-site-verification` su
-    Cloudflare: il record resta nel DNS, Google lo ricontrolla); manca inviare la sitemap
-    (`https://robertamari.it/sitemap-index.xml`).
-  - Bing Webmaster Tools: importare il sito da Search Console e inviare la sitemap. Bing alimenta
-    anche Copilot, DuckDuckGo ed Ecosia, e la ricerca di ChatGPT.
+    Cloudflare: il record resta nel DNS, Google lo ricontrolla); sitemap
+    (`https://robertamari.it/sitemap-index.xml`) inviata e indicizzazione della home richiesta
+    dall'utente il 12 dic 2026.
+  - ~~Bing Webmaster Tools~~: sito importato da Search Console dall'utente il 12 dic 2026. Bing
+    alimenta anche Copilot, DuckDuckGo ed Ecosia, e la ricerca di ChatGPT.
   - IndexNow: chiave in un file statico in `public/` (non è un segreto) e un avviso a ogni
     pubblicazione, perché Bing e Yandex ricevano subito le pagine nuove o cambiate. Da decidere
     come: il tasto «Crawler Hints» di Cloudflare lo fa da solo, altrimenti un passo dopo il build.

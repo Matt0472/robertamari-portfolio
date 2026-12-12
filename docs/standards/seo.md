@@ -14,7 +14,7 @@
   (titolo, autrice, ISBN, editore, età, premio) e `Event` per gli appuntamenti futuri. Dati dal CMS,
   mai inventati (`CMS-10`).
 - **SEO-06** — **`sitemap.xml`** via `@astrojs/sitemap`; privacy, grazie, invio non riuscito e 404
-  sono `noindex` ed escluse dalla sitemap, come il manuale (`CMS-13`).
+  sono `noindex` ed escluse dalla sitemap.
 - **SEO-07** — **Copy orientato alle ricerche** reali in modo naturale ("lettura animata scuola
   dell'infanzia", "laboratorio lanterne bambini", "Il richiamo delle lanterne", "Roberta Mari
   autrice"), senza keyword stuffing. Le scelte di copy restano di Roberta.
@@ -31,4 +31,4 @@
   build, `PUBLIC_SITE_INDEXABLE=true` (`CODE-14`), impostato dall'utente nel build di produzione su
   Cloudflare il giorno del dominio. Ogni altra build (locale, anteprime, indirizzo `workers.dev`) ha
   `robots.txt` con `Disallow: /` e `<meta name="robots" content="noindex">` su ogni pagina.
-- **SEO-11** — Il percorso del manuale **non compare mai** in `robots.txt` (`CMS-13`).
+- **SEO-11** — **Ritirata il 12 dic 2026** con il manuale di Roberta (`CMS-12`–`CMS-14`).

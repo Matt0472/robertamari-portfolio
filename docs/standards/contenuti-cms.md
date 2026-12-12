@@ -51,12 +51,7 @@ tocca solo un tecnico.
 
 ## Manuale di Roberta
 
-- **CMS-12** — Il progetto ha un **manuale d'uso per Roberta**, fatto come su softairmilano:
-  sorgente in `docs/manuale-cliente.html` (frammento: `<title>` + `<style>` + corpo), generato in
-  `public/<percorso-non-indovinabile>/index.html` (`noindex, nofollow`, `no-referrer`) da uno script in
-  `scripts/` incluso in `dev` e `build`.
-- **CMS-13** — Il manuale è **riservato**: non è linkato da nessuna pagina, non è in sitemap e **non
-  compare in `robots.txt`**.
-- **CMS-14** — Il manuale è **sincronizzato col sito**: ogni campo modificabile è spiegato, e si
-  aggiorna **nella stessa modifica** che cambia `.pages.yml`. Finché non esiste, le sezioni da scrivere
-  si annotano nell'handoff.
+- **CMS-12**, **CMS-13**, **CMS-14** — **Ritirate il 12 dic 2026**: il manuale d'uso per Roberta non
+  serve, l'ha deciso l'utente. Roberta si orienta con le descrizioni dei campi in Pages CMS, che per
+  questo restano complete e aggiornate nella stessa modifica che cambia un campo (`CMS-15`). Gli ID
+  non si riusano.

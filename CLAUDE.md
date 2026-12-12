@@ -90,7 +90,7 @@ l'utente lo chieda**; i lavori che toccano più materie li delegano a più speci
 | Materia | Specialista |
 |---|---|
 | Aspetto: composizione, gerarchia, tipografia, motion, stati, navigazione, UX dei form | `design-specialist` |
-| Contenuti: campi CMS, `src/content`, `.pages.yml`, schema, manuale di Roberta | `cms-specialist` |
+| Contenuti: campi CMS, `src/content`, `.pages.yml`, schema | `cms-specialist` |
 | Asset: foto reali, copertina, logo, favicon, ottimizzazione | `asset-specialist` |
 | Forma del codice: Astro, CSS, script, worker, dipendenze | `code-standards-specialist` |
 | Accessibilità WCAG 2.2 AA (**bloccante**) | `accessibility-specialist` |
@@ -133,5 +133,5 @@ l'utente lo chieda**; i lavori che toccano più materie li delegano a più speci
   di uno screenshot aspetta che le animazioni di comparsa siano finite (`data-reveal`).
 - **Uso efficiente di token e risorse, puntando al miglior risultato**: pianifica prima di agire,
   riusa ciò che è già noto, output concisi.
-- **Non creare documentazione non richiesta**, tranne il manuale di Roberta (`CMS-12`).
+- **Non creare documentazione non richiesta.**
 - I **materiali privati** (PDF del libro, foto originali) stanno in `materiali/`, esclusa da git.

@@ -68,8 +68,7 @@ Enter plan mode. The plan names, concretely:
 
 - which **files** change (`CODE-03`) and which shared components get reused;
 - the **content model**: new fields in `src/content.config.ts`, `src/content/` and `.pages.yml`, their
-  Italian labels and descriptions, and the manual section that documents them (`CMS-03`, `CMS-04`,
-  `CMS-14`, `CMS-15`);
+  Italian labels and descriptions, which are Roberta's only guide (`CMS-03`, `CMS-04`, `CMS-15`);
 - which **specialists** do which part (table in `CLAUDE.md`);
 - which **canon rules** constrain the work, by ID;
 - which **assets** are needed and where they come from;

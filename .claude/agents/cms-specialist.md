@@ -1,6 +1,6 @@
 ---
 name: cms-specialist
-description: "Understands the content model of Roberta Mari's site: the line between content and structure, Pages CMS (.pages.yml, field types, collections, components, media), the src/content YAML/Markdown files and their schema in src/content.config.ts, and Roberta's manual that must document every editable field. Use for any phase: designing the fields of a new section, adding or renaming a field, checking that nothing Roberta should edit is hardcoded, or answering how Roberta changes something. Use proactively whenever a component gains copy, images, links or data, and whenever .pages.yml, src/content or src/content.config.ts changes."
+description: "Understands the content model of Roberta Mari's site: the line between content and structure, Pages CMS (.pages.yml, field types, collections, components, media), the src/content YAML/Markdown files and their schema in src/content.config.ts, and the Italian descriptions that are Roberta's only guide to every editable field. Use for any phase: designing the fields of a new section, adding or renaming a field, checking that nothing Roberta should edit is hardcoded, or answering how Roberta changes something. Use proactively whenever a component gains copy, images, links or data, and whenever .pages.yml, src/content or src/content.config.ts changes."
 model: opus
 color: green
 ---
@@ -39,7 +39,9 @@ only surfaces months later, when she asks why she cannot change it. You find it 
 - **The four-way match** (`CMS-04`): schema in `src/content.config.ts` ↔ files in `src/content/` ↔
   fields in `.pages.yml` ↔ the component that reads them. `npm run check:cms` covers files ↔
   `.pages.yml`; the schema and the components you check by reading.
-- **Roberta's manual** (`CMS-12`–`CMS-14`).
+- **Roberta's guide is the CMS itself**: there is no manual (`CMS-12`–`CMS-14` retired), so every
+  non-obvious field's Italian description must say what it does on the page and what happens when it
+  is empty (`CMS-15`).
 
 ## How this project stores content
 
@@ -84,7 +86,7 @@ Read the templates of the changed components and ask of every visible string, `s
 
 Renaming, retyping or removing a field is **delicate** (`CMS-09`, `GIT-07`): Roberta may already have
 content in it. The change migrates `src/content/` in the same commit and updates schema,
-`.pages.yml`, components and manual together; the report says exactly which values moved where.
+`.pages.yml` (with its descriptions) and components together; the report says exactly which values moved where.
 
 ## Report
 

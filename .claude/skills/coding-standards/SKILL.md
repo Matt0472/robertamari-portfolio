@@ -15,7 +15,7 @@ there is only ever one copy to keep current.
 | Doing | Read |
 |---|---|
 | Anything | `docs/standards/README.md` — index, where things live, non-negotiables, known debt, how to change a rule |
-| Adding copy, images, links or data; touching `src/content`, `src/content.config.ts` or `.pages.yml`; Roberta's manual | `docs/standards/contenuti-cms.md` — `CMS-` |
+| Adding copy, images, links or data; touching `src/content`, `src/content.config.ts` or `.pages.yml` | `docs/standards/contenuti-cms.md` — `CMS-` |
 | Writing components, layouts, CSS, scripts or the worker; adding a dependency; config | `docs/standards/codice.md` — `CODE-` |
 | Designing or restyling; colours, type, motion; anything that may already have been rejected | `docs/standards/design.md` — `DES-` (tokens in `src/styles/global.css`) |
 | Photos, children, cover, logo, favicon | `docs/standards/media.md` — `MEDIA-` |

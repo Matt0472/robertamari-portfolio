@@ -25,7 +25,7 @@
   src/assets/images/       immagini dei contenuti
   worker/                  Cloudflare Worker (modulo di contatto)
   scripts/                 script di servizio
-  docs/                    regole, handoff, audit, sorgente del manuale
+  docs/                    regole, handoff, audit
   public/                  favicon e file statici
   ```
 
