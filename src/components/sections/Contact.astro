@@ -160,7 +160,8 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
             </p>
           </div>
 
-          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language="it" />}
+          {/* Turnstile's widget, drawn here by the script below once the form is near (PERF-08) */}
+          {turnstileKey && <div class="form__turnstile" data-turnstile={turnstileKey} />}
 
           <div class="form__actions">
             <button class="button form__submit" type="submit" data-submit>
@@ -187,13 +188,12 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
   </div>
 </section>
 
-{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
-
 <script>
   import { EMAIL_RE, type ContactError, type ContactResult } from '../../lib/contact';
 
   // Failures the visitor cannot fix in the form: the email is offered as the way through.
-  const emailFallback: ContactError[] = ['not_configured', 'send', 'request'];
+  // 'verification' too: when a filter or blocker stops the anti-spam check, retrying cannot help.
+  const emailFallback: ContactError[] = ['not_configured', 'send', 'request', 'verification'];
   type Field = HTMLInputElement | HTMLTextAreaElement;
 
   // Each message says what is wrong and how to fix it (A11Y-12).
@@ -228,6 +228,84 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
       .filter((field): field is Field => field instanceof HTMLElement);
     let attempted = false;
     let busy = false;
+
+    /*
+     * Turnstile, the one third party (CODE-09), stays off the first load (PERF-08): its script is
+     * fetched once, when the form comes within a screen of the view or takes focus, whichever is
+     * first. Rendered explicitly, the widget takes the size that fits the form (RESP-02).
+     */
+    const challenge = form.querySelector<HTMLElement>('[data-turnstile]');
+    const sitekey = challenge?.dataset.turnstile;
+    let widgetId: string | null | undefined;
+
+    if (challenge && sitekey) {
+      let size: TurnstileOptions['size'] | undefined;
+      // The CSS decides, with the same container query that reserves the widget's height.
+      const sizeFor = (): TurnstileOptions['size'] =>
+        getComputedStyle(challenge).getPropertyValue('--turnstile-size').trim() === 'compact' ? 'compact' : 'flexible';
+      const render = (turnstile: Turnstile) => {
+        size = sizeFor();
+        widgetId = turnstile.render(challenge, {
+          sitekey,
+          size,
+          language: 'it',
+          // The card is always light, whatever the device's theme.
+          theme: 'light',
+        });
+      };
+
+      // A phone turned upright can leave a flexible widget wider than the form: it is drawn again
+      // at the size that fits, with a fresh challenge. Not while it has focus, which would fall to
+      // the page (A11Y-05): then on the next focus elsewhere in the form.
+      const redraw = () => {
+        const { turnstile } = window;
+        if (!turnstile || !widgetId || sizeFor() === size) return;
+        if (challenge.contains(document.activeElement)) return;
+        turnstile.remove(widgetId);
+        render(turnstile);
+      };
+      const resize = new ResizeObserver(redraw);
+      form.addEventListener('focusin', redraw);
+
+      // Focus entering Turnstile's cross-origin frame ignores scroll-padding-top and can leave its
+      // checkbox under the sticky header (A11Y-05); this window blurs when that happens.
+      window.addEventListener('blur', () => {
+        requestAnimationFrame(() => {
+          if (!challenge.contains(document.activeElement)) return;
+          const { top, bottom } = challenge.getBoundingClientRect();
+          const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          if (top < padding || bottom > innerHeight) challenge.scrollIntoView({ block: 'start' });
+        });
+      });
+
+      // A screen of margin leaves time for the script and the challenge before the first field.
+      const near = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) load();
+        },
+        { rootMargin: '100% 0px' },
+      );
+
+      let requested = false;
+      const load = () => {
+        if (requested) return;
+        requested = true;
+        near.disconnect();
+        form.removeEventListener('focusin', load);
+        window.onContactTurnstileLoad = () => {
+          if (!window.turnstile) return;
+          render(window.turnstile);
+          resize.observe(challenge);
+        };
+        const script = document.createElement('script');
+        script.src =
+          'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onContactTurnstileLoad';
+        document.head.append(script);
+      };
+
+      near.observe(form);
+      form.addEventListener('focusin', load);
+    }
 
     const errorOf = (field: HTMLElement) =>
       field.closest('.field')?.querySelector<HTMLElement>('[data-error]') ?? null;
@@ -302,6 +380,17 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
         return;
       }
 
+      // The check is still running, or asks for a tick: say so here, with the email as the way
+      // through when it cannot pass. Without a widget (script blocked) the worker answers instead.
+      if (widgetId && !window.turnstile?.getResponse(widgetId)) {
+        setStatus(
+          'error',
+          'La verifica anti-spam qui sopra non è ancora completa: aspetta il segno di spunta, o spunta la casella se te lo chiede, poi invia di nuovo.',
+          true,
+        );
+        return;
+      }
+
       busy = true;
       submit.setAttribute('aria-disabled', 'true');
       submitLabel.textContent = 'Invio in corso…';
@@ -347,7 +436,8 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
         busy = false;
         submit.removeAttribute('aria-disabled');
         submitLabel.textContent = idleLabel;
-        (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+        // A token is good for one check: the next attempt gets a fresh one.
+        if (widgetId) window.turnstile?.reset(widgetId);
       }
     });
   }
@@ -586,6 +676,30 @@ const emailHref = settings.email ? `mailto:${settings.email}` : '';
 
   .field__error :global(.icon) {
     margin-top: 0.05em;
+  }
+
+  /* Turnstile's widget at Cloudflare's fixed sizes, in px: flexible (65px tall) from 300px wide,
+     compact (140px) below; the script reads --turnstile-size, and the height is held (PERF-03). */
+  .form__turnstile {
+    --turnstile-size: flexible;
+    display: none;
+    min-width: 0; /* the widget's 300px must not widen the form */
+    line-height: 0; /* no line box under its inline frame */
+  }
+
+  :global(.js) .form__turnstile {
+    display: block;
+    height: 65px;
+  }
+
+  @container (width < 300px) {
+    .form__turnstile {
+      --turnstile-size: compact;
+    }
+
+    :global(.js) .form__turnstile {
+      height: 140px;
+    }
   }
 
   .form__actions {

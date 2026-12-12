@@ -312,29 +312,33 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 ## Da chiudere prima del go-live
 
 - Foto originali al posto di quelle da 720 px; dati ipotizzati sostituiti (`CMS-10`).
+- **Sito online su https://robertamari.it dal 12 dic 2026, ancora `noindex`** (runbook `GIT-07`
+  percorso con l'utente):
+  - Cloudflare, fatto dall'utente: zona attiva (record di register.it tolti, tenuto `_dmarc`);
+    Email Routing (MX, SPF, DKIM) e `roberta.mari1993@gmail.com` verificata; dominio abilitato
+    all'invio (Email Sending, record su `cf-bounce`); widget Turnstile Managed con il solo
+    hostname `robertamari.it`; Worker `robertamari` collegato al repository (build
+    `npm run build`, deploy `npx wrangler deploy`, Preview builds spente), variabile di build
+    `PUBLIC_TURNSTILE_SITE_KEY`, segreto `TURNSTILE_SECRET`; `www` (AAAA `100::` proxied) con
+    redirect 301 al dominio senza `www`; «Always Use HTTPS» acceso; Bot Preference Sync e «Share
+    site and page insights» spenti fino al lancio. **Ogni push su `main` va in produzione.**
+  - verificato: home 200, `noindex` e `robots.txt` chiuso, cache di `/_astro/*` a un anno, 404,
+    redirect di `http` e `www` con percorso e query; prova vera del modulo fatta dall'utente,
+    arrivata nella posta in arrivo di Roberta.
+  - Turnstile rifiuta i browser automatici (errore 600010): la prova del modulo dal vivo la fa una
+    persona, non un agente.
+  - DMARC: è ancora il nostro `p=none` (Cloudflare proponeva `p=reject`). Se «Mostra originale»
+    sul messaggio di prova dà SPF, DKIM e DMARC PASS, passare a `p=reject` con l'ok dell'utente.
+  - poi: spegnere l'anteprima GitHub Pages (`.github/workflows/pages.yml` e Pages nelle
+    impostazioni del repository) e togliere la riga di debito `SEO-10` nel README; al lancio,
+    variabile di build `PUBLIC_SITE_INDEXABLE=true` (`SITE_URL` non serve: il predefinito è già
+    `https://robertamari.it`).
 - Invio delle email (verificato sulla documentazione Cloudflare, 12 dic 2026): verso un indirizzo
-  verificato, quello di Roberta, l'invio è gratuito anche sul piano Workers Free e non conta nella
-  quota giornaliera; restano solo limiti anti-raffica per zona, senza numeri pubblicati. Cloudflare
-  ora chiama «legacy» l'invio da un dominio con solo Email Routing e consiglia di registrare il
-  dominio anche per l'invio (Email Service): farlo nel runbook.
-- Dominio, Email Routing e binding `send_email`, chiavi Turnstile. `TURNSTILE_SECRET` e
-  `PUBLIC_TURNSTILE_SITE_KEY` vanno impostate insieme: se c'è solo il segreto, ogni invio fallisce.
+  verificato l'invio è gratuito anche su Workers Free, senza quota («0 / ∞» nel pannello). Se
+  l'invio non è pronto (dominio non abilitato, destinatario non verificato) il worker risponde
+  `not_configured` e il modulo propone l'email.
 - `PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`).
-- `wrangler.jsonc` senza `routes` pubblica anche su `*.workers.dev`, con il build indicizzabile:
-  dichiarare il dominio in `routes` con `custom_domain: true`, oppure `workers_dev: false` e
-  `preview_urls: false` (`SEO-10`).
 - `/audit` senza bloccanti di accessibilità (`A11Y-01`).
-- Cache dei file con l'impronta: `public/_headers` con `/_astro/*` →
-  `Cache-Control: public, max-age=31536000, immutable` (i Workers servono gli asset con
-  `max-age=0`, e Lighthouse lo segnala sul dominio vero). Cambia il comportamento della produzione:
-  è un interruttore dell'utente (`GIT-08`), dall'audit performance del 12 dic.
-- Build di produzione: fermarlo se `PUBLIC_SITE_INDEXABLE=true` arriva senza `SITE_URL`, altrimenti
-  canonical, sitemap e JSON-LD puntano al dominio ipotizzato (`astro.config.mjs`). Le due variabili
-  vanno nelle variabili di build di Workers Builds, non nelle `vars` di `wrangler.jsonc`, che
-  valgono solo a runtime. `www.<dominio>` va rediretto al dominio senza `www`.
-- Turnstile caricato solo quando il modulo si avvicina o riceve il focus, con
-  `turnstile.render(…, { size: 'flexible' })`, così risolve anche i 300 px a 320 (`PERF-08`,
-  `RESP-02`): il disegno è nell'audit performance del 12 dic.
 - Manuale di Roberta pubblicato nel percorso riservato e consegnato (`CMS-12`, `CMS-13`).
 - Pages CMS collegato e accesso di Roberta provato con un salvataggio vero; controllare allora che
   il nome dei file nuovi degli eventi segua la data dell'evento e non il giorno di creazione
