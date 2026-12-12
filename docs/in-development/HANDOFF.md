@@ -287,8 +287,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 ## Da chiudere prima del go-live
 
 - Foto originali al posto di quelle da 720 px; dati ipotizzati sostituiti (`CMS-10`).
-- **Sito online su https://robertamari.it dal 12 dic 2026, ancora `noindex`** (runbook `GIT-07`
-  percorso con l'utente):
+- **Sito online su https://robertamari.it dal 12 dic 2026, lanciato lo stesso giorno** (runbook
+  `GIT-07` percorso con l'utente):
   - Cloudflare, fatto dall'utente: zona attiva (record di register.it tolti, tenuto `_dmarc`);
     Email Routing (MX, SPF, DKIM) e `roberta.mari1993@gmail.com` verificata; dominio abilitato
     all'invio (Email Sending, record su `cf-bounce`); widget Turnstile Managed con il solo
@@ -306,20 +306,23 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
     portato a `p=reject` dall'utente il 12 dic 2026, così nessuno può spedire fingendosi
     `@robertamari.it`.
   - anteprima GitHub Pages spenta dall'utente e workflow tolto il 12 dic 2026.
-  - al lancio: variabile di build `PUBLIC_SITE_INDEXABLE=true` in Workers Builds (`SITE_URL` non
-    serve: il predefinito è già `https://robertamari.it`).
+  - lancio: variabile di build `PUBLIC_SITE_INDEXABLE=true` accesa dall'utente in Workers Builds
+    il 12 dic 2026 (`SITE_URL` non serve: il predefinito è già `https://robertamari.it`).
 - Invio delle email (verificato sulla documentazione Cloudflare, 12 dic 2026): verso un indirizzo
   verificato l'invio è gratuito anche su Workers Free, senza quota («0 / ∞» nel pannello). Se
   l'invio non è pronto (dominio non abilitato, destinatario non verificato) il worker risponde
   `not_configured` e il modulo propone l'email.
-- `PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`).
+- ~~`PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`)~~: acceso il 12 dic 2026.
 - `/audit` senza bloccanti di accessibilità (`A11Y-01`).
 - Manuale di Roberta pubblicato nel percorso riservato e consegnato (`CMS-12`, `CMS-13`).
 - Pages CMS collegato e accesso di Roberta provato con un salvataggio vero; controllare allora che
   il nome dei file nuovi degli eventi segua la data dell'evento e non il giorno di creazione
   (`filename` in `.pages.yml`).
 - **Motori di ricerca, il giorno del lancio** (chiesto dall'utente il 12 dic 2026):
-  - Google Search Console: verificare il dominio (record DNS su Cloudflare) e inviare la sitemap.
+  - Google Search Console: ~~verificare il dominio~~ (proprietà Dominio `robertamari.it`,
+    verificata dall'utente il 12 dic 2026 con un record TXT `google-site-verification` su
+    Cloudflare: il record resta nel DNS, Google lo ricontrolla); manca inviare la sitemap
+    (`https://robertamari.it/sitemap-index.xml`).
   - Bing Webmaster Tools: importare il sito da Search Console e inviare la sitemap. Bing alimenta
     anche Copilot, DuckDuckGo ed Ecosia, e la ricerca di ChatGPT.
   - IndexNow: chiave in un file statico in `public/` (non è un segreto) e un avviso a ogni
