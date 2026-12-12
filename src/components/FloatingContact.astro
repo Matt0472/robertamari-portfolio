@@ -29,7 +29,9 @@ const settings = await getSection('settings');
   if (floating && hero) {
     const visible = new Set<Element>();
     const update = () => {
-      const show = ![hero, ...away, ...beneath].some((element) => visible.has(element));
+      const clear = ![hero, ...away, ...beneath].some((element) => visible.has(element));
+      // Never hidden under the keyboard's focus: going inert would drop it (A11Y-05).
+      const show = clear || document.activeElement === floating;
       floating.classList.toggle('is-shown', show);
       floating.inert = !show;
     };
@@ -47,6 +49,8 @@ const settings = await getSection('settings');
     // The bottom fifth of the view, where the pill sits (the same strip as the arrow's).
     const strip = new IntersectionObserver(record, { rootMargin: '-80% 0px 0px 0px' });
     beneath.forEach((element) => strip.observe(element));
+    // Once the focus leaves, it steps aside if it should.
+    floating.addEventListener('blur', update);
   }
 </script>
 
