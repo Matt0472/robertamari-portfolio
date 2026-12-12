@@ -73,8 +73,10 @@ const navigation = await getNavigation();
   if (header && toggle && menu) {
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     const outside = () => [
-      ...Array.from(document.body.children).filter((element) => element !== header),
-      ...Array.from(header.querySelectorAll('[data-menu-outside]')),
+      ...Array.from(document.body.children).filter(
+        (element): element is HTMLElement => element instanceof HTMLElement && element !== header,
+      ),
+      ...Array.from(header.querySelectorAll<HTMLElement>('[data-menu-outside]')),
     ];
     const focusables = () => [toggle, ...Array.from(menu.querySelectorAll<HTMLElement>('a[href], button'))];
 
@@ -82,7 +84,8 @@ const navigation = await getNavigation();
       toggle.setAttribute('aria-expanded', String(open));
       header.toggleAttribute('data-open', open);
       document.documentElement.classList.toggle('menu-open', open);
-      for (const element of outside()) (element as HTMLElement).inert = open;
+      // Never the floating controls themselves: they sit inside these and keep their own inert, set by their scripts.
+      for (const element of outside()) element.inert = open;
       if (open) {
         // Lenis, when it runs, is paused while the menu is open.
         window.smoothScroll?.stop();

@@ -94,7 +94,7 @@ const gallery = workshop.gallery.flatMap((item) => {
       )
     }
 
-    <div class="sheet" data-reveal>
+    <div class="sheet" data-reveal data-sheet>
       {
         audience.length > 0 && (
           <div class="sheet__group">
@@ -169,6 +169,26 @@ const gallery = workshop.gallery.flatMap((item) => {
     )
   }
 </section>
+
+<script>
+  /*
+   * The card stays in view only if it fits whole between the header and the floating controls,
+   * its button included (A11Y-05). Measured, not guessed: its lists come from the CMS and can
+   * grow. The room is the page's own scroll padding, the same that focus scrolling keeps clear.
+   */
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]');
+
+  if (sheet) {
+    const root = document.documentElement;
+    const fit = () => {
+      const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(root);
+      const room = window.innerHeight - (parseFloat(scrollPaddingTop) || 0) - (parseFloat(scrollPaddingBottom) || 0);
+      sheet.toggleAttribute('data-sticky', sheet.offsetHeight <= room);
+    };
+    new ResizeObserver(fit).observe(sheet);
+    window.addEventListener('resize', fit);
+  }
+</script>
 
 <style>
   .workshop {
@@ -457,9 +477,9 @@ const gallery = workshop.gallery.flatMap((item) => {
     }
   }
 
-  /* The card follows the reader only where it fits in the viewport whole. */
-  @media (width >= 60rem) and (height >= 54rem) {
-    .sheet {
+  /* The card follows the reader only where the script has measured that it fits */
+  @media (width >= 60rem) {
+    .sheet[data-sticky] {
       position: sticky;
       top: calc(var(--header-height) + var(--space-lg));
     }

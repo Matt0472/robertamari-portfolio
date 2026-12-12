@@ -176,6 +176,13 @@
   }
 }
 
+/* Very short views hide the floating controls (BackToTop, FloatingContact): nothing to clear */
+@media (height < 25rem) {
+  :root {
+    --floating-clearance: 0px; /* px, not 0: it goes into max() in the footer */
+  }
+}
+
 /*
  * Context: what text, marks and lines use on the current ground. .evening switches them;
  * .daylight brings them back for a card laid on the evening (the contact form).

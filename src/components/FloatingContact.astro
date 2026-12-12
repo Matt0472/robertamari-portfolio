@@ -31,8 +31,7 @@ const settings = await getSection('settings');
     const update = () => {
       const show = ![hero, ...away, ...beneath].some((element) => visible.has(element));
       floating.classList.toggle('is-shown', show);
-      // The open menu keeps the rest of the page inert (A11Y-08): a late report must not undo that.
-      floating.inert = !show || document.documentElement.classList.contains('menu-open');
+      floating.inert = !show;
     };
     const record = (entries: IntersectionObserverEntry[]) => {
       for (const entry of entries) {
@@ -88,6 +87,14 @@ const settings = await getSection('settings');
     @media (prefers-reduced-motion: reduce) {
       :global(.js) .floating {
         transform: none;
+      }
+    }
+
+    /* Very short views (400 % zoom, a phone on its side): the text comes first (A11Y-05).
+       global.css drops --floating-clearance at the same height. */
+    @media (height < 25rem) {
+      :global(.js) .floating {
+        display: none;
       }
     }
   }
