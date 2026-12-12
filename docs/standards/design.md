@@ -23,8 +23,9 @@ sta nell'agente `design-specialist`; i **valori** stanno in `src/styles/global.c
   crema `#FAF7F2` e crema scuro `#F2EDE4` per i fondi, corteccia `#3D2B1F` per i titoli, prugna
   `#5C4B6B` per il testo, `#6B4C38` per il testo attenuato, brace `#9B3922` e brace chiara
   `#C4512E` per l'accento, oro `#E8A44A`, pesca `#F4C6A1` e pesca chiaro `#FAE8D8`, cielo
-  `#C8D8E8` per l'alba. I valori vivono in `src/styles/global.css`. I **caratteri** sono in
-  definizione: approvati su una prova vera, questa regola li nomina.
+  `#C8D8E8` per l'alba. I valori vivono in `src/styles/global.css`. **Caratteri** (approvati
+  dall'utente il 12 dic 2026): **Newsreader** per i titoli e **DM Sans** per il testo, self-hosted
+  con @fontsource.
 
 ## Gerarchia e azione
 

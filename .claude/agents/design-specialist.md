@@ -48,7 +48,7 @@ judged as finished.
 | Composition, hierarchy, spacing rhythm, type scale | Contrast ratios, focus, ARIA, reduced-motion wiring → `accessibility-specialist` |
 | Motion design (what moves, when, why) | Image/font/JS weight, LCP, CLS → `performance-specialist` |
 | Interaction states, navigation, form UX | Breakpoint mechanics, overflow, tap-target size → `responsive-specialist` |
-| Which image a section needs (ratio, focal point, mood) | Producing and processing it, the logo redraw → `asset-specialist` |
+| Which image a section needs (ratio, focal point, mood) | Producing and processing it → `asset-specialist` |
 | Which copy slots a section has | Whether each is a CMS field → `cms-specialist`; meta and headings → `seo-specialist` |
 
 ## The identity, translated into craft

@@ -34,7 +34,7 @@ plausible assumption:
 - **assets**: real photos available? Children recognisable → consent (`MEDIA-03`). No AI images of
   people or the book (`MEDIA-02`);
 - **dependencies**: does it need something not set up yet (domain, Email Routing for the form,
-  Turnstile keys, the logo file)?
+  Turnstile keys)?
 
 **Check the working tree.** `git status`, and `git pull` once a remote exists. If there are uncommitted
 changes that are not this work, say so before touching anything.

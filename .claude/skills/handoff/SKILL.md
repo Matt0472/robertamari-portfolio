@@ -55,7 +55,7 @@ Never copy the canon into the handoff: link the rule (`DES-10`, `SEO-10`).
    - **Stato attuale** — sections done, key components, commits, what is online versus only local.
    - **In attesa dell'utente** — what has been shown and waits for an ok (`MEDIA-04`, `GIT-01`), and
      the open choices (style proposals, copy).
-   - **Dati da Roberta** — everything still missing (`CMS-10`): photos, logo file, contacts, dates and
+   - **Dati da Roberta** — everything still missing (`CMS-10`): photos, contacts, dates and
      places of her path, workshop details, award details, confirmations of drafted copy.
    - **Cosa ha funzionato** — approaches that worked, with exact commands.
    - **Cosa NON ha funzionato / trappole** — what failed and **why**. The most valuable section. A
