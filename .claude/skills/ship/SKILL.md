@@ -95,7 +95,7 @@ start a smaller version of it.
 - **Boy Scout rule within its containment test** (`GIT-06`).
 - **Checks**: `npm run build`, `npm run check` and `npm run check:cms` must pass (`CODE-12`). When the
   worker or the form changed, also `npm run preview:worker` and a real submission against
-  `http://localhost:8787` (without Email Routing the expected answer is `not_configured`).
+  `http://localhost:8787` (locally the email is only simulated: the expected answer is a success).
 - **Verify in a real browser** (the app's built-in browser or Playwright MCP): desktop 1440 and a phone
   (375×812, plus 375×667 when the layout is tall), `prefers-reduced-motion`, and a click through every
   interactive element you touched. Sections fade in on scroll: wait for them before a screenshot.

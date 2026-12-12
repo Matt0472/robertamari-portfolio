@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { excludedPages } from './src/lib/indexing.ts';
 
-// Public address of the site: change it here once the domain is bought,
-// or set SITE_URL in the Cloudflare build (CODE-13).
+// Public address of the site; SITE_URL overrides it, as the GitHub Pages preview does (CODE-13).
 const SITE_URL = process.env.SITE_URL ?? 'https://robertamari.it';
 
 // Sub-folder the site is served from: "/" on its own domain, "/<repository>" for the GitHub Pages

@@ -69,9 +69,10 @@ that is the first and only finding. **You exist for what the tools cannot see: r
 ## The worker
 
 `worker/index.ts` handles real people's data. Check every change against `CODE-18`: server-side
-validation, honeypot, Turnstile when the secret exists, encoded headers, nothing user-controlled in a
-header unchecked, both JSON and no-JS redirect responses, and a clear `not_configured` answer while
-Email Routing is not set up. Secrets only via `wrangler secret` / `.dev.vars` (`CODE-15`).
+validation, honeypot, Turnstile when the secret exists, the structured `send()` of the `send_email`
+binding (never hand-written MIME), nothing user-controlled in a header unchecked, both JSON and
+no-JS redirect responses, and a clear `not_configured` answer while sending is not set up. Secrets
+only via `wrangler secret` / `.dev.vars` (`CODE-15`).
 
 ## Workflow
 

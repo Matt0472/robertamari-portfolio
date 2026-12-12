@@ -1,0 +1,5 @@
+# Read by Cloudflare when it serves the site. Files in /_astro/ carry a fingerprint in their
+# name and never change, so browsers keep them for a year; HTML keeps Cloudflare's default
+# (always revalidated), so a new version shows at once.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

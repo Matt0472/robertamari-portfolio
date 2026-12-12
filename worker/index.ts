@@ -1,10 +1,9 @@
 /**
  * Worker for Roberta Mari's site.
  * - Every page is a static file in dist/, served through the ASSETS binding.
- * - POST /api/contatto receives the contact form and forwards it by email
- *   through Cloudflare Email Routing (send_email binding "EMAIL").
+ * - POST /api/contatto receives the contact form and forwards it by email to Roberta, the one
+ *   verified recipient of the send_email binding "EMAIL" (wrangler.jsonc).
  */
-import { EmailMessage } from 'cloudflare:email';
 // Shared with the form: both sides accept the same addresses and agree on the answer's shape.
 import { EMAIL_RE, type ContactResult } from '../src/lib/contact';
 
@@ -28,6 +27,15 @@ export default {
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
+
+const NOT_CONFIGURED: ContactResult = {
+  ok: false,
+  error: 'not_configured',
+  message: "L'invio dal sito non è ancora attivo. Scrivimi direttamente via email.",
+};
+// Cloudflare's answers when the account is not ready to send: the domain is not enabled for
+// sending, or the recipient is not a verified address.
+const NOT_READY = new Set(['E_SENDER_DOMAIN_NOT_AVAILABLE', 'E_RECIPIENT_PLAN_RESTRICTED', 'E_RECIPIENT_NOT_ALLOWED']);
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
@@ -56,8 +64,9 @@ async function processForm(request: Request, env: Env): Promise<ContactResult> {
   }
 
   const field = (name: string, max = 500) => String(data.get(name) ?? '').trim().slice(0, max);
-  // Single-line fields: a direct POST could otherwise fake extra lines in the email body.
-  const line = (name: string, max: number) => field(name, max).replace(/\s+/g, ' ');
+  // Single-line fields: no line breaks or control characters, so the name is safe in the subject
+  // and the Reply-To, and a direct POST cannot fake extra lines in the body.
+  const line = (name: string, max: number) => field(name, max).replace(/[\s\p{Cc}]+/gu, ' ').trim();
 
   // Honeypot: a bot that fills it gets a fake success, so it learns nothing.
   if (field('website')) return { ok: true };
@@ -84,13 +93,7 @@ async function processForm(request: Request, env: Env): Promise<ContactResult> {
     }
   }
 
-  if (!env.EMAIL || !env.MAIL_FROM || !env.MAIL_TO) {
-    return {
-      ok: false,
-      error: 'not_configured',
-      message: "L'invio dal sito non è ancora attivo. Scrivimi direttamente via email.",
-    };
-  }
+  if (!env.EMAIL || !env.MAIL_FROM || !env.MAIL_TO) return NOT_CONFIGURED;
 
   const rows = [
     ['Nome', name],
@@ -99,7 +102,7 @@ async function processForm(request: Request, env: Env): Promise<ContactResult> {
     ['Interessata/o a', line('interest', 120)],
   ].filter(([, value]) => value);
 
-  const body = [
+  const text = [
     'Nuova richiesta dal sito',
     '',
     ...rows.map(([key, value]) => `${key}: ${value}`),
@@ -109,29 +112,24 @@ async function processForm(request: Request, env: Env): Promise<ContactResult> {
     '',
     '—',
     'Per rispondere basta premere "Rispondi".',
-  ].join('\r\n');
+  ].join('\n');
 
-  // The name and subject reach a header only as encoded words; the address goes in raw, safe
-  // because EMAIL_RE rejects CR/LF and angle brackets.
-  const domain = env.MAIL_FROM.split('@')[1] ?? 'localhost';
-  const headers = [
-    `From: ${encodeHeader('Sito Roberta Mari')} <${env.MAIL_FROM}>`,
-    `To: <${env.MAIL_TO}>`,
-    `Reply-To: ${encodeHeader(name)}\r\n <${email}>`,
-    `Subject: ${encodeHeader(`Richiesta dal sito – ${name}`)}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomUUID()}@${domain}>`,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
-  ];
-  const raw = `${headers.join('\r\n')}\r\n\r\n${wrap76(base64(body))}`;
-
+  // Cloudflare builds the MIME message. The visitor's address is the reply address: EMAIL_RE has
+  // already rejected whitespace, control characters and angle brackets in it.
   try {
-    await env.EMAIL.send(new EmailMessage(env.MAIL_FROM, env.MAIL_TO, raw));
+    await env.EMAIL.send({
+      from: { name: 'Sito Roberta Mari', email: env.MAIL_FROM },
+      to: env.MAIL_TO,
+      replyTo: { name, email },
+      subject: `Richiesta dal sito – ${name}`,
+      text,
+    });
     return { ok: true };
   } catch (e) {
-    console.error('Email sending failed', e);
+    const code = (e as { code?: string }).code;
+    console.error('Email sending failed', code, e);
+    // Sending not enabled for the domain, or the recipient not verified yet: retrying cannot help.
+    if (code && NOT_READY.has(code)) return NOT_CONFIGURED;
     return { ok: false, error: 'send', message: 'Invio non riuscito. Riprova o scrivimi via email.' };
   }
 }
@@ -149,39 +147,4 @@ async function verifyTurnstile(token: string, secret: string, ip: string | null)
   } catch {
     return false;
   }
-}
-
-function base64(text: string): string {
-  let binary = '';
-  for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
-
-/*
- * A header value as RFC 2047 encoded words. A line holding them may be at most 76 characters, the
- * header's name included, so each word carries up to 39 bytes of UTF-8 (52 in base64), cut between
- * characters so none is split across words; the words go on folded continuation lines.
- */
-function encodeHeader(text: string): string {
-  const encoder = new TextEncoder();
-  const chunks: string[] = [];
-  let chunk = '';
-  let bytes = 0;
-  for (const char of text) {
-    const size = encoder.encode(char).length;
-    if (bytes + size > 39) {
-      chunks.push(chunk);
-      chunk = '';
-      bytes = 0;
-    }
-    chunk += char;
-    bytes += size;
-  }
-  if (chunk) chunks.push(chunk);
-  return chunks.map((part) => `=?UTF-8?B?${base64(part)}?=`).join('\r\n ');
-}
-
-// Base64 bodies must be wrapped at 76 characters per line (RFC 2045).
-function wrap76(text: string): string {
-  return text.match(/.{1,76}/g)?.join('\r\n') ?? '';
 }

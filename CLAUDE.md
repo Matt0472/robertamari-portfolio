@@ -61,7 +61,7 @@ Lo **stato del lavoro** (cosa è fatto, cosa manca, cosa manca da Roberta) è in
 - **Pages CMS** (pagescms.org), config in `.pages.yml`; contenuti in `src/content/` (YAML e Markdown)
   validati dallo schema in `src/content.config.ts`; immagini in `src/assets/images/`.
 - **Cloudflare Workers** con static assets: `wrangler.jsonc` + `worker/index.ts`, che serve `dist/` e
-  gestisce `POST /api/contatto` (Email Routing + Turnstile). Nessun adapter Astro.
+  gestisce `POST /api/contatto` (invio email di Cloudflare + Turnstile). Nessun adapter Astro.
 - **GitHub** (account `Matt0472`): repository `Matt0472/robertamari-portfolio`. **Dominio**
   `robertamari.it`, registrato su register.it; il passaggio a Cloudflare segue il runbook (`GIT-07`).
 

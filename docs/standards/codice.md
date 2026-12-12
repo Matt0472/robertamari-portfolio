@@ -63,8 +63,10 @@
 
 - **CODE-18** — Il worker **valida tutto lato server** (campi obbligatori, email, consenso privacy,
   Turnstile se configurato, campo trappola) e risponde sia in JSON (`Accept: application/json`) sia con
-  redirect a `/grazie/` o `/invio-non-riuscito/` senza JavaScript. Le intestazioni email si codificano
-  (`=?UTF-8?B?…?=`) e niente di ciò che scrive l'utente finisce in un'intestazione senza controllo.
+  redirect a `/grazie/` o `/invio-non-riuscito/` senza JavaScript. L'email si compone con il `send()`
+  strutturato del binding `send_email`, così il messaggio lo compone Cloudflare (mai MIME scritto a
+  mano); il binding ha un solo destinatario (`destination_address`), così il modulo non può scrivere
+  ad altri; niente di ciò che scrive l'utente finisce in un'intestazione senza controllo.
 
 ## Dipendenze
 

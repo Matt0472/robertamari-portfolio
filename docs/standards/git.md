@@ -32,9 +32,9 @@ Roberta in Pages CMS.
 ## Modifiche delicate e go-live
 
 - **GIT-07** — Sono **delicate**: creare il repository e decidere se è pubblico, collegare Cloudflare,
-  comprare il dominio e configurare DNS, Email Routing e il binding `send_email`, le chiavi Turnstile,
-  il flag di indicizzazione, un campo CMS rinominato o rimosso (`CMS-09`), qualunque cosa non si annulli
-  con un revert. Si fanno con un **runbook** i cui passi dicono chi li esegue, **[TU]** o **[CLAUDE]**,
+  comprare il dominio e configurare DNS, Email Routing, l'abilitazione del dominio all'invio (Email
+  Service) e il binding `send_email`, le chiavi Turnstile, il flag di indicizzazione, un campo CMS
+  rinominato o rimosso (`CMS-09`), qualunque cosa non si annulli con un revert. Si fanno con un **runbook** i cui passi dicono chi li esegue, **[TU]** o **[CLAUDE]**,
   e si percorrono insieme un passo alla volta.
 - **GIT-08** — **Gli interruttori di produzione li aziona l'utente**: acquisto del dominio, DNS,
   dashboard Cloudflare, variabili e segreti del worker, `PUBLIC_SITE_INDEXABLE=true`. Claude prepara i

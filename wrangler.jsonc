@@ -1,10 +1,18 @@
 {
-  // Cloudflare Worker che serve il sito statico (cartella dist/) e gestisce
-  // il modulo di contatto su /api/contatto.
+  // Cloudflare Worker that serves the static site (dist/) and handles the contact form on
+  // /api/contatto (CODE-18).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "robertamari",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+
+  // The site answers only on its own domain: a *.workers.dev address or a Version URL would
+  // publish a second copy of it (SEO-10), and preview builds are off in Workers Builds. www has a
+  // proxied DNS record and a redirect rule to the bare domain: the Worker never sees it.
+  "routes": [{ "pattern": "robertamari.it", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -15,15 +23,17 @@
   "observability": {
     "enabled": true
   },
+
+  // Runtime values only: PUBLIC_SITE_INDEXABLE and PUBLIC_TURNSTILE_SITE_KEY are read by the
+  // build, so they go in the production build variables of Workers Builds. The Turnstile secret
+  // is a Worker secret, never written here (CODE-15).
   "vars": {
-    // Mittente: un indirizzo del dominio con Email Routing attivo (es. sito@robertamari.it)
-    "MAIL_FROM": "",
-    // Destinatario: l'email di Roberta, verificata in Email Routing
-    "MAIL_TO": ""
-  }
-  // Da attivare quando il dominio è su Cloudflare con Email Routing:
-  // "send_email": [
-  //   { "name": "EMAIL", "destination_address": "email-di-roberta@esempio.it" }
-  // ]
-  // Il segreto di Turnstile si imposta con: npx wrangler secret put TURNSTILE_SECRET
+    // Sender: an address on the domain, which Cloudflare Email must have enabled for sending
+    "MAIL_FROM": "sito@robertamari.it",
+    // Recipient: Roberta's public address, verified in Email Routing; must equal
+    // destination_address below, or every message is refused
+    "MAIL_TO": "roberta.mari1993@gmail.com"
+  },
+  // The binding can only send to the verified recipient: any other address is refused.
+  "send_email": [{ "name": "EMAIL", "destination_address": "roberta.mari1993@gmail.com" }]
 }
