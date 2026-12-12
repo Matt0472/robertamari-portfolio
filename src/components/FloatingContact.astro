@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/paths';
 /*
  * On phones the header keeps «Contattami» inside the menu: once the opening has scrolled away,
  * this pill floats in the corner and leads to the form (DES-05). It steps aside while the
@@ -7,6 +6,7 @@ import { withBase } from '../lib/paths';
  */
 import Icon from './Icon.astro';
 import { getSection } from '../lib/content';
+import { withBase } from '../lib/paths';
 
 const settings = await getSection('settings');
 ---
@@ -18,12 +18,12 @@ const settings = await getSection('settings');
 
 <script>
   const floating = document.querySelector<HTMLElement>('[data-floating]');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('[data-hero]');
   const away = [document.getElementById('contatti'), document.querySelector('footer')].filter(
     (element): element is HTMLElement => element !== null,
   );
 
-  if (floating && hero && 'IntersectionObserver' in window) {
+  if (floating && hero) {
     const visible = new Set<Element>();
     const update = () => {
       const show = !visible.has(hero) && !away.some((element) => visible.has(element));

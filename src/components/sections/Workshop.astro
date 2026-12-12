@@ -1,16 +1,30 @@
 ---
-import { withBase } from '../../lib/paths';
 /*
  * The workshop, in the warm afternoon: how an encounter unfolds and what children take home on
  * the left; on the right the practical card (who, where, how) that follows the reader and ends
  * in the one recurring action, «Contattami» (DES-05).
  */
-import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
-import Icon from '../Icon.astro';
+import Icon, { type IconName } from '../Icon.astro';
 import { getSection } from '../../lib/content';
 import { emphasize } from '../../lib/emphasis';
 import { resolveImage } from '../../lib/images';
+import { withBase } from '../../lib/paths';
+
+type GoalSymbol = Exclude<CollectionEntry<'workshop'>['data']['goals'][number]['symbol'], ''>;
+
+// Each goal's own symbol, picked in the CMS; an empty one falls back to the sprout.
+const goalIcons: Record<GoalSymbol, IconName> = {
+  emotions: 'message-circle-heart',
+  listening: 'ear',
+  handiwork: 'scissors',
+  colours: 'palette',
+  friendship: 'heart-handshake',
+  light: 'flame',
+  growth: 'sprout',
+};
 
 const workshop = await getSection('workshop');
 const settings = await getSection('settings');
@@ -68,7 +82,7 @@ const gallery = workshop.gallery.flatMap((item) => {
           <ul class="goals" role="list">
             {goals.map((goal, index) => (
               <li class="goal" data-reveal style={`--order: ${index % 2}`}>
-                <Icon name="sprout" size={22} class="goal__icon" />
+                <Icon name={goal.symbol ? goalIcons[goal.symbol] : 'sprout'} size={22} class="goal__icon" />
                 <div class="goal__body">
                   {goal.title && <p class="goal__title">{goal.title}</p>}
                   {goal.text && <p>{goal.text}</p>}
@@ -139,9 +153,11 @@ const gallery = workshop.gallery.flatMap((item) => {
         <ul class="workshop__gallery" role="list">
           {gallery.map((item, index) => (
             <li data-reveal style={`--order: ${index % 3}`}>
-              <Image
+              <Picture
                 src={item.image}
                 alt={item.alt}
+                formats={['avif']}
+                fallbackFormat="webp"
                 widths={[320, 480, 640]}
                 sizes="(width >= 60rem) 24rem, (width >= 40rem) 46vw, 92vw"
                 class="workshop__photo"
@@ -210,13 +226,14 @@ const gallery = workshop.gallery.flatMap((item) => {
     font-size: var(--text-2xl);
     font-style: italic;
     font-weight: var(--weight-light);
-    line-height: 1;
+    line-height: var(--leading-none);
   }
 
   .step__body,
   .goal__body {
     display: grid;
     gap: var(--space-2xs);
+    align-content: start;
     padding-top: var(--space-sm);
     max-width: 52ch;
   }
@@ -227,6 +244,12 @@ const gallery = workshop.gallery.flatMap((item) => {
     font-family: var(--font-display);
     font-size: var(--text-xl);
     line-height: var(--leading-snug);
+    text-wrap: balance;
+  }
+
+  /* The goals take two columns from the width of their own block, wherever the sheet leaves it */
+  .workshop__goals {
+    container-type: inline-size;
   }
 
   .goals {
@@ -241,8 +264,10 @@ const gallery = workshop.gallery.flatMap((item) => {
     column-gap: var(--space-md);
   }
 
+  /* As tall as the title's first line, so the symbol sits on its middle at every size */
   .goal__icon {
-    margin-top: var(--space-md);
+    height: calc(var(--text-xl) * var(--leading-snug));
+    margin-top: var(--space-xs);
     color: var(--mark);
   }
 
@@ -346,6 +371,7 @@ const gallery = workshop.gallery.flatMap((item) => {
 
   .sheet__detail dd {
     color: var(--ink);
+    text-wrap: balance;
   }
 
   .sheet__action {
@@ -368,17 +394,37 @@ const gallery = workshop.gallery.flatMap((item) => {
     box-shadow: var(--shadow-md);
   }
 
-  @media (width >= 40rem) {
+  @container (width >= 38rem) {
     .goals {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--space-2xl);
     }
 
-    /* With an odd count the last goal closes the list across both columns, not alone in one */
-    .goal:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
+    /* A title row and a text row shared across the pair: a wrapped title never pushes one text lower */
+    .goal {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-2xs);
     }
 
+    .goal__body {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    /* With an odd count the last goal closes the list across both columns, under a hairline */
+    .goal:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      padding-top: var(--space-xl);
+      border-top: var(--line-thin) solid var(--line-soft);
+    }
+
+    .goal:last-child:nth-child(odd) .goal__body {
+      max-width: none;
+    }
+  }
+
+  @media (width >= 40rem) {
     .sheet {
       padding: var(--space-2xl) var(--space-xl);
     }

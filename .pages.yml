@@ -59,13 +59,14 @@ content:
         format: yaml
         fields:
           - { name: name, label: Nome, type: string, required: true, description: "Compare in alto nella pagina, in grande nell'apertura, nel titolo della scheda del browser e in fondo a ogni pagina" }
-          - { name: role, label: Chi sei in una riga, type: string, description: "Compare nel titolo della scheda del browser e in fondo a ogni pagina, es. «Autrice · Letture animate e laboratori per bambini». Se è vuoto non compare" }
+          - { name: role, label: Chi sei in una riga, type: string, description: "Compare nel titolo della scheda del browser della pagina principale e in fondo a ogni pagina, es. «Autrice · Letture animate e laboratori per bambini». Se è vuoto non compare" }
           - { name: contact_button, label: Testo del pulsante per contattarti, type: string, required: true, description: "Il pulsante che porta al modulo di contatto: in alto nella pagina, nella sezione del laboratorio e, sul telefono, nel pulsante che resta in un angolo mentre scorri. È lo stesso ovunque, es. «Contattami»" }
           - { name: email, label: Email, type: string, description: "Compare nella sezione Contatti, nel pulsante per scriverti un'email, e in fondo a ogni pagina. Se è vuota non compare. Attenzione: i messaggi del modulo arrivano alla casella impostata dal tecnico, che non cambia da qui" }
-          - { name: instagram, label: Profilo Instagram, type: string, description: "L'indirizzo completo del profilo, es. https://www.instagram.com/piccolicuoriconsapevoli/. Compare come icona in alto, nel pulsante della sezione Instagram, es. «Segui @piccolicuoriconsapevoli», e in fondo alla pagina. Se è vuoto, non compare da nessuna parte" }
-          - { name: area, label: Dove lavori, type: string, description: "Compare nella sezione Contatti e in fondo alla pagina, es. «Milano e dintorni, e anche più lontano su richiesta». Se è vuoto non compare" }
+          - { name: instagram, label: Profilo Instagram, type: string, description: "L'indirizzo completo del profilo, es. https://www.instagram.com/piccolicuoriconsapevoli/. Compare come icona in alto, nel pulsante della sezione Instagram, es. «Segui @piccolicuoriconsapevoli», e in fondo a ogni pagina. Se è vuoto, non compare da nessuna parte" }
+          - { name: area, label: Dove lavori, type: string, description: "Compare nella sezione Contatti e in fondo a ogni pagina, es. «Romagna e Milano, e anche più lontano su richiesta». Se è vuoto non compare" }
           - { name: vat_number, label: Partita IVA, type: string, description: "Se c'è, compare in fondo a ogni pagina (per legge, se l'attività ha la partita IVA). Se è vuota non compare" }
           - { name: seo_description, label: Descrizione per Google, type: text, description: "Non compare nella pagina: è il testo che Google e i social mostrano sotto il titolo del sito. Al massimo 2 frasi (circa 155 caratteri)" }
+          - { name: job_title, label: Il tuo mestiere per Google, type: string, description: "Non compare nella pagina: è il mestiere che Google collega al tuo nome, in una o due parole, es. «Autrice». Niente titoli professionali regolamentati, come «educatrice». Se è vuoto non viene indicato" }
           - { name: social_image, label: Immagine di anteprima social, type: image, description: "Non compare nella pagina: è l'immagine che si vede quando qualcuno condivide il sito su WhatsApp, Facebook o Instagram. Orizzontale, 1200×630 pixel. Se è vuota, al suo posto si usa la copertina del libro" }
           - { name: social_image_alt, label: Descrizione dell'immagine social, type: text, description: "Cosa si vede nell'immagine, in una frase, per chi non vede. Se cambi l'immagine, aggiorna anche questa" }
 
@@ -81,7 +82,7 @@ content:
           - { name: photo, label: Foto, type: image, description: "La tua foto in apertura, la prima immagine del sito, in una cornice ad arco: meglio verticale, con il viso al centro e un po' di spazio sopra la testa. Serve anche la descrizione qui sotto: senza, la foto non compare" }
           - { name: photo_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase: la legge ad alta voce il lettore di schermo a chi non vede. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
           - { name: highlight_title, label: Scheda sulla foto, type: string, description: "Una piccola scheda con il simbolo di una medaglia, appoggiata alla foto dell'apertura, per mettere in evidenza un riconoscimento, es. «Premio speciale Favole». Compare solo se c'è anche la foto. Se è vuota, la scheda non compare" }
-          - { name: highlight_text, label: Riga piccola nella scheda, type: string, description: "La riga piccola sotto la notizia, es. «Milano International 2026». Facoltativa" }
+          - { name: highlight_text, label: Riga piccola nella scheda, type: string, description: "La riga piccola sotto il titolo della scheda, es. «Milano International 2026». Se è vuota, nella scheda resta solo il titolo" }
 
       - name: about
         label: "2 · Chi sono"
@@ -91,7 +92,7 @@ content:
         fields:
           - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, che è anche la voce del menu in alto, es. «Chi sono». Se è vuota, la sezione sparisce dal menu" }
           - { name: title, label: Titolo, type: string, description: "Per far risaltare una parola in corsivo colorato, mettila tra due asterischi, es. «Ciao, sono *Roberta*». Senza asterischi il titolo compare tutto normale" }
-          - { name: photo, label: Foto, type: image, description: "Una tua foto diversa da quella dell'apertura, in un riquadro verticale con gli angoli arrotondati e una linea sottile intorno; sugli schermi larghi sta accanto al titolo. Meglio verticale: di una foto orizzontale si vede solo la parte centrale. Serve anche la descrizione qui sotto: senza, la foto non compare. Se è vuota non compare" }
+          - { name: photo, label: Foto, type: image, description: "Una tua foto diversa da quella dell'apertura, in un riquadro verticale con gli angoli arrotondati e una linea sottile intorno; sul telefono sta sotto il titolo, sugli schermi più larghi accanto alla biografia. Meglio verticale: di una foto orizzontale si vede solo la parte centrale. Serve anche la descrizione qui sotto: senza, la foto non compare. Se è vuota non compare" }
           - { name: photo_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
           - { name: bio, label: Biografia, type: text, description: "Il primo paragrafo compare più grande, come introduzione. Lascia una riga vuota tra un paragrafo e l'altro" }
           - { name: education_title, label: Titolo della formazione, type: string, description: "Il titolo sopra i tuoi studi, es. «Formazione». Una parola tra due asterischi compare in corsivo colorato" }
@@ -99,11 +100,11 @@ content:
             label: Formazione
             type: object
             list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-            description: "I titoli di studio, uno per voce. Se la lista è vuota, la formazione non compare"
+            description: "Gli studi e i corsi, uno per voce, compresi quelli in corso: lauree, master, corsi, scuole. Compaiono in quest'ordine. Una voce senza nome non compare; se la lista è vuota, la formazione non compare"
             fields:
-              - { name: title, label: Titolo di studio, type: string }
-              - { name: institution, label: Università o ente, type: string, description: "Facoltativo: compare accanto al titolo di studio" }
-              - { name: year, label: Anno, type: string, description: "Facoltativo: compare accanto al titolo di studio" }
+              - { name: title, label: Studio o corso, type: string, description: "Es. «Laurea in Scienze Politiche» o «Corso di organizzazione eventi». Senza, la voce non compare" }
+              - { name: institution, label: Università o ente, type: string, description: "Facoltativo: compare sotto il nome, in piccolo, insieme all'anno" }
+              - { name: year, label: Anno, type: string, description: "Facoltativo: l'anno in cui l'hai concluso, oppure «In corso». Compare sotto il nome, in piccolo, insieme all'ente" }
           - { name: path_title, label: Titolo del percorso, type: string, description: "Il titolo sopra le tappe del tuo percorso, es. «Il mio *percorso*». Una parola tra due asterischi compare in corsivo colorato" }
           - name: path
             label: Il percorso
@@ -111,7 +112,7 @@ content:
             list: { collapsible: { collapsed: true, summary: "{fields.year} {fields.title}" } }
             description: "Le tappe della tua strada, dalla più vecchia alla più recente: compaiono in quest'ordine lungo una radice che scende dall'orizzonte, sul telefono una sotto l'altra e sugli schermi larghi alternate a destra e a sinistra. L'ultima si illumina: è dove sei oggi. Se la lista è vuota, il percorso non compare"
             fields:
-              - { name: year, label: Anno, type: string, description: "Facoltativo: se è vuoto la tappa compare senza anno" }
+              - { name: year, label: Anno, type: string, description: "Facoltativo, es. «2025» o «In corso»: se è vuoto la tappa compare senza anno" }
               - { name: title, label: Titolo, type: string }
               - { name: text, label: Testo, type: text, description: "Una o due frasi brevi" }
               - name: kind
@@ -120,12 +121,12 @@ content:
                 description: "Decide il piccolo simbolo che accompagna la tappa. Se è vuoto, la tappa compare senza simbolo"
                 options:
                   values:
-                    - { name: education, label: Formazione }
-                    - { name: work, label: Lavoro }
-                    - { name: travel, label: Viaggio }
-                    - { name: project, label: Progetto }
-                    - { name: writing, label: Scrittura }
-                    - { name: award, label: Premio }
+                    - { value: education, label: Formazione }
+                    - { value: work, label: Lavoro }
+                    - { value: travel, label: Viaggio }
+                    - { value: project, label: Progetto }
+                    - { value: writing, label: Scrittura }
+                    - { value: award, label: Premio }
 
       - name: book
         label: "3 · Il libro"
@@ -136,7 +137,7 @@ content:
           - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, che è anche la voce del menu in alto, es. «Il libro». Se è vuota, la sezione sparisce dal menu" }
           - { name: title, label: Titolo del libro, type: string, description: "Il titolo esatto del libro. Qui gli asterischi non evidenziano: si vedrebbero così come sono" }
           - { name: subtitle, label: Sottotitolo, type: string, description: "Una riga che dice di che cosa parla il libro. Se è vuota non compare" }
-          - { name: photo, label: Foto del libro, type: image, description: "La foto del libro al centro della sezione, illuminata da dietro, tra la trama e i personaggi, es. il libro tenuto in mano. In un riquadro verticale con gli angoli arrotondati: meglio una foto verticale, perché di una orizzontale si vede solo il centro. Serve anche la descrizione qui sotto: senza, la foto non compare. La copertina ufficiale ha un campo suo, in fondo" }
+          - { name: photo, label: Foto del libro, type: image, description: "La foto del libro, illuminata da dietro, es. il libro tenuto in mano: sul telefono compare sopra la trama, sugli schermi larghi accanto alla trama e ai personaggi, e su quelli più larghi in mezzo, tra le due. In un riquadro verticale con gli angoli arrotondati: meglio una foto verticale, perché di una orizzontale si vede solo il centro. Serve anche la descrizione qui sotto: senza, la foto non compare. La copertina ufficiale ha un campo suo, in fondo" }
           - { name: photo_alt, label: Descrizione della foto del libro, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
           - { name: plot, label: Trama, type: text, description: "Il primo paragrafo compare più grande, come introduzione. Lascia una riga vuota tra un paragrafo e l'altro" }
           - { name: characters_title, label: Titolo dei personaggi, type: string, description: "Es. «I personaggi». Una parola tra due asterischi compare in corsivo colorato" }
@@ -149,7 +150,7 @@ content:
               - { name: name, label: Nome, type: string }
               - { name: description, label: Descrizione, type: text }
           - { name: origin_title, label: Titolo di «Com'è nato», type: string, description: "Es. «Com'è nato». Una parola tra due asterischi compare in corsivo colorato. Compare solo insieme al testo qui sotto" }
-          - { name: origin_text, label: Com'è nato il libro, type: text, description: "Compare accanto ai personaggi. Lascia una riga vuota tra un paragrafo e l'altro. Se è vuoto, questa parte non compare, nemmeno il titolo" }
+          - { name: origin_text, label: Com'è nato il libro, type: text, description: "Compare sotto i personaggi. Lascia una riga vuota tra un paragrafo e l'altro. Se è vuoto, questa parte non compare, nemmeno il titolo" }
           - { name: quote, label: Una frase dal libro, type: text, description: "Una citazione breve, copiata dal libro, mostrata in grande e in corsivo. Scrivila senza virgolette: le aggiunge il sito. Se è vuota non compare" }
           - { name: purchase_title, label: Titolo di «Dove acquistarlo», type: string, description: "Il titolo della finestrella ad arco, come il sole che sorge, che raccoglie i pulsanti per acquistare il libro, dopo la trama e i personaggi, es. «Dove acquistarlo». Una parola tra due asterischi compare in corsivo colorato. Compare solo se c'è almeno un pulsante o la nota qui sotto; se è vuoto, la finestrella resta senza titolo" }
           - name: purchase_links
@@ -166,6 +167,8 @@ content:
             description: "Gratitudine, gentilezza, amore per sé stessi, rispetto: per ognuno il nome e una frase breve, con una piccola luce che si accende. Sono pensati per essere quattro: sugli schermi larghi stanno in una fila; con un numero diverso si dispongono a due a due. Tieni le frasi corte e di lunghezza simile. Se la lista è vuota, i valori non compaiono"
           - { name: publisher, label: Editore, type: string, description: "Non compare sul sito: serve ai motori di ricerca per sapere chi pubblica il libro, es. «Gruppo Albatros Il Filo»" }
           - { name: isbn, label: Codice ISBN, type: string, description: "Non compare sul sito: serve ai motori di ricerca per riconoscere il libro. Le 13 cifre, es. 9791223619445" }
+          - { name: genre, label: Genere, type: string, description: "Non compare sul sito: serve ai motori di ricerca per sapere che tipo di libro è, es. «Favola illustrata». Se è vuoto non viene indicato" }
+          - { name: reading_age, label: Età di lettura, type: string, description: "Non compare sul sito: da che età è pensato il libro, con l'età in cifre, es. «Dai 3 anni». I motori di ricerca leggono solo il primo numero, come età minima. Se è vuota, o senza un numero, non viene indicata" }
           - { name: cover, label: Copertina ufficiale, type: image, description: "Non compare nella pagina: è la copertina che leggono Google e gli altri motori di ricerca, e l'anteprima quando si condivide il sito se l'immagine social nelle Impostazioni è vuota. Meglio il file in alta risoluzione dell'editore" }
           - { name: cover_alt, label: Descrizione della copertina, type: text, description: "Cosa si vede sulla copertina, in una frase, per chi non vede. Se cambi la copertina, aggiorna anche questa" }
 
@@ -197,7 +200,7 @@ content:
         path: src/content/home/award.yml
         format: yaml
         fields:
-          - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, es. «Il premio». Se tutti i campi sono vuoti, la sezione non compare" }
+          - { name: label, label: Etichetta della sezione, type: string, description: "La parola breve sopra il titolo, es. «Il premio». Se è vuota non compare. La sezione compare solo se almeno uno degli altri campi è pieno" }
           - { name: title, label: Nome del riconoscimento, type: string, description: "Es. «Premio speciale *Favole*»: la parola tra due asterischi compare in corsivo colorato. Google lo legge anche come premio del libro, senza asterischi" }
           - { name: competition, label: Nome del premio letterario, type: string, description: "Es. «Premio Letterario Milano International 2026»" }
           - { name: detail, label: "Edizione, luogo e data", type: string, description: "Es. «X edizione · Milano, 21 novembre 2026». Se è vuota non compare" }
@@ -223,9 +226,25 @@ content:
           - { name: goals_title, label: Titolo degli obiettivi, type: string, description: "Es. «Che cosa portano a casa i bambini». Una parola tra due asterischi compare in corsivo colorato" }
           - name: goals
             label: Che cosa portano a casa i bambini
-            component: titled_text
+            type: object
             list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-            description: "Un obiettivo per voce, con un titolo breve e una frase. Sugli schermi larghi stanno a due a due; se sono in numero dispari, l'ultimo occupa tutta la riga e chiude l'elenco. Se la lista è vuota non compaiono"
+            description: "Un obiettivo per voce, con un titolo breve, una frase e il suo simbolo. Sugli schermi larghi stanno a due a due; se sono in numero dispari, l'ultimo occupa tutta la riga e chiude l'elenco. Se la lista è vuota non compaiono"
+            fields:
+              - { name: title, label: Titolo, type: string }
+              - { name: text, label: Testo, type: text }
+              - name: symbol
+                label: Simbolo
+                type: select
+                description: "Il piccolo disegno accanto al titolo: meglio uno diverso per ogni obiettivo. Se è vuoto compare il germoglio"
+                options:
+                  values:
+                    - { value: emotions, label: Emozioni (una nuvoletta con un cuore) }
+                    - { value: listening, label: Ascolto (un orecchio) }
+                    - { value: handiwork, label: Manualità (le forbici) }
+                    - { value: colours, label: Colori (una tavolozza) }
+                    - { value: friendship, label: Amicizia (una stretta di mano con un cuore) }
+                    - { value: light, label: Luce (una fiammella) }
+                    - { value: growth, label: Crescita (un germoglio) }
           - { name: audience_title, label: Titolo di «Per chi è», type: string, description: "Il titoletto in piccolo e maiuscolo nella scheda con il pulsante per contattarti, es. «Per chi è». Qui gli asterischi non cambiano l'aspetto: il titoletto compare tutto uguale" }
           - name: audience
             label: Per chi è
@@ -236,13 +255,13 @@ content:
               - { name: title, label: Scuola o gruppo, type: string, description: "Es. «Scuola dell'infanzia»" }
               - { name: ages, label: Età, type: string, description: "Es. «3–6 anni». Compare in grande, su una riga sola: tienila breve" }
           - { name: places_title, label: Titolo di «Dove si può fare», type: string, description: "Il titoletto in piccolo e maiuscolo nella scheda con il pulsante per contattarti, es. «Dove si può fare». Qui gli asterischi non cambiano l'aspetto: il titoletto compare tutto uguale" }
-          - { name: places, label: Dove si può fare, type: string, list: true, description: "Un luogo per voce: scuole, biblioteche, librerie... Se la lista è vuota non compare" }
+          - { name: places, label: Dove si può fare, type: string, list: true, description: "Un luogo per voce: scuole, biblioteche, librerie, centri estivi. Se la lista è vuota non compare" }
           - { name: details_title, label: Titolo delle informazioni pratiche, type: string, description: "Il titoletto in piccolo e maiuscolo nella scheda con il pulsante per contattarti, es. «Informazioni pratiche». Qui gli asterischi non cambiano l'aspetto: il titoletto compare tutto uguale" }
           - name: details
             label: Informazioni pratiche
             component: entry
             list: { collapsible: { collapsed: true, summary: "{fields.label}: {fields.value}" } }
-            description: "Durata, gruppo, materiali, spazio, costo: un'informazione per voce, con etichetta e valore. Se la lista è vuota, le informazioni pratiche non compaiono"
+            description: "Durata, gruppo, materiali, spazio, costo: un'informazione per voce, con etichetta e valore. Una voce compare solo se ha sia l'etichetta sia il valore. Se la lista è vuota, le informazioni pratiche non compaiono"
           - name: gallery
             label: Foto dai laboratori
             type: object
@@ -253,7 +272,7 @@ content:
               - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede. Senza descrizione la foto non compare" }
 
       - name: collaboration
-        label: "7 · Collaborazione"
+        label: "7 · Collaborazioni"
         type: file
         path: src/content/home/collaboration.yml
         format: yaml
@@ -269,10 +288,10 @@ content:
             label: Le foto del carosello
             type: object
             list: { collapsible: { collapsed: true, summary: "{fields.image_alt}" } }
-            description: "Le foto dei lavori, in un carosello, nell'ordine di questa lista. Compaiono intere, senza tagli, ognuna con le sue proporzioni e tutte alla stessa altezza: verticali e orizzontali si possono mescolare. Solo sul telefono le foto orizzontali si rimpiccioliscono per restare intere, quindi risultano più basse delle verticali. Chi visita il sito le scorre con due frecce, o con il dito sul telefono; non si muovono mai da sole. Se sono poche e ci stanno tutte, le frecce non servono e non compaiono. Funziona meglio con 8-12 foto. Se in una foto si riconosce un bambino, serve il consenso scritto dei genitori. Se la lista è vuota, il carosello non compare; se sono vuoti anche il titolo e il testo, la sezione non compare"
+            description: "Le foto dei lavori, in un carosello, nell'ordine di questa lista: compaiono intere, senza tagli, e verticali e orizzontali si possono mescolare. Cliccando una foto la si vede in grande, con la sua descrizione sotto. Funziona meglio con 8-12 foto. Se in una foto si riconosce un bambino, serve il consenso scritto dei genitori. Se la lista è vuota, il carosello non compare; se sono vuoti anche il titolo e il testo, la sezione non compare"
             fields:
               - { name: image, label: Foto, type: image, description: "Una foto di un lavoro, verticale o orizzontale: compare intera. Serve anche la descrizione qui sotto: senza, la foto non compare" }
-              - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede, es. «Belgiorno, il riccio, come marionetta da dito in feltro marrone». Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
+              - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede, es. «Belgiorno, il riccio, come marionetta da dito in feltro marrone». Compare anche, scritta, sotto la foto ingrandita. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
 
       - name: eventsSection
         label: "8 · Eventi: titoli della sezione"
@@ -336,11 +355,11 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titolo, type: string, required: true }
-      - { name: date, label: Data, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Il giorno dell'evento; se dura più giorni, il primo. Compare anche nel foglietto del calendario accanto all'evento, con il giorno e il mese. Serve a mettere gli eventi in ordine e a mostrarli tra i prossimi o tra i passati" }
-      - { name: date_label, label: Data da mostrare, type: string, description: "Facoltativa, per date particolari, es. «7-8 e 14-15 novembre 2026» o «Ottobre 2026». Se è vuota, la data si scrive da sola, es. «21 novembre 2026»" }
+      - { name: date, label: Data, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Il giorno dell'evento; se dura più giorni, il primo. Sugli schermi larghi compare anche nel foglietto del calendario accanto all'evento, con il giorno e il mese. Serve a mettere gli eventi in ordine e a mostrarli tra i prossimi o tra i passati" }
+      - { name: date_label, label: Data da mostrare, type: string, description: "Facoltativa, per date particolari, es. «7–8 e 14–15 novembre 2026» o «Ottobre 2026». Se è vuota, la data si scrive da sola, es. «21 novembre 2026»" }
       - { name: time, label: Orario, type: string, description: "Es. «10:30» oppure «16:00–18:30». Facoltativo. Negli eventi passati non compare" }
       - { name: venue, label: Luogo, type: string, description: "Il posto e l'indirizzo, es. «Bosco della Luna, via Cusago 280». Facoltativo" }
-      - { name: city, label: Città, type: string, description: "Compare accanto al luogo" }
+      - { name: city, label: Città, type: string, description: "Compare accanto al luogo, dopo una virgola. Facoltativa" }
       - name: kind
         label: Tipo
         type: select
@@ -351,7 +370,7 @@ content:
       - { name: image, label: Immagine, type: image, description: "Facoltativa: una foto o la locandina dell'evento. Compare intera, senza tagli, quindi va bene anche una locandina verticale. Serve anche la descrizione qui sotto: senza, l'immagine non compare" }
       - { name: image_alt, label: Descrizione dell'immagine, type: text, description: "Cosa si vede nell'immagine, in una frase, per chi non vede. Per una locandina, scrivi che cos'è e le informazioni importanti che non sono già scritte nell'evento. Senza descrizione l'immagine non compare" }
       - { name: draft, label: Bozza (non pubblicare), type: boolean, default: false, description: "Accesa: l'evento resta salvato ma non compare sul sito" }
-      - { name: body, label: Descrizione, type: rich-text, options: { format: markdown }, description: "Due o tre righe sull'evento: cosa si fa, per chi, con chi" }
+      - { name: body, label: Descrizione, type: rich-text, options: { format: markdown }, description: "Due o tre righe sull'evento: cosa si fa, per chi, con chi. Se è vuota non compare" }
 
   - name: pages
     label: Altre pagine
@@ -363,8 +382,8 @@ content:
         path: src/content/pages/privacy.md
         format: yaml-frontmatter
         fields:
-          - { name: title, label: Titolo, type: string, required: true, description: "Compare in cima alla pagina e come link in fondo a ogni pagina del sito, es. «Informativa sulla privacy»" }
-          - { name: description, label: Descrizione della pagina, type: text, description: "Non compare nella pagina: è la frase che si vede sotto il titolo quando qualcuno condivide il link di questa pagina. Se è vuota si usa la Descrizione per Google delle Impostazioni" }
+          - { name: title, label: Titolo, type: string, required: true, description: "Compare in cima alla pagina e come link in fondo a ogni pagina del sito, es. «Informativa sulla *privacy*». In cima alla pagina la parola tra due asterischi compare in corsivo colorato; nel link in fondo resta normale" }
+          - { name: description, label: Descrizione della pagina, type: text, description: "Non compare nella pagina: è la frase che si vede sotto il titolo quando qualcuno condivide il link di questa pagina. Se è vuota, la pagina non ha descrizione" }
           - { name: updated, label: Ultimo aggiornamento, type: date, options: { format: yyyy-MM-dd }, description: "La data dell'ultima modifica all'informativa: compare in cima alla pagina. Se è vuota non compare" }
           - { name: body, label: Testo, type: rich-text, options: { format: markdown } }
 
@@ -375,6 +394,6 @@ content:
         format: yaml-frontmatter
         fields:
           - { name: label, label: Riga sopra il titolo, type: string, description: "La riga breve sopra il titolo, che è anche il nome della scheda del browser, es. «Pagina non trovata». Se è vuota non compare, e la scheda mostra il titolo" }
-          - { name: title, label: Titolo, type: string, required: true, description: "Il titolo della pagina che compare quando qualcuno apre un indirizzo del sito che non esiste, es. «Ti sei perso nel bosco?»" }
+          - { name: title, label: Titolo, type: string, required: true, description: "Il titolo della pagina che compare quando qualcuno apre un indirizzo del sito che non esiste, es. «Ti sei perso nel *bosco*?». La parola tra due asterischi compare in corsivo colorato" }
           - { name: body, label: Testo, type: rich-text, options: { format: markdown }, description: "Una o due frasi sotto il titolo" }
           - { name: button_label, label: Testo del pulsante, type: string, description: "Il pulsante che riporta alla pagina principale, es. «Torna all'inizio». Se è vuoto il pulsante non compare: resta il menu in alto" }

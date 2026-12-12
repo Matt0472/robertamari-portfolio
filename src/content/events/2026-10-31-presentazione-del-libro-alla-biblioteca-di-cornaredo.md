@@ -14,4 +14,4 @@ image_alt: >-
   costruire la propria lanterna, su prenotazione, per bambini dai 4 ai 10 anni
 draft: false
 ---
-Roberta legge «Il richiamo delle lanterne» e ogni bambino costruisce la propria lanterna. Per bambini dai 4 ai 10 anni.
+Presentazione de «Il richiamo delle lanterne» con lettura animata, e a seguire il laboratorio per costruire la propria lanterna. Per bambini dai 4 ai 10 anni.

@@ -1,16 +1,16 @@
 ---
-import { withBase } from '../../lib/paths';
 /*
  * Free resources: printables born from the book, given like a small gift. Each one is its first
  * page laid on the table, slightly turned, with a blank sheet under it, beside its words and the
  * download. One resource sits centred as a single still life; two or three share a row.
  * Without anything to download the section is not rendered (CMS-11).
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import { getResources } from '../../lib/content';
 import { resolveImage } from '../../lib/images';
+import { withBase } from '../../lib/paths';
 
 const resources = await getResources();
 
@@ -61,9 +61,11 @@ const items = resources.items.map((item) => ({
                 <div class="resource__sheets">
                   <span class="resource__under" aria-hidden="true" />
                   {item.image ? (
-                    <Image
+                    <Picture
                       src={item.image}
                       alt={item.preview_alt}
+                      formats={['avif']}
+                      fallbackFormat="webp"
                       widths={[240, 320, 480, 640]}
                       sizes="(width >= 60rem) 15rem, 13rem"
                       class="resource__preview"
@@ -105,10 +107,6 @@ const items = resources.items.map((item) => ({
     margin-bottom: var(--space-3xl);
   }
 
-  .resources__head .lead {
-    text-wrap: balance;
-  }
-
   /* One resource stands alone and centred; two or three share a row */
   .resources__list {
     display: grid;
@@ -124,7 +122,16 @@ const items = resources.items.map((item) => ({
 
   /* A grid, so the card fills its row and the cards of one row end together */
   .resource {
+    --turn: 1; /* which way the sheets lie on the table: neighbours alternate */
     display: grid;
+  }
+
+  .resource:nth-child(even) {
+    --turn: -1;
+  }
+
+  /* Only a resource alone measures itself: a container cannot share its rows with the list (subgrid) */
+  .resource:only-child {
     container-type: inline-size;
   }
 
@@ -169,7 +176,7 @@ const items = resources.items.map((item) => ({
     border-radius: var(--radius-sheet);
     background: var(--color-sheet);
     box-shadow: var(--shadow-md);
-    transform: rotate(4deg) translate(5%, 1%);
+    transform: rotate(calc(4deg * var(--turn))) translate(calc(5% * var(--turn)), 1%);
   }
 
   .resource__preview {
@@ -180,7 +187,7 @@ const items = resources.items.map((item) => ({
     border-radius: var(--radius-sheet);
     background: var(--color-sheet);
     box-shadow: var(--shadow-lg);
-    transform: rotate(-3deg);
+    transform: rotate(calc(-3deg * var(--turn)));
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
@@ -192,7 +199,7 @@ const items = resources.items.map((item) => ({
 
   /* Reaching for the download lifts the sheet off the table */
   .resource:has(.resource__download:is(:hover, :focus-visible)) .resource__preview {
-    transform: rotate(-1deg) translateY(-0.5rem);
+    transform: rotate(calc(-1deg * var(--turn))) translateY(-0.5rem);
   }
 
   /* ---- the words ---- */
@@ -207,20 +214,44 @@ const items = resources.items.map((item) => ({
 
   .resource__text {
     margin-bottom: var(--space-sm);
-    text-wrap: pretty;
-  }
-
-  /* At the foot of the card: side by side, the buttons share one line whatever the text length */
-  .resource__download {
-    margin-top: auto;
   }
 
   /*
-   * Wide enough: the sheet beside its words, like a still life. Only a resource alone gets this
-   * wide; two side by side stay stacked, or their words would shrink to a narrow column.
+   * Two or more: each card takes four rows of the list (sheet, title, text, download), so the
+   * titles, texts and buttons of one row start on the same lines whatever their length. Each part
+   * keeps its own row even when a resource has no text.
+   */
+  .resource:not(:only-child),
+  .resource:not(:only-child) .resource__inner {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  .resource:not(:only-child) .resource__body {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    place-items: start center;
+  }
+
+  .resource:not(:only-child) .resource__body > h3 {
+    grid-row: 1;
+  }
+
+  .resource:not(:only-child) .resource__text {
+    grid-row: 2;
+  }
+
+  .resource:not(:only-child) .resource__download {
+    grid-row: 3;
+  }
+
+  /*
+   * Wide enough: the sheet beside its words, like a still life. Only a resource alone: two or more
+   * stay stacked, even one under the other, so their rows keep lining up.
    */
   @container (width >= 40rem) {
-    .resource__inner {
+    .resource:only-child .resource__inner {
       grid-template-rows: auto;
       grid-template-columns: auto minmax(0, 1fr);
       column-gap: clamp(var(--space-2xl), 8cqi, 5rem);
@@ -229,12 +260,12 @@ const items = resources.items.map((item) => ({
       text-align: start;
     }
 
-    .resource__sheets {
+    .resource:only-child .resource__sheets {
       width: 15rem;
       margin-inline-start: var(--space-lg);
     }
 
-    .resource__body {
+    .resource:only-child .resource__body {
       align-items: start;
     }
   }

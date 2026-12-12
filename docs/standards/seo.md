@@ -6,7 +6,8 @@
   salti, landmark corretti (`header`, `nav`, `main`, `footer`).
 - **SEO-02** — **`<title>` e meta description unici** per pagina, gestiti **da un solo punto** (il
   layout, via props) e alimentati dal CMS (`CMS-01`).
-- **SEO-03** — **URL canonico** su ogni pagina, slug puliti, `lang="it"`, favicon e `theme-color`.
+- **SEO-03** — **URL canonico** su ogni pagina tranne la 404, che risponde a qualunque indirizzo;
+  slug puliti, `lang="it"`, favicon e `theme-color`.
 - **SEO-04** — **Open Graph + Twitter Card** su ogni pagina, con **immagine raster 1200×630**
   (PNG/JPG: i social non mostrano gli SVG).
 - **SEO-05** — **JSON-LD** valido: `Person` (Roberta, con `sameAs` dei profili e il premio), `Book`

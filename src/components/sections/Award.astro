@@ -1,9 +1,9 @@
 ---
 /*
- * The award, after the book and its free resources: the day at its brightest. A warm band, with the award photo
- * rising out of it; a portrait, shown narrow and whole rather than cropped wide.
+ * The award, after the book and its free resources: the day at its brightest. A warm band, with
+ * the award photo rising out of it; a portrait, shown narrow and whole rather than cropped wide.
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import { getSection, paragraphs } from '../../lib/content';
@@ -55,9 +55,11 @@ const hasContent = Boolean(award.title || award.competition || award.detail || t
           {
             image && (
               <div class="award__visual" data-reveal>
-                <Image
+                <Picture
                   src={image}
                   alt={award.image_alt}
+                  formats={['avif']}
+                  fallbackFormat="webp"
                   widths={[240, 340, 480, 680]}
                   sizes="(width >= 60rem) 21rem, 15rem"
                   class="award__image"
@@ -128,6 +130,7 @@ const hasContent = Boolean(award.title || award.competition || award.detail || t
     font-family: var(--font-display);
     font-size: var(--text-xl);
     line-height: var(--leading-snug);
+    text-wrap: balance;
   }
 
   .award__detail {

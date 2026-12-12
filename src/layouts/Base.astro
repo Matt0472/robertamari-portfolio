@@ -1,49 +1,95 @@
 ---
-import { withBase } from '../lib/paths';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import displayFont from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getSection } from '../lib/content';
+import { getEvents, getSection, renderedText } from '../lib/content';
+import { isoDateTime } from '../lib/dates';
 import { plainText } from '../lib/emphasis';
 import { resolveImage } from '../lib/images';
 import { isIndexable } from '../lib/indexing';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
+  /** Each page passes its own: no page inherits another's description (SEO-02). */
   description?: string;
   noindex?: boolean;
+  /** False on the 404, which answers any address and so has no address of its own (SEO-03). */
+  canonical?: boolean;
 }
 
 const settings = await getSection('settings');
+const about = await getSection('about');
 const book = await getSection('book');
 const award = await getSection('award');
 
-const { title, description = settings.seo_description, noindex = false } = Astro.props;
+const { title, description, noindex = false, canonical: hasCanonical = true } = Astro.props;
 const fullTitle = title ? `${title} · ${settings.name}` : [settings.name, settings.role].filter(Boolean).join(' · ');
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(Astro.url.pathname, site).href;
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+// The home with its base: on a preview under a sub-path, the site's own address, not the host's.
+const homeUrl = new URL(withBase('/'), site).href;
+const isHome = canonicalUrl === homeUrl;
 
-const coverSource = resolveImage(book.cover);
-const cover = coverSource
-  ? await getImage({ src: coverSource, width: Math.min(coverSource.width, 800), format: 'jpg', quality: 82 })
-  : undefined;
-const coverUrl = cover ? new URL(cover.src, site).href : undefined;
+/** An absolute JPEG of a CMS image, for the metadata: social cards and search engines read these. */
+async function metaImage(path: string, width: number) {
+  const source = resolveImage(path);
+  if (!source) return undefined;
+  const image = await getImage({ src: source, width: Math.min(source.width, width), format: 'jpg', quality: 82 });
+  return { url: new URL(image.src, site).href, width: image.attributes.width, height: image.attributes.height };
+}
 
+const cover = await metaImage(book.cover, 800);
 // The social preview: the dedicated image, or the book cover when settings has none.
-const socialSource = resolveImage(settings.social_image);
-const social = socialSource
-  ? await getImage({ src: socialSource, width: 1200, format: 'jpg', quality: 82 })
-  : undefined;
-const socialUrl = social ? new URL(social.src, site).href : coverUrl;
-const socialAlt = social ? settings.social_image_alt : book.cover_alt;
+const dedicatedSocial = await metaImage(settings.social_image, 1200);
+const social = dedicatedSocial ?? cover;
+const socialAlt = dedicatedSocial ? settings.social_image_alt : book.cover_alt;
 
+/*
+ * Structured data (SEO-05), only where its content is visible: on pages without noindex, today the home.
+ * Every value comes from the CMS; an empty field leaves its property out (CMS-10).
+ */
 const publisher = book.publisher || undefined;
 const awardName = [plainText(award.title), award.competition].filter(Boolean).join(' – ') || undefined;
-const personId = `${site.href}#roberta`;
+const personId = `${homeUrl}#roberta`;
+const bookId = `${homeUrl}#libro`;
 // The same first link the book section shows: one with both a label and an address.
 const purchaseUrl = book.purchase_links.find((link) => link.label && link.url)?.url || undefined;
+// "Dai 3 anni" becomes "3-", the open range schema.org expects.
+const readingAge = book.reading_age.match(/\d+/)?.[0];
+const portrait = await metaImage(about.photo, 800);
+
+const { upcoming } = await getEvents();
+const eventNodes = await Promise.all(
+  upcoming.map(async (event) => {
+    const { title: name, date, time, venue, city, link, image } = event.data;
+    const [start = '', end = ''] = time.split(/\s*[–—-]\s*/);
+    const poster = await metaImage(image, 1200);
+    const text = renderedText(event);
+    const place = venue || city;
+    return {
+      '@type': 'Event',
+      name,
+      startDate: isoDateTime(date, start),
+      endDate: end ? isoDateTime(date, end) : undefined,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: place
+        ? {
+            '@type': 'Place',
+            name: place,
+            address: { '@type': 'PostalAddress', addressLocality: city || undefined, addressCountry: 'IT' },
+          }
+        : undefined,
+      performer: { '@id': personId },
+      description: text || undefined,
+      image: poster?.url ?? cover?.url,
+      url: link || `${homeUrl}#eventi`,
+    };
+  }),
+);
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -52,28 +98,54 @@ const structuredData = {
       '@type': 'Person',
       '@id': personId,
       name: settings.name,
-      jobTitle: 'Autrice',
-      url: site.href,
+      jobTitle: settings.job_title || undefined,
+      url: homeUrl,
+      image: portrait?.url,
       sameAs: [settings.instagram].filter(Boolean),
       award: awardName,
     },
     {
       '@type': 'Book',
+      '@id': bookId,
       name: book.title,
       author: { '@id': personId },
       isbn: book.isbn || undefined,
       inLanguage: 'it',
-      genre: 'Fiaba illustrata',
-      typicalAgeRange: '3-',
+      genre: book.genre || undefined,
+      typicalAgeRange: readingAge ? `${readingAge}-` : undefined,
       award: awardName,
-      image: coverUrl,
+      image: cover?.url,
       publisher: publisher ? { '@type': 'Organization', name: publisher } : undefined,
-      url: purchaseUrl,
+      url: bookId,
+      sameAs: purchaseUrl ? [purchaseUrl] : undefined,
     },
+    ...eventNodes,
+    ...(isHome
+      ? [
+          {
+            '@type': 'WebSite',
+            '@id': `${homeUrl}#sito`,
+            url: homeUrl,
+            name: settings.name,
+            inLanguage: 'it',
+            publisher: { '@id': personId },
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': `${homeUrl}#pagina`,
+            url: homeUrl,
+            name: fullTitle,
+            inLanguage: 'it',
+            isPartOf: { '@id': `${homeUrl}#sito` },
+            mainEntity: { '@id': personId },
+          },
+        ]
+      : []),
   ],
 };
 // "<" escaped, so no text from the CMS can close the script element.
 const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+const showStructuredData = !noindex;
 
 // Mirrors --color-cream: a meta tag cannot read a CSS custom property.
 const themeColor = '#faf7f2';
@@ -86,7 +158,7 @@ const themeColor = '#faf7f2';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={canonical} />
+    {hasCanonical && <link rel="canonical" href={canonicalUrl} />}
     {(noindex || !isIndexable) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
@@ -100,15 +172,25 @@ const themeColor = '#faf7f2';
     <meta property="og:site_name" content={settings.name} />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:url" content={canonical} />
-    {socialUrl && <meta property="og:image" content={socialUrl} />}
-    {socialUrl && socialAlt && <meta property="og:image:alt" content={socialAlt} />}
+    {hasCanonical && <meta property="og:url" content={canonicalUrl} />}
+    {
+      social && (
+        <>
+          <meta property="og:image" content={social.url} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content={String(social.width)} />
+          <meta property="og:image:height" content={String(social.height)} />
+          {socialAlt && <meta property="og:image:alt" content={socialAlt} />}
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
+    {social && socialAlt && <meta name="twitter:image:alt" content={socialAlt} />}
 
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    <script type="application/ld+json" set:html={jsonLd} />
+    {showStructuredData && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a class="skip-link" href="#content">Vai al contenuto</a>
@@ -132,22 +214,17 @@ const themeColor = '#faf7f2';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Reveals: each [data-reveal] becomes .is-visible once, when it enters the view.
-  const targets = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' },
-    );
-    targets.forEach((target) => observer.observe(target));
-  } else {
-    targets.forEach((target) => target.classList.add('is-visible'));
-  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  document.querySelectorAll('[data-reveal]').forEach((target) => observer.observe(target));
   root.classList.add('reveal-ready');
 
   // Whatever takes focus is shown at once, with everything around it, even outside the reveal area.
@@ -161,8 +238,8 @@ const themeColor = '#faf7f2';
 
   if (!reducedMotion) {
     const lenis = new Lenis({ autoRaf: true });
-    // Exposed for the header, which pauses it while the menu is open.
-    Object.assign(window, { lenis });
+    // Exposed for the menu and the lightbox, which pause it while they are open.
+    window.smoothScroll = lenis;
 
     /*
      * Links to a section of this page glide there with Lenis, then move focus to the section

@@ -35,6 +35,21 @@ export function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
+
+/**
+ * The words of a Markdown entry as plain text, for metadata: from the rendered body, so no Markdown
+ * mark survives and links keep their words.
+ */
+export function renderedText(entry: { rendered?: { html: string } }): string {
+  return (entry.rendered?.html ?? '')
+    .replace(/<\/(p|li|h\d)>|<br\s*\/?>/g, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39);/g, (_, entity: string) => ENTITIES[entity])
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // Instagram's own paths (a post, a reel, a story...) are not profiles.
 const instagramPaths = /^(p|reels?|tv|stories|explore)$/i;
 
@@ -64,13 +79,13 @@ export async function getResources() {
   return { ...resources, items };
 }
 
-type Event = CollectionEntry<'events'>;
+type EventEntry = CollectionEntry<'events'>;
 
 /**
  * Published events split around today (Rome): upcoming soonest first, past most recent first.
  * The split happens at build time; the events section moves stale ones in the browser.
  */
-export async function getEvents(): Promise<{ upcoming: Event[]; past: Event[] }> {
+export async function getEvents(): Promise<{ upcoming: EventEntry[]; past: EventEntry[] }> {
   const all = (await getCollection('events'))
     .filter((event) => !event.data.draft)
     .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());

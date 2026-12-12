@@ -62,11 +62,12 @@ Lo **stato del lavoro** (cosa è fatto, cosa manca, cosa manca da Roberta) è in
   validati dallo schema in `src/content.config.ts`; immagini in `src/assets/images/`.
 - **Cloudflare Workers** con static assets: `wrangler.jsonc` + `worker/index.ts`, che serve `dist/` e
   gestisce `POST /api/contatto` (Email Routing + Turnstile). Nessun adapter Astro.
-- **GitHub** (account `Matt0472`): repository ancora da creare. Dominio ancora da comprare.
+- **GitHub** (account `Matt0472`): repository `Matt0472/robertamari-portfolio`. **Dominio**
+  `robertamari.it`, registrato su register.it; il passaggio a Cloudflare segue il runbook (`GIT-07`).
 
 ## Comandi
 
-Richiede **Node ≥ 22**.
+Richiede **Node ≥ 22.23.4**.
 
 ```bash
 npm run dev             # sviluppo su http://localhost:4330

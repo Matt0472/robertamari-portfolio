@@ -11,9 +11,12 @@ import Events from '../components/sections/Events.astro';
 import Instagram from '../components/sections/Instagram.astro';
 import Contact from '../components/sections/Contact.astro';
 import FloatingContact from '../components/FloatingContact.astro';
+import { getSection } from '../lib/content';
+
+const settings = await getSection('settings');
 ---
 
-<Base>
+<Base description={settings.seo_description || undefined}>
   <Hero />
   <About />
   <Book />

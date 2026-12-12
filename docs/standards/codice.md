@@ -4,8 +4,7 @@
 
 - **CODE-01** — **Il codice è interamente in inglese**: variabili, funzioni, componenti, file,
   cartelle, classi CSS e **tutti i commenti**. In italiano c'è solo ciò che vede l'utente, e quello sta
-  nei contenuti (`CMS-01`). Oggi gran parte del codice è in italiano: è debito noto
-  (`docs/standards/README.md`).
+  nei contenuti (`CMS-01`). Il debito residuo è nel registro di `docs/standards/README.md`.
 
 ## Stack e struttura
 
@@ -73,8 +72,14 @@
   `package.json`. Ammesse oggi: `astro`, `@astrojs/sitemap`, `@fontsource*`, `lucide-static`,
   `simple-icons`, `lenis`; in sviluppo `wrangler`, `@cloudflare/workers-types`, `typescript`, `@astrojs/check`,
   `yaml`. Qualunque altra si propone prima di aggiungerla.
-- **CODE-12** — Node **≥ 22**. Un lavoro non è finito finché `npm run build`, `npm run check` e
-  `npm run check:cms` non passano.
+- **CODE-12** — Node **≥ 22.23.4**, il minimo di Astro 7 (`engines` in `package.json`). Un lavoro
+  non è finito finché `npm run build`, `npm run check` e `npm run check:cms` non passano.
+- **CODE-20** — **Browser**: il sito punta a **Baseline «widely available»** (funzioni stabili da
+  almeno 30 mesi in Chrome, Edge, Firefox e Safari, iOS compreso). Una funzione più recente entra
+  solo come miglioramento progressivo, dentro `@supports` (come `animation-timeline`) oppure con un
+  prefisso o un ripiego che resta finché non diventa widely available (`-webkit-backdrop-filter`,
+  `::-webkit-scrollbar`), e senza di lei la pagina resta usabile. Non si scrivono controlli per
+  funzioni già sotto la soglia.
 
 ## Configurazione in un punto solo
 
@@ -83,9 +88,11 @@
   env `BASE_PATH` (radice per default, `/robertamari-portfolio` nell'anteprima GitHub Pages); ogni
   percorso interno assoluto passa da `withBase()` in `src/lib/paths.ts`, mai scritto a mano come `"/…"`.
 - **CODE-14** — **Indicizzabilità**: un solo flag di build, `PUBLIC_SITE_INDEXABLE` (`SEO-10`).
-- **CODE-15** — **Segreti** (`TURNSTILE_SECRET`) solo con `wrangler secret put` in produzione e in
-  `.dev.vars` in locale (gitignored); le variabili non segrete del worker stanno in `wrangler.jsonc`
-  (`GIT-04`).
+- **CODE-15** — **Segreti**: `TURNSTILE_SECRET` solo con `wrangler secret put` in produzione e in
+  `.dev.vars` in locale; le chiavi degli script di `scripts/` solo in `.env` alla radice. `.dev.vars`
+  e `.env` sono esclusi da git. Le variabili non segrete del worker stanno in `wrangler.jsonc`; la
+  chiave pubblica di Turnstile è la variabile di build `PUBLIC_TURNSTILE_SITE_KEY`, da impostare
+  insieme al segreto, altrimenti ogni invio fallisce (`GIT-04`).
 
 ## Commenti e pulizia
 

@@ -44,8 +44,8 @@ only surfaces months later, when she asks why she cannot change it. You find it 
 ## How this project stores content
 
 - One YAML file per home section in `src/content/home/`, each its own collection with a `glob` loader
-  and a zod schema; collections in Markdown with frontmatter for events (`appuntamenti`) and pages
-  (`pagine`, e.g. privacy). Components read sections through the helper in `src/lib/`.
+  and a zod schema; collections in Markdown with frontmatter for events (`src/content/events/`) and pages
+  (`src/content/pages/`, e.g. privacy and 404). Components read sections through the helper in `src/lib/`.
 - Images: Pages CMS uploads to `src/assets/images/` and writes `/images/<file>` into the content
   (`CMS-06`); the image helper in `src/lib/` resolves that path to an optimised asset and warns at build
   time when the file is missing.
@@ -64,7 +64,7 @@ only surfaces months later, when she asks why she cannot change it. You find it 
   (`CMS-15`). Reusable shapes go in `components:` of `.pages.yml`.
 - A rendered field degrades gracefully when empty — never "undefined", an empty heading or a broken
   image (`CMS-11`).
-- Keys in English, labels and values in Italian (`CMS-05`; today's Italian keys are known debt).
+- Keys in English, labels and values in Italian (`CMS-05`).
 
 ## Reviewing for hardcoded content
 

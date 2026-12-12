@@ -4,7 +4,7 @@ intro: >-
   Un incontro per bambini dai 3 ai 10 anni che unisce ascolto, emozioni e manualità.
   Partiamo dalla lettura animata della storia di Belgiorno e Stellafiore, poi ne
   riprendiamo insieme i temi, in un momento in cui ogni bambino può dire la sua.
-  Per finire, ognuno crea la propria lanterna da portare a casa.
+  Per finire, ognuno costruisce la sua lanterna.
 audience_title: Per chi è
 audience:
   - title: Scuola dell'infanzia
@@ -32,14 +32,19 @@ goals_title: Che cosa portano a casa i bambini
 goals:
   - title: Dare un nome alle emozioni
     text: La paura del buio e dei cambiamenti diventa qualcosa di cui si può parlare.
+    symbol: emotions
   - title: Ascolto e attenzione
     text: Brevi momenti di consapevolezza, adatti ai più piccoli, per stare nel qui e ora.
+    symbol: listening
   - title: Creatività e manualità
     text: Ritagliare, incollare, decorare. Ogni lanterna è diversa, come chi l'ha costruita.
+    symbol: handiwork
   - title: Amicizia e fiducia
     text: Come Belgiorno e Stellafiore, si scopre il valore di avere qualcuno accanto.
+    symbol: friendship
   - title: I quattro valori della lanterna
     text: La consapevolezza di quanto sia importante essere grati, essere gentili, amarsi e rispettarsi.
+    symbol: light
 details_title: Informazioni pratiche
 details:
   - label: Durata
@@ -52,4 +57,6 @@ details:
     value: Un'aula o una sala con tavoli
   - label: Costo
     value: Su richiesta, con preventivo su misura
+  - label: Zona
+    value: In Romagna e a Milano, e anche più lontano su richiesta
 gallery: []

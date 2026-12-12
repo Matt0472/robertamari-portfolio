@@ -4,7 +4,7 @@
  * the mark, standing on the horizon line; beside it her name, her word lit like a lantern and
  * her sentence. No buttons (DES-05). The photo is the LCP element: it never animates (DES-07).
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import Mark from '../Mark.astro';
@@ -19,7 +19,7 @@ const photo = resolveImage(hero.photo);
 const sloganLetters = Math.max(Array.from(hero.slogan.trim()).length, 4);
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="container hero__grid">
     {
       hero.eyebrow && (
@@ -36,10 +36,12 @@ const sloganLetters = Math.max(Array.from(hero.slogan.trim()).length, 4);
         <div class="hero__visual">
           <Mark name="birds" class="hero__birds" />
           <div class="hero__frame">
-            <Image
+            <Picture
               src={photo}
               alt={hero.photo_alt}
-              widths={[320, 480, 640, 800, 1040]}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[320, 480, 560, 640, 800, 960, 1040]}
               sizes="(width >= 60rem) 32rem, 20rem"
               loading="eager"
               fetchpriority="high"
@@ -183,7 +185,9 @@ const sloganLetters = Math.max(Array.from(hero.slogan.trim()).length, 4);
     display: flex;
     gap: var(--space-sm);
     align-items: center;
-    max-width: calc(100% + var(--space-lg));
+    /* As wide as its words, overhanging the photo on the right as much as on the left at most */
+    width: max-content;
+    max-width: calc(100% + 2 * var(--space-lg));
     padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
     border: var(--line-thin) solid color-mix(in srgb, var(--color-cream) 70%, transparent);
     border-radius: var(--radius-md);
@@ -215,6 +219,7 @@ const sloganLetters = Math.max(Array.from(hero.slogan.trim()).length, 4);
     color: var(--ink);
     font-family: var(--font-display);
     font-size: var(--text-lg);
+    text-wrap: balance;
   }
 
   .hero__card-detail {
@@ -253,11 +258,11 @@ const sloganLetters = Math.max(Array.from(hero.slogan.trim()).length, 4);
     /* Never wider than its column: the size follows the number of letters */
     font-size: min(var(--text-slogan), 100cqi / (var(--letters) * 0.92));
     font-weight: var(--weight-light);
-    line-height: 1;
+    line-height: var(--leading-none);
     letter-spacing: var(--tracking-slogan);
     /* the tracking after the last letter would push the word off-centre */
     margin-inline-end: calc(-1 * var(--tracking-slogan));
-    text-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-golden) 55%, transparent);
+    text-shadow: var(--glow-text);
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }

@@ -48,15 +48,6 @@
   --tint-evening: var(--color-ember-deep); /* contact, the lantern lit: cream 8.1:1 */
   --tint-roots: color-mix(in srgb, var(--color-bark) 80%, var(--color-ember)); /* the footer, under the horizon: cream 11.2:1, golden 5.6:1 */
 
-  /* Context: what text, marks and lines use on the current ground. .evening switches them. */
-  --ink: var(--color-bark); /* headings */
-  --text: var(--color-violet);
-  --text-muted: var(--color-bark-light);
-  --mark: var(--color-ember); /* the italic word, icons, links */
-  --line: color-mix(in srgb, var(--color-peach) 75%, var(--color-bark-light));
-  --line-soft: color-mix(in srgb, var(--color-peach) 70%, transparent);
-  --focus-color: var(--color-ember);
-
   /* Type */
   --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-text:
@@ -79,6 +70,7 @@
   --weight-medium: 500;
   --weight-semibold: 600;
 
+  --leading-none: 1; /* a single line held to its glyphs: the slogan, numbers in a circle or leaf */
   --leading-display: 1.04;
   --leading-tight: 1.12;
   --leading-snug: 1.35;
@@ -102,9 +94,12 @@
   /* Layout */
   --container: 76rem;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem); /* ≥16px on phones, ≥24px from tablets (RESP-03) */
-  --measure: 65ch;
+  --measure: 48ch; /* DM Sans's zero is wide: 48ch holds about 66–70 characters of running text */
+  --measure-lead: 42rem; /* the lead paragraph, larger: about 65 characters a line */
   --header-height: 4rem;
   --target-min: 2.75rem; /* 44px tap targets (RESP-04) */
+  --control-height: 3rem; /* buttons and form fields */
+  --control-height-large: 3.25rem; /* the one action of a block */
   --floating-clearance: 5.5rem; /* room kept under focused content for the floating «Contattami» */
 
   /* Corners: one soft scale (DES-09) */
@@ -133,9 +128,11 @@
   --glow-ember-strong:
     0 0 28px color-mix(in srgb, var(--color-ember) 45%, transparent),
     0 0 60px color-mix(in srgb, var(--color-golden) 28%, transparent);
-  /* A small light: a golden ring close around it, and its halo */
+  /* A small light: the lit dot that marks where you are, a golden ring close around it, and its halo */
+  --sun: 0.4375rem;
   --ring-golden: 0 0 0 4px color-mix(in srgb, var(--color-golden) 22%, transparent);
   --glow-golden: 0 0 28px color-mix(in srgb, var(--color-golden) 58%, transparent);
+  --glow-text: 0 0 1.5rem color-mix(in srgb, var(--color-golden) 55%, transparent); /* a word lit like a lantern */
 
   /* Lines: the identity is drawn with one thin line (DES-02) */
   --line-thin: 1px;
@@ -176,6 +173,21 @@
   }
 }
 
+/*
+ * Context: what text, marks and lines use on the current ground. .evening switches them;
+ * .daylight brings them back for a card laid on the evening (the contact form).
+ */
+:root,
+.daylight {
+  --ink: var(--color-bark); /* headings */
+  --text: var(--color-violet);
+  --text-muted: var(--color-bark-light);
+  --mark: var(--color-ember); /* the italic word, icons, links */
+  --line: color-mix(in srgb, var(--color-peach) 75%, var(--color-bark-light));
+  --line-soft: color-mix(in srgb, var(--color-peach) 70%, transparent);
+  --focus-color: var(--color-ember);
+}
+
 /* ---------- base ---------- */
 
 *,
@@ -214,6 +226,18 @@ svg {
 
 img {
   height: auto;
+}
+
+/*
+ * <Picture> only chooses the file (MEDIA-05): its <img> lays out as if the wrapper were not there.
+ * Its <source> elements would then become empty grid and flex items, taking a cell and a gap.
+ */
+picture {
+  display: contents;
+}
+
+picture > source {
+  display: none;
 }
 
 /* `hidden` must win over any display set by a component */
@@ -359,15 +383,8 @@ a:hover {
   color: var(--text);
 }
 
-/* Back to the daylight colours, for a card laid on the evening (the contact form). */
+/* Back to the daylight colours (the context tokens above), for a card laid on the evening. */
 .daylight {
-  --ink: var(--color-bark);
-  --text: var(--color-violet);
-  --text-muted: var(--color-bark-light);
-  --mark: var(--color-ember);
-  --line: color-mix(in srgb, var(--color-peach) 75%, var(--color-bark-light));
-  --line-soft: color-mix(in srgb, var(--color-peach) 70%, transparent);
-  --focus-color: var(--color-ember);
   color: var(--text);
 }
 
@@ -397,8 +414,11 @@ a:hover {
   box-shadow: var(--shadow-rise);
 }
 
-/* The section under a rising one keeps its full bottom space above the overlap */
-.section:has(+ .section--rise) {
+/*
+ * The section under a rising one keeps its full bottom space above the overlap, also when a
+ * section's own script sits between the two.
+ */
+.section:has(+ .section--rise, + script + .section--rise) {
   padding-bottom: calc(var(--space-section) + var(--radius-xl));
 }
 
@@ -416,8 +436,13 @@ a:hover {
   text-align: center;
 }
 
+/* Centred, a lead's lines read as one shape: no short last line left hanging */
+.section-head--center .lead {
+  text-wrap: balance;
+}
+
 .lead {
-  max-width: 42rem;
+  max-width: var(--measure-lead);
   color: var(--text);
   font-size: var(--text-lg);
   line-height: var(--leading-snug);
@@ -440,13 +465,14 @@ a:hover {
   letter-spacing: var(--tracking-label);
   line-height: var(--leading-snug);
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .tag--lit::before {
   content: '';
   flex: none;
-  width: 0.4375rem;
-  height: 0.4375rem;
+  width: var(--sun);
+  height: var(--sun);
   border-radius: 50%;
   background: var(--color-ember-light);
   box-shadow: var(--ring-golden);
@@ -471,7 +497,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 3rem;
+  min-height: var(--control-height);
   padding: var(--space-sm) var(--space-lg);
   border: var(--line-thin) solid transparent;
   border-radius: var(--radius-pill);
@@ -543,7 +569,7 @@ a:hover {
 
 /* The one action of a block, a size up from the other pills */
 .button--large {
-  min-height: 3.25rem;
+  min-height: var(--control-height-large);
   padding-inline: var(--space-xl);
   font-size: var(--text-base);
 }
@@ -567,6 +593,10 @@ a:hover {
 .icon-line > .icon {
   margin-top: 0.22em;
   color: var(--mark);
+}
+
+.icon-line > span {
+  text-wrap: balance;
 }
 
 /* ---------- motion (DES-07) ---------- */

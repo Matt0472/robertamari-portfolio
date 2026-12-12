@@ -14,38 +14,38 @@ plot: |-
 characters_title: I personaggi
 characters:
   - name: Belgiorno
-    description: Un riccio curioso, che fa domande su tutto e ha paura del buio e dell'inverno che arriva.
+    description: "Il riccio protagonista: ha paura del buio e dell'inverno che arriva, e non smette mai di chiedersi il perché delle cose."
   - name: Stellafiore
-    description: Una volpe saggia e gentile, che confiderà a Belgiorno qualcosa di molto prezioso che le insegnò la sua nonna.
+    description: "La volpe amica di Belgiorno: gli confiderà qualcosa di molto prezioso, imparato da sua nonna."
 quote: ""
 values_title: I quattro valori che tengono accesa la *lanterna*
 values:
   - title: Gratitudine
     text: Ti accorgi delle cose belle che ti succedono ogni giorno, e le apprezzi?
   - title: Gentilezza
-    text: Quante cose belle fai per la natura e per gli altri, senza che nessuno ti veda?
+    text: Quanti piccoli gesti fai per la natura e per gli altri, senza che nessuno ti veda?
   - title: Amore per sé stessi
     text: Te lo dici, e te lo dimostri, che per te sei importante?
   - title: Rispetto
-    text: Rispetti veramente il posto in cui vivi, le persone che hai accanto e la natura? Sai dire no, quando qualcosa non ti fa stare bene?
+    text: Rispetti chi hai accanto e il mondo in cui vivi? Sai dire no a ciò che non ti fa bene?
 origin_title: Com'è nato
 origin_text: >-
-  Nel 2025, insieme a un gruppo di famiglie, ho fondato una comunità educante.
-  Per sostenerci abbiamo deciso di organizzare un evento per i bambini, «La
-  lanternata al chiaro di luna»: volevamo che ognuno costruisse la propria
+  Per sostenere la nostra comunità educante abbiamo deciso di organizzare un
+  evento per i bambini, «La lanternata al chiaro di luna»: volevamo che ognuno costruisse la propria
   lanterna, ma mancava una storia che ne spiegasse il significato. Non trovandola
   nelle librerie, ho deciso di scriverla io.
 publisher: Gruppo Albatros Il Filo
 isbn: "9791223619445"
+genre: Favola illustrata
+reading_age: Dai 3 anni
 purchase_title: Dove acquistarlo
 purchase_links:
   - label: Acquista su Amazon
     url: https://www.amazon.it/dp/B0GWKJ7TJS
 purchase_note: >-
-  Se puoi, però, chiedilo alla tua *libreria di fiducia*: le piccole librerie di
-  paese sono luci accese nelle nostre strade, e ogni libro comprato lì le aiuta
-  a restare aperte. Se non ce l'hanno, possono ordinarlo per te.
+  Se puoi, chiedilo alla tua *libreria di fiducia*: ogni libro comprato lì aiuta
+  una piccola luce a restare accesa. Se non ce l'ha, può ordinarlo per te.
 cover: /images/copertina.jpg
 cover_alt: >-
   La copertina de «Il richiamo delle lanterne»: un riccio e una volpe sotto un cielo
-  stellato, accanto a una lanterna accesa.
+  stellato, accanto a una lanterna accesa

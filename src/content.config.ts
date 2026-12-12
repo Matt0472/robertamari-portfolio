@@ -38,8 +38,8 @@ const choice = <const T extends readonly [string, ...string[]]>(values: T) =>
  * An image shown on the page always has its description (CMS-08, A11Y-03).
  * Pages CMS cannot require a field only when another one is filled, and failing the build would
  * also hold back every later save until someone fixes the file. So an image saved without its
- * description is dropped here, with a build warning: Roberta sees the photo missing, and the
- * field description in .pages.yml tells her why.
+ * description is dropped here, with a build warning: the editor sees the photo missing, and the
+ * field description in .pages.yml says why.
  */
 const describedImage =
   <I extends string, A extends string>(image: I, alt: A) =>
@@ -67,6 +67,7 @@ const settings = defineCollection({
     vat_number: text,
     seo_description: text,
     // Only in the page metadata, never on the page itself.
+    job_title: text,
     social_image: text,
     social_image_alt: text,
   }),
@@ -132,6 +133,9 @@ const book = defineCollection({
       // Not shown on the page: structured data only.
       publisher: text,
       isbn: text,
+      genre: text,
+      reading_age: text,
+
       purchase_title: text,
       purchase_links: list(link),
       purchase_note: text,
@@ -187,7 +191,13 @@ const workshop = defineCollection({
     steps_title: text,
     steps: list(titledText),
     goals_title: text,
-    goals: list(titledText),
+    goals: list(
+      z.object({
+        title: text,
+        text,
+        symbol: choice(['emotions', 'listening', 'handiwork', 'colours', 'friendship', 'light', 'growth']),
+      }),
+    ),
     details_title: text,
     details: list(entry),
     gallery: list(z.object({ image: text, image_alt: text }).transform(describedImage('image', 'image_alt'))),

@@ -108,7 +108,7 @@ does differently and why it fits the identity. The prototypes are temporary (kno
 Look at the real thing before you judge it: the app's built-in browser (`mcp__Claude_Browser__*`) or
 the Playwright MCP if available. On this site elements reveal on scroll (`[data-reveal]` gets
 `.is-visible`): wait about a second after scrolling, or add `is-visible` to every `[data-reveal]`
-before a screenshot. Lenis drives scrolling, so scroll from script with `window.lenis?.scrollTo(y,
+before a screenshot. Lenis drives scrolling, so scroll from script with `window.smoothScroll?.scrollTo(y,
 { immediate: true })` when it is exposed, or `window.scrollTo` with
 `document.documentElement.style.scrollBehavior = 'auto'`;
 a screenshot taken right after navigating can come back blank — take it again. With the app's browser

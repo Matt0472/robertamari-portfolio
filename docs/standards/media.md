@@ -30,7 +30,8 @@ regole.
 ## Formati e peso
 
 - **MEDIA-05** — I sorgenti (JPG, PNG, WebP) stanno in `src/assets/images/`; formati moderni e
-  `srcset` li genera Astro (`<Image>` con `widths` e `sizes`). Niente HEIC: Pages CMS accetta solo le
+  `srcset` li genera Astro: `<Picture>` con `formats={['avif']}`, `fallbackFormat="webp"`, `widths`
+  e `sizes`, così chi non legge l'AVIF riceve il WebP. Niente HEIC: Pages CMS accetta solo le
   estensioni elencate in `.pages.yml`.
 - **MEDIA-06** — La **copertina** viene dall'editore o da Roberta, mai ricostruita. Si preferisce il
   file in alta risoluzione dell'editore a quello scaricato dalla scheda prodotto (529×794).

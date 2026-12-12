@@ -1,16 +1,20 @@
 ---
 /*
  * Layout of the secondary pages (privacy, message sent, sending failed, 404): a short dawn
- * opening with the sun on the horizon, then the text on a soft card.
+ * opening with the sun on the horizon, then the text on a soft card. A `message` page (a short
+ * note with one way back) sets its card narrow and centred under the title, like a note.
  */
 import Mark from './Mark.astro';
+import { emphasize } from '../lib/emphasis';
 
 interface Props {
+  /** May mark its ember word with *…*, like the section titles (DES-09) */
   title: string;
   label?: string;
+  message?: boolean;
 }
 
-const { title, label } = Astro.props;
+const { title, label, message = false } = Astro.props;
 ---
 
 <section class="section page">
@@ -18,9 +22,10 @@ const { title, label } = Astro.props;
     <div class="page__head">
       <Mark name="sunrise" class="page__mark" />
       {label && <p class="tag tag--lit">{label}</p>}
-      <h1 class="page__title">{title}</h1>
+      {/* Static: the title is the page's largest element (DES-07) */}
+      <h1 class="page__title" set:html={emphasize(title)} />
     </div>
-    <div class="page__body">
+    <div class:list={['page__body', { 'page__body--message': message }]}>
       <slot />
     </div>
   </div>
@@ -66,6 +71,16 @@ const { title, label } = Astro.props;
     box-shadow: var(--shadow-md);
   }
 
+  .page__body--message {
+    justify-items: center;
+    max-width: 36rem;
+    text-align: center;
+  }
+
+  .page__body--message :global(p) {
+    text-wrap: balance;
+  }
+
   /* Markdown from the CMS (the privacy notice, the 404 text) */
   .page__body :global(h2) {
     margin-top: var(--space-lg);
@@ -80,13 +95,12 @@ const { title, label } = Astro.props;
     padding-inline-start: var(--space-lg);
   }
 
-  .page__body :global(a) {
+  .page__body :global(a:not(.button)) {
     color: var(--mark);
   }
 
   .page__body :global(.button) {
     margin-top: var(--space-sm);
-    color: var(--color-cream);
   }
 
   @media (width >= 40rem) {

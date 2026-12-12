@@ -17,8 +17,8 @@ tocca solo un tecnico.
 ## Dove vivono i dati
 
 - **CMS-03** — I contenuti stanno in **`src/content/`**: un file YAML per ogni sezione della home in
-  `src/content/home/`, le collezioni in Markdown con frontmatter (`src/content/appuntamenti/`,
-  `src/content/pagine/`). Ogni collezione ha il suo **schema in `src/content.config.ts`**, che valida
+  `src/content/home/`, le collezioni in Markdown con frontmatter (`src/content/events/`,
+  `src/content/pages/`). Ogni collezione ha il suo **schema in `src/content.config.ts`**, che valida
   i dati al build: un dato fuori schema rompe il build invece di rompere la pagina.
 - **CMS-04** — **Corrispondenza a quattro**: schema in `src/content.config.ts` ↔ file in
   `src/content/` ↔ campi di `.pages.yml` ↔ componente che li legge. Una chiave che manca in

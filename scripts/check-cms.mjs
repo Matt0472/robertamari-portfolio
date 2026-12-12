@@ -1,7 +1,8 @@
 // Checks that every key in the content files has a field in .pages.yml and vice versa (CMS-04),
 // that every image field has its description beside it, named <image>_alt (CMS-08), that image
 // fields upload to src/assets/images (CMS-06), and that every file a file field points to exists.
-// A key missing from .pages.yml is invisible to Roberta; with `merge: false` Pages CMS would also drop it.
+// A key missing from .pages.yml is invisible to the editor; with `merge: false` Pages CMS would
+// also drop it.
 // Usage: npm run check:cms
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';

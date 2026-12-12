@@ -1,8 +1,10 @@
 ---
-import { withBase } from '../lib/paths';
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SimplePage from '../components/SimplePage.astro';
+import { renderedText } from '../lib/content';
+import { plainText } from '../lib/emphasis';
+import { withBase } from '../lib/paths';
 
 const page = await getEntry('pages', '404');
 if (!page) throw new Error('Missing src/content/pages/404.md');
@@ -10,8 +12,9 @@ const { Content } = await render(page);
 const { label, title, button_label } = page.data;
 ---
 
-<Base title={label || title} noindex>
-  <SimplePage title={title} label={label || undefined}>
+{/* The words under the title are also its description (SEO-02) */}
+<Base title={label || plainText(title)} description={renderedText(page) || undefined} noindex canonical={false}>
+  <SimplePage title={title} label={label || undefined} message>
     <div class="not-found">
       <Content />
     </div>

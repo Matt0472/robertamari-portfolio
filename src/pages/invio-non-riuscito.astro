@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/paths';
 /*
  * Landing page of the form without JavaScript, for every refusal or failure the worker
  * redirects here (CODE-18): a missing field or consent, the anti-spam check, sending not active
@@ -9,17 +8,19 @@ import { withBase } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import SimplePage from '../components/SimplePage.astro';
 import { getSection } from '../lib/content';
+import { withBase } from '../lib/paths';
 
 const settings = await getSection('settings');
+const retry = 'Torna al modulo, controlla i campi e riprova tra poco.';
 ---
 
-<Base title="Invio non riuscito" noindex>
-  <SimplePage title="Il messaggio non è partito" label="Invio non riuscito">
+<Base title="Invio non riuscito" description={retry} noindex>
+  <SimplePage title="Il messaggio non è *partito*" label="Invio non riuscito" message>
     <p class="lead">
       Può mancare uno dei campi obbligatori (nome, email, messaggio o il consenso alla privacy), oppure l'invio dal
       sito non ha funzionato questa volta o non è ancora attivo.
     </p>
-    <p>Torna al modulo, controlla i campi e riprova tra poco.</p>
+    <p>{retry}</p>
     {
       settings.email && (
         <p>

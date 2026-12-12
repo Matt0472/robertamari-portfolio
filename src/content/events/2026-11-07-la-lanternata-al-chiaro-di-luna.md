@@ -1,7 +1,7 @@
 ---
 title: La lanternata al chiaro di luna
 date: 2026-11-07
-date_label: 7-8, 14-15 e 21 novembre 2026
+date_label: 7–8, 14–15 e 21 novembre 2026
 time: "16:00–18:30"
 venue: Bosco della Luna, via Cusago 280
 city: Milano

@@ -1,15 +1,16 @@
 ---
-import { withBase } from '../lib/paths';
 /* Landing page of the form without JavaScript, when the message went through. */
 import Base from '../layouts/Base.astro';
 import SimplePage from '../components/SimplePage.astro';
 import { getSection } from '../lib/content';
+import { withBase } from '../lib/paths';
 
 const contact = await getSection('contact');
 ---
 
-<Base title="Messaggio inviato" noindex>
-  <SimplePage title="Messaggio inviato">
+<Base title="Messaggio inviato" description={contact.success_message || undefined} noindex>
+  {/* The twin of the failure page's title; the thanks and the promise stay in the CMS message below */}
+  <SimplePage title="Il messaggio è *partito*" label="Messaggio inviato" message>
     {contact.success_message && <p class="lead">{contact.success_message}</p>}
     <a class="button" href={withBase('/')}>Torna all'inizio</a>
   </SimplePage>

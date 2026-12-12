@@ -24,7 +24,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - comparse `data-reveal` → `.is-visible`;
   - titoli che compaiono parola per parola (`src/components/Heading.astro`);
   - linee del marchio (`src/components/Mark.astro`);
-  - Lenis (`window.lenis`), spento con «riduci movimento».
+  - Lenis (`window.smoothScroll`), spento con «riduci movimento».
 - **Parole in evidenza**: Roberta le segna con `*parola*`; le trasforma `src/lib/emphasis.ts`, solo
   sui campi titolo elencati nelle descrizioni di `.pages.yml` (corsivo colorato) e sulla nota
   d'acquisto del libro (colore e peso, perché la nota è già in corsivo).
@@ -55,12 +55,16 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   Silvia Mannu ha creato a mano marionette, maschere, segnalibri, braccialetti, collane, un gioco
   del tris e confezioni regalo ispirati al libro.
   - Modello dei contenuti pronto: collezione `collaboration` in `src/content.config.ts`, contenuti
-    in `src/content/home/collaboration.yml`, voce «7 · Collaborazione» in `.pages.yml` (le voci
+    in `src/content/home/collaboration.yml`, voce «7 · Collaborazioni» in `.pages.yml` (le voci
     dopo sono rinumerate fino a «10 · Contatti»).
   - Campi: etichetta, titolo, testo, pulsante (`link_label` + `partner_link`), logo con
     descrizione, `photos` per il carosello, ognuna con la sua descrizione.
   - Componente `src/components/sections/Collaboration.astro`: logo piccolo, pulsante «Segui
-    @ideando.labart» e carosello a scorrimento con due frecce, senza movimento automatico.
+    @ideando.labart» e carosello a scorrimento con due frecce. Niente scorrimento automatico:
+    l'utente l'ha chiesto, poi ha scelto di toglierlo il 12 dic 2026 piuttosto che mostrare un
+    pulsante di pausa (WCAG 2.2.2). Sotto le foto, una linea si accende fino all'ultima foto in
+    vista, con il sole in punta (niente tacche, scartate dall'utente). Ogni foto si apre in grande
+    sopra la pagina (`<dialog>`), con frecce, «n di 12» e la descrizione scritta sotto.
   - Immagini in `src/assets/images/`: 12 foto `ideando-*.jpg` e `ideando-logo.jpg`, dalle foto
     WhatsApp che l'utente ha ricevuto da Silvia, ritagliate e senza metadati. Il logo è tagliato
     sopra email e telefono. Silvia ha dato il consenso a pubblicarli (confermato dall'utente il
@@ -75,6 +79,12 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **Menu che si accende**: la voce della sezione in vista diventa scura con un piccolo sole sotto
   (`aria-current`); risorse e premio accendono «Il libro», Ideando «Il laboratorio».
 - **Piede**: in basso «© Roberta Mari» a sinistra, «Realizzato con ♥» al centro, privacy a destra.
+- **Favicon** (12 dic 2026, approvata dall'utente): ridotta dal segno delle radici del piede, brace
+  su crema e oro sul fondo radici con lo schema scuro; `apple-touch-icon.png` crema. Sostituisce la
+  lanterna blu della prima versione (`DES-10`). Quando arriva il logo originale di Roberta, va
+  confrontata con il suo sole e il suo orizzonte (`MEDIA-08`).
+- **Simboli degli obiettivi del laboratorio** (12 dic 2026, approvati dall'utente): ogni obiettivo
+  ha il suo simbolo, scelto nel CMS (`goals[].symbol`); vuoto, compare il germoglio.
 - **Figure da colorare di Belgiorno e Stellafiore** (11 dic 2026): fatte con l'AI partendo dalle
   tavole vere del libro (pp. 19 e 45), con `scripts/generate-colouring-page.mjs`, unica eccezione ammessa
   (`MEDIA-10`). L'utente le ha scelte confrontandole con quelle fatte da sola descrizione.
@@ -99,7 +109,9 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 
 - Giudizio sul restyling, e approvazione dei caratteri (`DES-03`).
 - Riquadri Instagram: quadrati (oggi, testa tagliata nella foto al mare) o 3:4.
-- Nome e visibilità del repository GitHub; dominio (ipotesi `robertamari.it`).
+- Dominio: `robertamari.it` comprato dall'utente su register.it il 12 dic 2026 (intestato a lui),
+  ancora con i nameserver di register.it e senza DNSSEC; il passaggio a Cloudflare segue il
+  runbook (`GIT-07`).
 
 ## Dati da Roberta
 
@@ -108,9 +120,22 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **File originale del logo** «Radici e Orizzonti».
 - **Date e ordine delle tappe** del percorso; università della laurea; ente del master; ente e
   anno del corso di organizzazione eventi; ente della scuola di coaching.
-- **Dettagli del laboratorio**, oggi ipotizzati (durata, materiali, costo). Il gruppo, fino a 50
+- **Dettagli del laboratorio**, oggi ipotizzati (durata, materiali, spazio, costo). Il gruppo, fino a 50
   bambini, l'ha deciso l'utente il 12 dic 2026.
 - **Bozze nostre da confermare**:
+  - la descrizione per Google, riscritta nell'audit del 12 dic 2026 (151 caratteri, con il premio
+    e la zona: «Romagna e Milano»);
+  - i dati per Google che non compaiono sulla pagina: mestiere «Autrice», genere «Favola
+    illustrata», età di lettura «Dai 3 anni» (quella dell'editore);
+  - l'informativa privacy: tempo di conservazione dei messaggi (oggi 24 mesi) e fornitore di posta;
+  - la riga sopra il nome nell'apertura e la riga sotto il nome («Autrice · Letture animate e
+    laboratori per bambini»);
+  - l'introduzione, le fasi e gli obiettivi del laboratorio, che descrivono come lo conduce
+    («gioco di respiro», «in cerchio»);
+  - i testi della pagina 404 («Ti sei perso nel *bosco*?»), che stanno nel CMS;
+  - i titoli delle pagine dopo l'invio, scritti nel codice come testi d'interfaccia (`CMS-02`):
+    «Il messaggio è *partito*» con l'etichetta «Messaggio inviato», e «Il messaggio non è
+    *partito*»;
   - i titoletti;
   - il testo dei contatti e di Instagram, compreso il pulsante «Segui @piccolicuoriconsapevoli»;
   - «Collaborazioni» con Ideando: etichetta, titolo, testo e testo del pulsante («Segui
@@ -122,6 +147,12 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
     «La mindfulness della lanterna», approvato dall'utente per ora;
   - titolo, testo e descrizione dell'anteprima de «Le schede della lanterna», e i testi delle
     schede: esercizi approvati dall'utente, da far vedere a Roberta;
+  - la frase d'apertura della biografia («Sono l'autrice de…»), la chiusa della biografia che non
+    la ripete più («…ovunque ci siano bambini e adulti pronti ad ascoltare») e la voce «Zona» nelle
+    informazioni pratiche del laboratorio, aggiunte nell'audit del 12 dic 2026 per farsi citare
+    dagli assistenti AI (`SEO-08`), approvate dall'utente;
+  - i 18 testi corretti nell'audit del 12 dic 2026 (ripetizioni e frasi zoppicanti, «fiaba» →
+    «favola»), approvati dall'utente: prima e dopo in `docs/audits/2026-12-12-sito-2.md`;
   - i testi riscritti a dicembre su indicazione dell'utente, da far rileggere a Roberta: la
     biografia e le tappe di «Chi sono» (Romagna, scuola statale, corso di organizzazione eventi,
     scuola di coaching), sottotitolo, personaggi, valori, origine e nota d'acquisto del libro, il
@@ -132,7 +163,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - Cornaredo, 31 ottobre, con Roberta;
   - Chieri, 7 novembre, e BREMA, 14 novembre: tolti l'11 dicembre, perché poi non si sono fatti;
   - Cattolica, 16 dicembre, alla serra di piazza del Mercato comunale: da confermare con Roberta,
-    con l'indirizzo e un testo diverso da quello di Cornaredo (oggi quasi uguale);
+    con l'indirizzo; il testo nuovo («Lettura animata de…, poi ognuno costruisce e decora la sua
+    lanterna»), approvato dall'utente il 12 dic, è da far rileggere a lei;
   - Lanternata: 7-8, 14-15 e 21 novembre;
   - premiazione, 21 novembre.
 
@@ -141,12 +173,14 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 
 ## Dati del libro
 
-- **Editore e ISBN** stanno in `book.publisher` e `book.isbn`: non compaiono sulla pagina, li
-  leggono solo i dati strutturati in `Base.astro`.
+- **Editore, ISBN, genere ed età di lettura** stanno in `book.publisher`, `book.isbn`,
+  `book.genre` e `book.reading_age`: non compaiono sulla pagina, li leggono solo i dati strutturati
+  in `Base.astro`.
 - **Tolti dalla pagina su richiesta esplicita dell'utente (24 nov 2026)**, non persi per errore
   (prima erano righe di `book.details`, campo eliminato). Se si vogliono rimettere, i valori erano:
   - Collana: «Nuove Voci – Fabulae»;
-  - Età di lettura: «Dai 3 anni»;
+  - Età di lettura: «Dai 3 anni» (oggi sta in `book.reading_age`, solo come dato per i motori di
+    ricerca);
   - Formati: «Libro cartaceo ed eBook».
 
 ## Tolto dal laboratorio
@@ -192,7 +226,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 | `src/layouts/Base.astro` | Meta, JSON-LD, Lenis, comparse, focus sulle ancore |
 | `src/components/sections/*` | Una sezione per file, compresa `Instagram.astro` |
 | `src/components/{Heading,Mark,FloatingContact,NewTabHint}.astro` | Titoli a parole, linee del marchio, pulsante a galla, avviso «nuova scheda» |
-| `src/lib/{content,dates,emphasis,email,images,indexing}.ts` | Helper |
+| `src/lib/{contact,content,dates,emphasis,images,indexing}.ts` | Helper |
 | `src/content.config.ts`, `.pages.yml` | Schema e campi del CMS. Una foto senza descrizione non va online (`describedImage`) |
 | `worker/index.ts` | Modulo di contatto |
 
@@ -201,49 +235,122 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 1. Raccogliere il giudizio dell'utente sul restyling e rifinire.
 2. Approvati i caratteri, scriverli in `DES-03`.
 3. Seguiti separati (`GIT-06`):
-   - JSON-LD con valori fissi in `Base.astro` (`jobTitle`, `genre`, `typicalAgeRange`; `CMS-01`,
-     con il `seo-specialist`);
+   - ~~JSON-LD con valori fissi in `Base.astro`~~: risolto nell'audit del 12 dic, ora sono i campi
+     `settings.job_title`, `book.genre` e `book.reading_age`;
    - ~~editore letto dall'etichetta «Editore»~~: risolto, ora è il campo `book.publisher`;
    - `.header__contact` in `Header.astro` può usare la nuova classe `.button--large`;
    - con 3 risorse a 1024 px la terza resta sola su una nuova riga;
    - la regola `CMS-17` sui file scaricabili in `public/risorse/` va proposta all'utente;
-   - il sole della voce di menu accesa (`--sun` in `Header.astro`) copia la misura del puntino di
-     `.tag--lit` in `global.css`: farne un token unico;
+   - ~~il sole della voce di menu accesa copia la misura del puntino di `.tag--lit`~~: risolto, è il
+     token `--sun`;
    - sul telefono il «Contattami» fluttuante può coprire le frecce del carosello di Ideando in certi
      punti dello scorrimento (al tocco; la tastiera è a posto), con il `responsive-specialist`.
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
-   960 e 1250 px, nota d'acquisto, Event JSON-LD, caratteri
-   Newsreader senza asse ottico (−153 KB), AVIF per apertura e «Chi sono».
+   960 e 1250 px, nota d'acquisto, ~~Event JSON-LD~~ (fatto il 12 dic), AVIF per apertura e «Chi
+   sono». Newsreader resta con l'asse ottico: scelta dell'utente il 12 dic (debito noto).
 5. Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`), al posto
    dell'anteprima GitHub Pages. L'account c'è.
 6. Pages CMS: collegare `app.pagescms.org` al repository e dare accesso a Roberta. `.pages.yml` è
    pronto e controllato da `npm run check:cms`. Ogni salvataggio di Roberta è un commit su `main`,
    quindi una pubblicazione.
 7. Manuale per Roberta (`CMS-12`). Sezioni da scrivere:
-   - Instagram, con il pulsante «Segui» a cui il sito aggiunge il nome del profilo;
+   - apertura: la riga sopra il nome, la frase, la foto (cornice ad arco, verticale, viso al centro
+     e un po' di spazio sopra la testa), «La tua parola» e la scheda;
+   - Instagram, con il pulsante «Segui» a cui il sito aggiunge il nome del profilo; i post: ritaglio
+     quadrato preso un po' sotto il centro, sei post (ad arco, o righe da tre), l'indirizzo del post
+     copiato da Instagram;
    - Collaborazione (Ideando): testo, logo, foto del carosello; il pulsante (per un profilo
      Instagram si scrive solo «Segui», il sito aggiunge il nome; per un altro sito il testo intero);
-     sul telefono le foto orizzontali vengono più basse; le frecce spariscono se le foto ci stanno
-     tutte;
+     le foto non si muovono mai da sole, si scorrono con le frecce o con il dito; sul telefono le
+     foto orizzontali vengono più basse; le frecce spariscono se le foto ci stanno tutte; ogni foto si apre in grande con la sua descrizione scritta sotto, quindi la descrizione
+     si legge anche;
+   - i simboli: «Tipo di tappa» nel percorso e «Simbolo» negli obiettivi del laboratorio (meglio uno
+     diverso per obiettivo; se è vuoto compare il germoglio);
    - il menu in alto: la voce si accende da sola mentre si legge la sua sezione; Risorse gratuite e
      Premio accendono «Il libro», Collaborazioni accende «Il laboratorio»;
    - foto, copertina, ISBN ed editore del libro, e la finestrella d'acquisto (pulsanti e nota);
    - «La tua parola» (LUCE);
-   - gli asterischi nei titoli e nella nota d'acquisto;
+   - gli asterischi: funzionano nei titoli e nei titoletti delle sezioni, nel titolo del premio e
+     nei titoli di 404 e privacy; nella nota d'acquisto danno colore e peso, non il corsivo; nei
+     titoli delle tre schede del laboratorio non si vedono; nel titolo del libro compaiono come
+     sono; nel link alla privacy in fondo alla pagina e nel titolo della scheda del browser
+     spariscono;
    - una foto senza descrizione non compare;
-   - 404, privacy e scheda dell'apertura;
+   - 404 e privacy, con «Descrizione della pagina» (il testo per la condivisione; se è vuota non
+     c'è) e «Ultimo aggiornamento»;
    - «Risorse gratuite»: caricare un PDF, sostituirlo con una versione nuova, togliere un
-     materiale, ricavare l'anteprima dalla prima pagina del PDF.
+     materiale, ricavare l'anteprima dalla prima pagina del PDF;
+   - come funziona: accesso da app.pagescms.org; ogni salvataggio è una pubblicazione e il sito si
+     aggiorna da solo in pochi minuti; i campi obbligatori (se uno resta vuoto il sito non si
+     aggiorna); come tornare a una versione precedente; le librerie «Immagini» e «PDF da scaricare»;
+   - impostazioni: nome, riga sotto il nome, «Contattami» unico per tutto il sito; l'email (i
+     messaggi del modulo arrivano alla casella impostata dal tecnico: cambiarla qui non li sposta);
+     profilo Instagram, zona (scritta anche in «Zona» nelle informazioni pratiche del laboratorio:
+     se cambia, aggiornarle entrambe), partita IVA; descrizione per Google (circa 155 caratteri); il
+     mestiere per Google, che non compare sulla pagina; immagine social 1200×630, con la copertina
+     al suo posto se manca;
+   - le etichette delle sezioni sono le voci del menu: se un'etichetta è vuota, la voce sparisce;
+   - Chi sono: biografia a paragrafi (il primo più grande), formazione, percorso dalla tappa più
+     vecchia alla più recente (l'ultima si illumina);
+   - il libro: titolo senza asterischi, sottotitolo, trama (il primo paragrafo più grande),
+     personaggi, «Com'è nato», citazione senza virgolette, valori brevi e di lunghezza simile; i
+     pulsanti d'acquisto (il primo è quello in evidenza ed è il link che Google collega al libro;
+     ogni pulsante vuole testo e indirizzo); genere ed età di lettura (in cifre), che non compaiono
+     sulla pagina;
+   - il premio: foto verticale 9:16; la sezione sparisce se è tutta vuota;
+   - il laboratorio: fasi e obiettivi (con un numero dispari l'ultimo obiettivo occupa la riga), «Per
+     chi è» e «Dove si può fare», informazioni pratiche (servono etichetta e valore), foto;
+   - foto con bambini solo con il consenso scritto dei genitori, meglio mani e lanterne che volti
+     (`MEDIA-02`);
+   - eventi: aggiungerne uno, «Data» (il primo giorno) e «Data da mostrare», l'orario che sparisce
+     negli eventi passati, il passaggio da solo tra i passati, la locandina intera con la sua
+     descrizione, il «Link per informazioni» e il testo del link (se è vuoto compare il nome del
+     sito), «Bozza» per nasconderlo, la sezione che esce dal menu senza eventi;
+   - contatti: pulsante email, scelte di «Cosa ti interessa», nota sotto il pulsante, messaggio
+     dopo l'invio.
 
 ## Da chiudere prima del go-live
 
 - Foto originali al posto di quelle da 720 px; dati ipotizzati sostituiti (`CMS-10`).
+- Invio delle email (verificato sulla documentazione Cloudflare, 12 dic 2026): verso un indirizzo
+  verificato, quello di Roberta, l'invio è gratuito anche sul piano Workers Free e non conta nella
+  quota giornaliera; restano solo limiti anti-raffica per zona, senza numeri pubblicati. Cloudflare
+  ora chiama «legacy» l'invio da un dominio con solo Email Routing e consiglia di registrare il
+  dominio anche per l'invio (Email Service): farlo nel runbook.
 - Dominio, Email Routing e binding `send_email`, chiavi Turnstile. `TURNSTILE_SECRET` e
   `PUBLIC_TURNSTILE_SITE_KEY` vanno impostate insieme: se c'è solo il segreto, ogni invio fallisce.
 - `PUBLIC_SITE_INDEXABLE=true` solo sul dominio definitivo (`SEO-10`, `GIT-08`).
 - `wrangler.jsonc` senza `routes` pubblica anche su `*.workers.dev`, con il build indicizzabile:
   dichiarare il dominio in `routes` con `custom_domain: true`, oppure `workers_dev: false` e
   `preview_urls: false` (`SEO-10`).
-- Turnstile: caricare `api.js` solo quando il modulo si avvicina (`PERF-08`) e usare la misura
-  `compact` sotto i 300 px, perché il widget normale esce dal modulo a 320 px (`RESP-02`).
 - `/audit` senza bloccanti di accessibilità (`A11Y-01`).
+- Cache dei file con l'impronta: `public/_headers` con `/_astro/*` →
+  `Cache-Control: public, max-age=31536000, immutable` (i Workers servono gli asset con
+  `max-age=0`, e Lighthouse lo segnala sul dominio vero). Cambia il comportamento della produzione:
+  è un interruttore dell'utente (`GIT-08`), dall'audit performance del 12 dic.
+- Build di produzione: fermarlo se `PUBLIC_SITE_INDEXABLE=true` arriva senza `SITE_URL`, altrimenti
+  canonical, sitemap e JSON-LD puntano al dominio ipotizzato (`astro.config.mjs`). Le due variabili
+  vanno nelle variabili di build di Workers Builds, non nelle `vars` di `wrangler.jsonc`, che
+  valgono solo a runtime. `www.<dominio>` va rediretto al dominio senza `www`.
+- Turnstile caricato solo quando il modulo si avvicina o riceve il focus, con
+  `turnstile.render(…, { size: 'flexible' })`, così risolve anche i 300 px a 320 (`PERF-08`,
+  `RESP-02`): il disegno è nell'audit performance del 12 dic.
+- Manuale di Roberta pubblicato nel percorso riservato e consegnato (`CMS-12`, `CMS-13`).
+- Pages CMS collegato e accesso di Roberta provato con un salvataggio vero; controllare allora che
+  il nome dei file nuovi degli eventi segua la data dell'evento e non il giorno di creazione
+  (`filename` in `.pages.yml`).
+- **Motori di ricerca, il giorno del lancio** (chiesto dall'utente il 12 dic 2026):
+  - Google Search Console: verificare il dominio (record DNS su Cloudflare) e inviare la sitemap.
+  - Bing Webmaster Tools: importare il sito da Search Console e inviare la sitemap. Bing alimenta
+    anche Copilot, DuckDuckGo ed Ecosia, e la ricerca di ChatGPT.
+  - IndexNow: chiave in un file statico in `public/` (non è un segreto) e un avviso a ogni
+    pubblicazione, perché Bing e Yandex ricevano subito le pagine nuove o cambiate. Da decidere
+    come: il tasto «Crawler Hints» di Cloudflare lo fa da solo, altrimenti un passo dopo il build.
+    Da progettare con il `seo-specialist` e da scrivere nel canone (`SEO-09`) con l'ok dell'utente.
+- **Risposte AI** (AI Mode e AI Overviews di Google, ChatGPT, Perplexity, Copilot): il sito deve
+  poter essere citato (`SEO-08`, `SEO-09`). In produzione `robots.txt` deve ammettere anche i
+  crawler AI, e Cloudflare non deve bloccarli: l'opzione «Block AI bots» e il «robots.txt gestito»
+  vanno lasciati spenti, da controllare nel runbook. I testi devono dire in frasi chiare chi è
+  Roberta, cosa fa, per chi e dove (bozze già proposte nell'audit del 12 dic, da far approvare a
+  Roberta). Dopo il lancio si controlla a mano che le risposte AI citino il sito per «Roberta Mari»
+  e «Il richiamo delle lanterne».

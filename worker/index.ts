@@ -5,8 +5,8 @@
  *   through Cloudflare Email Routing (send_email binding "EMAIL").
  */
 import { EmailMessage } from 'cloudflare:email';
-// Shared with the form, so both sides accept the same addresses; it is also the Reply-To guard.
-import { EMAIL_RE } from '../src/lib/email';
+// Shared with the form: both sides accept the same addresses and agree on the answer's shape.
+import { EMAIL_RE, type ContactResult } from '../src/lib/contact';
 
 interface Env {
   ASSETS: Fetcher;
@@ -15,11 +15,6 @@ interface Env {
   MAIL_TO?: string;
   TURNSTILE_SECRET?: string;
 }
-
-type ErrorCode = 'request' | 'fields' | 'privacy' | 'verification' | 'not_configured' | 'send';
-
-// Messages are shown to the visitor as they are, so they stay in Italian.
-type Result = { ok: true } | { ok: false; error: ErrorCode; message: string };
 
 export default {
   async fetch(request, env) {
@@ -52,7 +47,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return Response.redirect(new URL(target, request.url).toString(), 303);
 }
 
-async function processForm(request: Request, env: Env): Promise<Result> {
+async function processForm(request: Request, env: Env): Promise<ContactResult> {
   let data: FormData;
   try {
     data = await request.formData();
@@ -116,13 +111,14 @@ async function processForm(request: Request, env: Env): Promise<Result> {
     'Per rispondere basta premere "Rispondi".',
   ].join('\r\n');
 
-  // The name and subject reach a header only base64-encoded; the address goes in raw, safe because EMAIL_RE rejects CR/LF and angle brackets.
+  // The name and subject reach a header only as encoded words; the address goes in raw, safe
+  // because EMAIL_RE rejects CR/LF and angle brackets.
   const domain = env.MAIL_FROM.split('@')[1] ?? 'localhost';
   const headers = [
-    `From: =?UTF-8?B?${base64('Sito Roberta Mari')}?= <${env.MAIL_FROM}>`,
+    `From: ${encodeHeader('Sito Roberta Mari')} <${env.MAIL_FROM}>`,
     `To: <${env.MAIL_TO}>`,
-    `Reply-To: =?UTF-8?B?${base64(name)}?= <${email}>`,
-    `Subject: =?UTF-8?B?${base64(`Richiesta dal sito – ${name}`)}?=`,
+    `Reply-To: ${encodeHeader(name)}\r\n <${email}>`,
+    `Subject: ${encodeHeader(`Richiesta dal sito – ${name}`)}`,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@${domain}>`,
     'MIME-Version: 1.0',
@@ -159,6 +155,30 @@ function base64(text: string): string {
   let binary = '';
   for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
   return btoa(binary);
+}
+
+/*
+ * A header value as RFC 2047 encoded words. A line holding them may be at most 76 characters, the
+ * header's name included, so each word carries up to 39 bytes of UTF-8 (52 in base64), cut between
+ * characters so none is split across words; the words go on folded continuation lines.
+ */
+function encodeHeader(text: string): string {
+  const encoder = new TextEncoder();
+  const chunks: string[] = [];
+  let chunk = '';
+  let bytes = 0;
+  for (const char of text) {
+    const size = encoder.encode(char).length;
+    if (bytes + size > 39) {
+      chunks.push(chunk);
+      chunk = '';
+      bytes = 0;
+    }
+    chunk += char;
+    bytes += size;
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks.map((part) => `=?UTF-8?B?${base64(part)}?=`).join('\r\n ');
 }
 
 // Base64 bodies must be wrapped at 76 characters per line (RFC 2045).

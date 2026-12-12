@@ -3,15 +3,22 @@ import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SimplePage from '../components/SimplePage.astro';
 import { longDate } from '../lib/dates';
+import { plainText } from '../lib/emphasis';
 
 const page = await getEntry('pages', 'privacy');
 if (!page) throw new Error('Missing src/content/pages/privacy.md');
 const { Content } = await render(page);
 ---
 
-<Base title={page.data.title} description={page.data.description || undefined} noindex>
+<Base title={plainText(page.data.title)} description={page.data.description || undefined} noindex>
   <SimplePage title={page.data.title}>
-    {page.data.updated && <p class="updated">Ultimo aggiornamento: {longDate(page.data.updated)}</p>}
+    {
+      page.data.updated && (
+        <p class="updated">
+          Ultimo aggiornamento: <span class="updated__date">{longDate(page.data.updated)}</span>
+        </p>
+      )
+    }
     <Content />
   </SimplePage>
 </Base>
@@ -20,5 +27,10 @@ const { Content } = await render(page);
   .updated {
     color: var(--text-muted);
     font-size: var(--text-sm);
+  }
+
+  /* The date stays whole, never split across lines */
+  .updated__date {
+    white-space: nowrap;
   }
 </style>

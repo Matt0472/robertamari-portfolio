@@ -2,7 +2,7 @@
 dist/
 .astro/
 
-# dipendenze
+# dependencies
 node_modules/
 
 # Cloudflare / wrangler
@@ -10,14 +10,15 @@ node_modules/
 .dev.vars
 .dev.vars.*
 
-# variabili d'ambiente
+# environment variables
 .env
 .env.*
 !.env.example
 
-# materiali privati (PDF del libro, foto originali, bozze): mai su GitHub
+# private materials (book PDF, original photos, drafts): never on GitHub
 materiali/
 
-# sistema
+# editor and system
+.idea/
 .DS_Store
 npm-debug.log*

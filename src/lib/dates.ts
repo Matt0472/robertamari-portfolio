@@ -23,3 +23,22 @@ export function dateLeaf(date: Date): { day: string; month: string } {
 export function isoDate(date: Date): string {
   return isoFormat.format(date);
 }
+
+const offsetFormat = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' });
+
+/**
+ * "2026-12-16T17:00:00+01:00" for a day and an "HH:MM" time in Rome, with the offset of that day
+ * (summer time included); the day alone when the time is missing or not a time.
+ */
+export function isoDateTime(date: Date, time = ''): string {
+  const day = isoDate(date);
+  const match = time.trim().match(/^(\d{1,2})[:.](\d{2})$/);
+  if (!match) return day;
+  const local = `${day}T${match[1].padStart(2, '0')}:${match[2]}:00`;
+  const offset =
+    offsetFormat
+      .formatToParts(new Date(`${local}Z`))
+      .find((part) => part.type === 'timeZoneName')
+      ?.value.replace('GMT', '') || '+00:00';
+  return `${local}${offset}`;
+}

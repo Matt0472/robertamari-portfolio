@@ -11,4 +11,4 @@ image: ""
 image_alt: ""
 draft: false
 ---
-Roberta legge «Il richiamo delle lanterne» e ogni bambino costruisce la propria lanterna da portare a casa.
+Lettura animata de «Il richiamo delle lanterne», poi ognuno costruisce e decora la sua lanterna.

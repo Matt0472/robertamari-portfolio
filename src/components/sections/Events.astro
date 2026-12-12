@@ -4,7 +4,7 @@
  * upcoming above past, beside a title that stays in view. Posters are shown whole, never cut.
  * Drafts never show, and without events the section is not rendered at all (CMS-11).
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
@@ -73,7 +73,7 @@ const linkLabel = (url: string) => {
               data-events={group.key}
               hidden={group.items.length === 0}
             >
-              {group.title && <h3 class="events__group-title" set:html={emphasize(group.title)} />}
+              {group.title && <h3 class="title-display" set:html={emphasize(group.title)} />}
               <ol class="events__list" role="list">
                 {group.items.map(({ event, Content, image, leaf }) => {
                   const { data } = event;
@@ -97,23 +97,29 @@ const linkLabel = (url: string) => {
                             <span>{where}</span>
                           </p>
                         )}
-                        <div class="event__body">
-                          <Content />
-                        </div>
+                        {event.body?.trim() && (
+                          <div class="event__body">
+                            <Content />
+                          </div>
+                        )}
                         {data.link && (
                           <a class="event__link" href={data.link} target="_blank" rel="noopener">
                             {linkLabel(data.link)}
+                            <span class="sr-only">: {data.title}</span>
                             <Icon name="arrow-up-right" size={18} />
                             <NewTabHint />
                           </a>
                         )}
                       </div>
+                      {/* The sizes' 60rem and 70rem: where the list crosses the 38rem container query and the poster moves */}
                       {image && (
-                        <Image
+                        <Picture
                           src={image}
                           alt={data.image_alt}
+                          formats={['avif']}
+                          fallbackFormat="webp"
                           widths={[240, 360, 480, 640]}
-                          sizes="(width >= 48rem) 10rem, 18rem"
+                          sizes="(width >= 70rem) 10rem, (width >= 60rem) 18rem, (width >= 48rem) 10rem, 18rem"
                           class="event__poster"
                         />
                       )}
@@ -171,13 +177,9 @@ const linkLabel = (url: string) => {
     gap: var(--space-lg);
   }
 
-  .events__group-title {
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-light);
-    letter-spacing: var(--tracking-display);
-  }
-
+  /* The cards lay out by their own width, which the sticky title beside them narrows on desktop */
   .events__list {
+    container-type: inline-size;
     display: grid;
     gap: var(--space-md);
     list-style: none;
@@ -315,17 +317,27 @@ const linkLabel = (url: string) => {
       height: 4.5rem;
       border-radius: var(--radius-md);
       text-align: center;
-      line-height: 1;
+      line-height: var(--leading-none);
     }
 
-    .event--poster {
-      grid-template-columns: auto minmax(0, 1fr) 10rem;
-    }
-
+    /* A narrow card keeps the poster under the words, in their column */
     .event__poster {
-      grid-column: auto;
-      align-self: start;
-      width: 100%;
+      grid-column: 2;
+    }
+  }
+
+  /* Beside the words only where the card leaves them room for a title on two lines */
+  @container (width >= 38rem) {
+    @media (width >= 48rem) {
+      .event--poster {
+        grid-template-columns: auto minmax(0, 1fr) 10rem;
+      }
+
+      .event__poster {
+        grid-column: auto;
+        align-self: start;
+        width: 100%;
+      }
     }
   }
 

@@ -4,7 +4,7 @@
  * each opening its post; the button leads to the profile in settings.
  * Rendered only when there is something to show.
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import NewTabHint from '../NewTabHint.astro';
@@ -40,7 +40,7 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
           </div>
           {(instagram.text || profile) && (
             <div class="instagram__invite" data-reveal>
-              {instagram.text && <p class="instagram__text">{instagram.text}</p>}
+              {instagram.text && <p>{instagram.text}</p>}
               {profile && (
                 <p>
                   <a class="button" href={profile} target="_blank" rel="noopener">
@@ -59,6 +59,7 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
             {posts.map((post, index) => {
               // A post without a link is shown as a plain picture.
               const Tile = post.link ? 'a' : 'div';
+              // The reveal moves its own wrapper, so it never fights the tile's hover lift.
               return (
                 <li class="post" style={`--arc: ${arc(index)}`}>
                   <div class="post__reveal" data-reveal style={`--order: ${index}`}>
@@ -70,9 +71,11 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
                     >
                       {post.link && <span class="sr-only">Post su Instagram: </span>}
                       <span class="post__frame">
-                        <Image
+                        <Picture
                           src={post.image}
                           alt={post.alt}
+                          formats={['avif']}
+                          fallbackFormat="webp"
                           widths={[200, 300, 400, 600]}
                           sizes="(width >= 64rem) 12rem, (width >= 40rem) 30vw, 45vw"
                           class="post__image"
@@ -174,6 +177,14 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
 
   a.post__tile:focus-visible {
     border-radius: var(--radius-lg);
+  }
+
+  /* The narrowest phones keep the whole handle on one line in the invitation */
+  @media (width < 22.5rem) {
+    .instagram__invite .button {
+      padding-inline: var(--space-sm);
+      letter-spacing: normal;
+    }
   }
 
   @media (width >= 40rem) {

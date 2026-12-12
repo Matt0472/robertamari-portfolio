@@ -2,9 +2,9 @@
 /*
  * The book, as a chapter: a photo of the real book at the centre, lit from behind like its lantern,
  * with the story on one side and its characters on the other; then where to buy it, and the
- * four values that keep the lantern lit, glowing one by one like LUCE in the opening (DES-08).
+ * values that keep the lantern lit, glowing one by one like the lit word of the opening (DES-08).
  */
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import NewTabHint from '../NewTabHint.astro';
@@ -23,7 +23,13 @@ const hasBuy = links.length > 0 || Boolean(book.purchase_note);
 const hasSide = characters.length > 0 || origin.length > 0;
 ---
 
-<section id="libro" class="section section--rise book" data-nav="libro" tabindex="-1" aria-labelledby={book.title ? 'book-title' : undefined}>
+<section
+  id="libro"
+  class="section section--rise book"
+  data-nav="libro"
+  tabindex="-1"
+  aria-labelledby={book.title ? 'book-title' : undefined}
+>
   <div class="container">
     <div class="section-head section-head--center">
       {book.label && <p class="tag tag--lit" data-reveal>{book.label}</p>}
@@ -48,11 +54,13 @@ const hasSide = characters.length > 0 || origin.length > 0;
       {
         photo && (
           <div class="book__visual" data-reveal>
-            <Image
+            <Picture
               src={photo}
               alt={book.photo_alt}
+              formats={['avif']}
+              fallbackFormat="webp"
               widths={[300, 420, 600, 840]}
-              sizes="(width >= 60rem) 22rem, 18rem"
+              sizes="(width >= 75rem) 22rem, (width >= 60rem) 20rem, 18rem"
               class="book__photo"
             />
           </div>
@@ -329,19 +337,34 @@ const hasSide = characters.length > 0 || origin.length > 0;
     list-style: none;
   }
 
+  /* A footnote under the action, set off by a hairline: it suggests, it does not compete (DES-05) */
   .buy__note {
-    max-width: 36ch;
-    color: var(--text);
+    max-width: 40ch;
+    padding-top: var(--space-md);
+    border-top: var(--line-thin) solid var(--line-soft);
+    color: var(--text-muted);
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-style: italic;
     line-height: var(--leading-snug);
+    text-wrap: balance;
   }
 
   /* Words marked with *…* in the CMS: colour and weight set them apart in a note already in italic */
   .buy__note :global(em) {
     color: var(--mark);
     font-weight: var(--weight-medium);
+  }
+
+  /* On the narrowest phones the action keeps «Acquista su Amazon» on one line */
+  @container (width < 18rem) {
+    .buy__window {
+      padding-inline: var(--space-sm);
+    }
+
+    .buy__links .button--large {
+      padding-inline: var(--space-lg);
+    }
   }
 
   /* ---- the four values: a lantern panel, each value a light that comes on ---- */
@@ -386,31 +409,37 @@ const hasSide = characters.length > 0 || origin.length > 0;
     list-style: none;
   }
 
+  /* Light, name and text share the rows of the list, so a name on two lines never pushes its text lower */
   .value {
     display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     gap: var(--space-xs);
-    align-content: start;
     justify-items: center;
     text-align: center;
   }
 
   /* A small flame: golden core, ember halo */
   .value__light {
+    grid-row: 1;
     width: 1rem;
     height: 1rem;
     margin-bottom: var(--space-sm);
     border-radius: 50%;
     background: radial-gradient(circle at 50% 40%, var(--color-golden), var(--color-ember-light));
+    /* The glow twice: a single layer is too faint for so small a light to read as lit */
     box-shadow: var(--ring-golden), var(--glow-golden), var(--glow-golden);
   }
 
   .value__name {
+    grid-row: 2;
     color: var(--ink);
     font-size: var(--text-xl);
     font-weight: var(--weight-regular);
   }
 
   .value__text {
+    grid-row: 3;
     max-width: 30ch;
     font-size: var(--text-sm);
   }
@@ -440,17 +469,17 @@ const hasSide = characters.length > 0 || origin.length > 0;
   }
 
   @media (width >= 60rem) {
-    /* The triptych: story, book, characters */
+    /*
+     * The book beside its words: the story, then the characters under it. The book stands on the
+     * right, so the page does not repeat the photo on the left of «Chi sono» just above.
+     */
     .book__chapter {
-      grid-template-columns: minmax(0, 1fr) 22rem minmax(0, 1fr);
-      grid-template-areas: 'plot visual side';
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      grid-template-areas:
+        'plot visual'
+        'side visual';
       column-gap: clamp(var(--space-2xl), 5vw, 5rem);
-      align-items: center;
-    }
-
-    .book__chapter--no-photo {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: 'plot side';
+      align-items: start;
     }
 
     .book__visual {
@@ -459,6 +488,14 @@ const hasSide = characters.length > 0 || origin.length > 0;
 
     .values {
       padding-inline: var(--space-3xl);
+    }
+  }
+
+  @media (width >= 75rem) {
+    /* The triptych: story, book, characters, all three starting on one line */
+    .book__chapter {
+      grid-template-columns: minmax(0, 1fr) 22rem minmax(0, 1fr);
+      grid-template-areas: 'plot visual side';
     }
 
     /* Four lights in a row, divided by hairlines; any other number wraps in pairs */
@@ -473,6 +510,14 @@ const hasSide = characters.length > 0 || origin.length > 0;
 
     .values__list:has(> :nth-child(4):last-child) .value + .value {
       border-inline-start: var(--line-thin) solid var(--line-soft);
+    }
+  }
+
+  /* Without the photo the story and the characters share the width; placed last, it wins at every size */
+  @media (width >= 60rem) {
+    .book__chapter--no-photo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: 'plot side';
     }
   }
 </style>

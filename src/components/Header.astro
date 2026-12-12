@@ -1,5 +1,4 @@
 ---
-import { withBase } from '../lib/paths';
 /*
  * Header: clear over the dawn of the opening, frosted once the page moves. On wide screens the
  * links, Instagram and the one recurring action; on phones a menu sheet (A11Y-08).
@@ -8,6 +7,7 @@ import Icon from './Icon.astro';
 import Mark from './Mark.astro';
 import NewTabHint from './NewTabHint.astro';
 import { getNavigation, getSection, instagramHandle } from '../lib/content';
+import { withBase } from '../lib/paths';
 
 const settings = await getSection('settings');
 const navigation = await getNavigation();
@@ -61,9 +61,6 @@ const navigation = await getNavigation();
   const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = header?.querySelector<HTMLElement>('[data-menu]');
-  type Scroller = { stop: () => void; start: () => void };
-  // Lenis, when it runs (Base.astro), is paused while the menu is open.
-  const lenis = () => (window as unknown as { lenis?: Partial<Scroller> }).lenis;
 
   // Frosted once the page has moved: a passive listener that only switches a class (CODE-10).
   if (header) {
@@ -87,10 +84,11 @@ const navigation = await getNavigation();
       document.documentElement.classList.toggle('menu-open', open);
       for (const element of outside()) (element as HTMLElement).inert = open;
       if (open) {
-        lenis()?.stop?.();
+        // Lenis, when it runs, is paused while the menu is open.
+        window.smoothScroll?.stop();
         menu.querySelector<HTMLElement>('a[href]')?.focus();
       } else {
-        lenis()?.start?.();
+        window.smoothScroll?.start();
         if (returnFocus) toggle.focus();
       }
     };
@@ -138,7 +136,7 @@ const navigation = await getNavigation();
     .map((link) => ({ link, anchor: new URL(link.href).hash.slice(1) }))
     .filter(({ anchor }) => sections.some((section) => section.dataset.nav === anchor));
 
-  if (spied.length > 0 && 'IntersectionObserver' in window) {
+  if (spied.length > 0) {
     const crossing = new Set<Element>();
     const light = () => {
       // A rising section overlaps the end of the one before it: the later one, drawn on top, wins.
@@ -251,10 +249,11 @@ const navigation = await getNavigation();
 
   .header__links a {
     --horizon: 0.55rem; /* the line under the label, clear of the letters */
-    --sun: 0.4375rem; /* the lit dot the site's labels already carry (.tag--lit) */
     position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: var(--target-min);
     min-height: var(--target-min);
     color: var(--text);
     font-size: var(--text-sm);
@@ -323,8 +322,37 @@ const navigation = await getNavigation();
   }
 
   .header__social:hover {
-    background: var(--color-peach-light);
     color: var(--mark);
+  }
+
+  /* The round icon buttons: a peach disc fades in on hover as its own layer (CODE-07); a press pushes them in */
+  .header__social,
+  .header__toggle {
+    position: relative;
+    isolation: isolate;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .header__social::before,
+  .header__toggle::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-peach-light);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .header__social:hover::before,
+  .header__toggle:hover::before {
+    opacity: 1;
+  }
+
+  .header__social:active,
+  .header__toggle:active {
+    transform: scale(0.94);
   }
 
   .header__social:focus-visible {
@@ -348,18 +376,24 @@ const navigation = await getNavigation();
   /* The day passing: a golden hairline that fills as the page is read (progressive, CODE-10) */
   .header__day {
     position: absolute;
-    inset: auto 0 -1px;
+    inset: auto 0 calc(-1 * var(--line-thin));
     display: none;
     height: var(--line-thick);
     background: linear-gradient(90deg, var(--color-golden), var(--color-ember-light), var(--color-ember));
     transform-origin: left;
   }
 
+  /*
+   * Longhands only: folded into the `animation` shorthand by the minifier, the timeline would be
+   * dropped by browsers that read the shorthand as resetting it.
+   */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
       .header.is-scrolled .header__day {
         display: block;
-        animation: day-passing linear both;
+        animation-name: day-passing;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: scroll(root);
       }
     }
@@ -392,10 +426,6 @@ const navigation = await getNavigation();
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-    }
-
-    :global(.js) .header__toggle:hover {
-      background: var(--color-peach-light);
     }
 
     :global(.js) .header__toggle:focus-visible {
@@ -474,7 +504,7 @@ const navigation = await getNavigation();
     }
 
     .header[data-open] .header__contact {
-      min-height: 3.25rem;
+      min-height: var(--control-height-large);
       font-size: var(--text-base);
     }
 

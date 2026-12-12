@@ -1,11 +1,12 @@
 ---
-import { withBase } from '../lib/paths';
 /* The ground under the evening: the roots under the horizon, the name, the ways to reach her. */
 import { getEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
 import NewTabHint from './NewTabHint.astro';
 import { getNavigation, getSection, instagramHandle } from '../lib/content';
+import { plainText } from '../lib/emphasis';
+import { withBase } from '../lib/paths';
 
 const settings = await getSection('settings');
 const navigation = await getNavigation();
@@ -86,7 +87,7 @@ const year = new Date().getFullYear();
           rel="noopener">Mattia Pedone<NewTabHint /></a
         >
       </p>
-      {privacy && <p class="footer__privacy"><a href={withBase('/privacy/')}>{privacy.data.title}</a></p>}
+      {privacy && <p class="footer__privacy"><a href={withBase('/privacy/')}>{plainText(privacy.data.title)}</a></p>}
     </div>
   </div>
 </footer>
@@ -116,6 +117,10 @@ const year = new Date().getFullYear();
     color: var(--text-muted);
   }
 
+  .footer__identity p {
+    text-wrap: balance;
+  }
+
   .footer__name {
     color: var(--ink);
     font-family: var(--font-display);
@@ -125,6 +130,9 @@ const year = new Date().getFullYear();
   }
 
   .footer__name a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
     text-decoration: none;
   }
 
@@ -160,13 +168,19 @@ const year = new Date().getFullYear();
   .footer__base {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-xl);
+    gap: 0 var(--space-xl);
     align-items: center;
     margin-top: var(--space-2xl);
     padding-top: var(--space-lg);
     border-top: var(--line-thin) solid var(--line);
     color: var(--text-muted);
     font-size: var(--text-xs);
+  }
+
+  /* Every line of the base as tall as its links, so the lines read evenly spaced when they stack */
+  .footer__base > p {
+    min-height: var(--target-min);
+    align-content: center;
   }
 
   .footer__base a {
@@ -183,8 +197,9 @@ const year = new Date().getFullYear();
   }
 
   @media (width >= 48rem) {
+    /* The links never narrower than their words: the email and the handle do not break mid-word */
     .footer__grid {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 1.4fr) minmax(max-content, 1fr) minmax(max-content, 1.2fr);
       gap: var(--space-2xl);
     }
 

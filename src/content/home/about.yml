@@ -3,11 +3,13 @@ title: Ciao, sono *Roberta*
 photo: /images/roberta-primo-piano.jpg
 photo_alt: Roberta Mari sorride in primo piano, all'aperto, con i capelli mossi e una canottiera bianca
 bio: |-
-  Sono nata e cresciuta a Milano, con il cuore sempre rivolto verso il mare: da settembre 2026, con la mia famiglia, ci siamo trasferiti proprio lì, in Romagna. Prima e dopo la laurea ho fatto tanti lavori, tutti diversi tra loro, e alcune esperienze all'estero che mi hanno segnato e insegnato: tra le più importanti, l'Interrail, Cuba e l'Australia.
+  Sono l'autrice de «Il richiamo delle lanterne» (Gruppo Albatros, 2026), Premio speciale Favole al Premio Letterario Milano International, e porto letture animate e laboratori delle lanterne in scuole dell'infanzia e primarie, biblioteche, librerie ed eventi, in Romagna e a Milano.
 
-  L'esperienza di lavoro che porto più nel cuore è stata insegnare matematica e inglese in una scuola statale, nell'anno scolastico 2016-17: decisamente l'anno lavorativo più bello della mia vita. Dopo la nascita del mio secondo figlio, nel 2024, ho scelto di dedicarmi a ciò che sentivo davvero mio e ho conseguito un master in Mindfulness, pensiero positivo ed educazione emozionale. Intanto gli albi illustrati, letti insieme ai miei figli, sono diventati una grande passione.
+  Sono nata e cresciuta a Milano, con il cuore sempre rivolto verso il mare: da settembre 2026 vivo proprio lì, in Romagna, con la mia famiglia. Prima e dopo la laurea ho fatto tanti lavori, tutti diversi tra loro, e alcune esperienze all'estero che mi hanno lasciato il segno: tra le più importanti, l'Interrail, Cuba e l'Australia.
 
-  Nel 2025, con un gruppo di famiglie, ho fondato una comunità educante. Da lì è nato «Il richiamo delle lanterne» e, oggi, il desiderio di portarne il messaggio nelle scuole, nelle biblioteche e ovunque ci siano bambini e adulti pronti ad ascoltare.
+  L'esperienza di lavoro che porto più nel cuore è stata insegnare matematica e inglese in una scuola statale, nell'anno scolastico 2016–17: decisamente l'anno lavorativo più bello della mia vita. Dopo la nascita del mio secondo figlio, nel 2024, ho scelto di dedicarmi a ciò che sentivo davvero mio e ho conseguito un master in Mindfulness, pensiero positivo ed educazione emozionale. Intanto gli albi illustrati, letti insieme ai miei figli, sono diventati una grande passione.
+
+  Nel 2025, con un gruppo di famiglie, ho fondato una comunità educante. Da lì è nato «Il richiamo delle lanterne» e, oggi, il desiderio di portarne il messaggio ovunque ci siano bambini e adulti pronti ad ascoltare.
 path_title: Il mio *percorso*
 path:
   - year: ""
@@ -16,15 +18,15 @@ path:
     kind: education
   - year: ""
     title: Tanti lavori, tante persone
-    text: Cameriera in diversi ristoranti, poi DHL. Esperienze che mi hanno insegnato ascolto, pazienza e lavoro di squadra.
+    text: "Cameriera in diversi ristoranti, poi alla DHL: esperienze che mi hanno insegnato ascolto, pazienza e lavoro di squadra."
     kind: work
   - year: ""
     title: Un anno in Australia
-    text: Circa un anno dall'altra parte del mondo, che mi ha cambiato lo sguardo.
+    text: Dall'altra parte del mondo, per tornare con uno sguardo nuovo.
     kind: travel
-  - year: "2016-17"
+  - year: "2016–17"
     title: L'insegnamento nella scuola statale
-    text: Matematica e inglese in una scuola statale, l'anno lavorativo più bello della mia vita.
+    text: "Un anno a insegnare matematica e inglese: il lavoro che ho amato di più."
     kind: work
   - year: ""
     title: Corso di organizzazione eventi
@@ -32,15 +34,15 @@ path:
     kind: education
   - year: ""
     title: Master in Mindfulness, pensiero positivo ed educazione emozionale
-    text: Dopo la nascita del mio secondo figlio, la scelta di dedicarmi a ciò che sentivo davvero mio.
+    text: Gli strumenti per coltivare la consapevolezza e ascoltare le emozioni, le mie e quelle dei bambini.
     kind: education
   - year: "2025"
     title: Una comunità educante
-    text: Insieme a un gruppo di famiglie nasce una comunità educante.
+    text: Un gruppo di famiglie che si prende cura, insieme, della crescita dei bambini.
     kind: project
   - year: "2026"
     title: «Il richiamo delle lanterne»
-    text: Esce con Gruppo Albatros la mia fiaba illustrata.
+    text: Esce con Gruppo Albatros la mia favola illustrata.
     kind: writing
   - year: "2026"
     title: Premio speciale Favole
