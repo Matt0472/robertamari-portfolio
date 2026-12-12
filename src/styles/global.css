@@ -100,7 +100,9 @@
   --target-min: 2.75rem; /* 44px tap targets (RESP-04) */
   --control-height: 3rem; /* buttons and form fields */
   --control-height-large: 3.25rem; /* the one action of a block */
-  --floating-clearance: 5.5rem; /* room kept under focused content for the floating «Contattami» */
+  /* The floating controls (back to the top, «Contattami»): their distance from the bottom edge, clear of the home indicator */
+  --floating-inset: max(var(--space-md), env(safe-area-inset-bottom));
+  --floating-clearance: calc(var(--floating-inset) + var(--control-height) + var(--space-lg)); /* kept under focused content */
 
   /* Corners: one soft scale (DES-09) */
   --radius-sm: 0.625rem; /* fields */
@@ -170,6 +172,7 @@
 @media (width >= 60rem) {
   :root {
     --header-height: 4.75rem;
+    --floating-inset: var(--gutter); /* the corner, square with the side margin */
   }
 }
 
@@ -332,6 +335,11 @@ a:hover {
 /* Skip-link and menu targets take focus so the next Tab continues from there; they are not controls. */
 [tabindex='-1']:focus {
   outline: none;
+}
+
+/* «Torna su» leaves focus on the page itself: its corners stay square */
+body:focus-visible {
+  border-radius: 0;
 }
 
 ::selection {

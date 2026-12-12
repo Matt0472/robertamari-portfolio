@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import displayFont from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { getEvents, getSection, renderedText } from '../lib/content';
 import { isoDateTime } from '../lib/dates';
 import { plainText } from '../lib/emphasis';
@@ -199,6 +200,7 @@ const themeColor = '#faf7f2';
       <slot />
     </main>
     <Footer />
+    <BackToTop />
   </body>
 </html>
 

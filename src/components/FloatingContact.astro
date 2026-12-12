@@ -1,8 +1,9 @@
 ---
 /*
  * On phones the header keeps «Contattami» inside the menu: once the opening has scrolled away,
- * this pill floats in the corner and leads to the form (DES-05). It steps aside while the
- * contact section or the footer are in view. Wide screens have the header's own button.
+ * this pill floats at the bottom and leads to the form (DES-05). It steps aside while the
+ * contact section or the footer are in view, and while the carousel's arrows pass beneath it.
+ * Wide screens have the header's own button.
  */
 import Icon from './Icon.astro';
 import { getSection } from '../lib/content';
@@ -22,24 +23,31 @@ const settings = await getSection('settings');
   const away = [document.getElementById('contatti'), document.querySelector('footer')].filter(
     (element): element is HTMLElement => element !== null,
   );
+  // Controls it could cover, as the arrow back to the top does: the carousel's arrows.
+  const beneath = Array.from(document.querySelectorAll('[data-carousel-controls]'));
 
   if (floating && hero) {
     const visible = new Set<Element>();
     const update = () => {
-      const show = !visible.has(hero) && !away.some((element) => visible.has(element));
+      const show = ![hero, ...away, ...beneath].some((element) => visible.has(element));
       floating.classList.toggle('is-shown', show);
-      floating.inert = !show;
+      // The open menu keeps the rest of the page inert (A11Y-08): a late report must not undo that.
+      floating.inert = !show || document.documentElement.classList.contains('menu-open');
     };
-    const observer = new IntersectionObserver((entries) => {
+    const record = (entries: IntersectionObserverEntry[]) => {
       for (const entry of entries) {
         if (entry.isIntersecting) visible.add(entry.target);
         else visible.delete(entry.target);
       }
       update();
-    });
+    };
     // Hidden until the first report: the opening is in view when the page loads.
     floating.inert = true;
+    const observer = new IntersectionObserver(record);
     [hero, ...away].forEach((element) => observer.observe(element));
+    // The bottom fifth of the view, where the pill sits (the same strip as the arrow's).
+    const strip = new IntersectionObserver(record, { rootMargin: '-80% 0px 0px 0px' });
+    beneath.forEach((element) => strip.observe(element));
   }
 </script>
 
@@ -49,16 +57,17 @@ const settings = await getSection('settings');
   }
 
   @media (width < 60rem) {
+    /* Beside the round arrow back to the top, which holds the corner: neither moves when the other leaves */
     :global(.js) .floating {
       position: fixed;
-      right: var(--gutter);
-      bottom: max(var(--space-md), env(safe-area-inset-bottom));
+      right: calc(var(--gutter) + var(--control-height) + var(--space-sm));
+      bottom: var(--floating-inset);
       z-index: var(--z-float);
       display: inline-flex;
       box-shadow: var(--glow-ember-strong), var(--shadow-lg);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(1rem) scale(0.96);
+      transform: translateY(var(--space-md)) scale(0.96);
       transition:
         opacity var(--duration-slow) var(--ease-out),
         transform var(--duration-slow) var(--ease-out),
@@ -80,11 +89,6 @@ const settings = await getSection('settings');
       :global(.js) .floating {
         transform: none;
       }
-    }
-
-    /* Focused content scrolls clear of the floating pill */
-    :global(html.js) {
-      scroll-padding-bottom: var(--floating-clearance);
     }
   }
 </style>

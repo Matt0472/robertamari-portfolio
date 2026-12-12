@@ -1,0 +1,158 @@
+---
+/*
+ * The way back to the top, on every page: a small round arrow that holds the bottom corner once the
+ * opening has scrolled away, down to the footer. It steps aside while a control it could cover
+ * (the carousel's arrows, the contact form) passes beneath it. Short pages never show it.
+ */
+import Icon from './Icon.astro';
+---
+
+<span class="back-to-top__threshold" data-back-to-top-threshold></span>
+<button class="back-to-top" type="button" aria-label="Torna su" data-back-to-top>
+  <Icon name="arrow-up" size={20} />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+  // The opening: the hero where there is one, so it arrives with «Contattami»; elsewhere the first viewport.
+  const opening = document.querySelector('[data-hero]') ?? document.querySelector('[data-back-to-top-threshold]');
+  const beneath = Array.from(document.querySelectorAll('[data-carousel-controls], [data-contact-form]'));
+
+  if (button && opening) {
+    const visible = new Set<Element>();
+    const update = () => {
+      const clear = !visible.has(opening) && !beneath.some((element) => visible.has(element));
+      // Never hidden under the keyboard's focus: going inert would drop it.
+      const show = clear || document.activeElement === button;
+      button.classList.toggle('is-shown', show);
+      // The open menu keeps the rest of the page inert (A11Y-08): a late report must not undo that.
+      button.inert = !show || root.classList.contains('menu-open');
+    };
+    const record = (entries: IntersectionObserverEntry[]) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      update();
+    };
+
+    // Hidden until the first report: the opening is in view when the page loads.
+    button.inert = true;
+    new IntersectionObserver(record).observe(opening);
+    // The bottom fifth of the view: deeper than the arrow, so a control coming up is already clear
+    // of it while it fades. rootMargin takes only px or %, hence no token.
+    const strip = new IntersectionObserver(record, { rootMargin: '-80% 0px 0px 0px' });
+    beneath.forEach((element) => strip.observe(element));
+    button.addEventListener('blur', update);
+
+    const { body } = document;
+    // Named, so repeated clicks while the page keeps focus add it only once.
+    const release = () => body.removeAttribute('tabindex');
+
+    button.addEventListener('click', () => {
+      if (window.smoothScroll) window.smoothScroll.scrollTo(0);
+      // No Lenis means reduced motion: a plain jump.
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      // Focus returns to the start of the page, as on arrival: the next Tab reaches the skip link.
+      body.tabIndex = -1;
+      body.focus({ preventScroll: true });
+      body.addEventListener('blur', release, { once: true });
+    });
+  }
+</script>
+
+<style>
+  .back-to-top,
+  .back-to-top__threshold {
+    display: none;
+  }
+
+  /* One viewport tall from the top of the page: once it has scrolled away, so has the opening */
+  :global(.js) .back-to-top__threshold {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 100svh;
+    pointer-events: none;
+  }
+
+  /* A paper disc like the carousel's round buttons: quiet beside the glowing «Contattami» */
+  :global(.js) .back-to-top {
+    position: fixed;
+    right: var(--gutter);
+    bottom: var(--floating-inset);
+    z-index: var(--z-float);
+    display: grid;
+    place-items: center;
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    border: var(--line-thin) solid var(--line);
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--mark);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--space-md)) scale(0.96);
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  /* The paper warms on hover: its own layer, faded in (CODE-07) */
+  .back-to-top::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-peach-light);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  :global(.js) .back-to-top:global(.is-shown) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  :global(.js) .back-to-top:global(.is-shown):hover {
+    transform: translateY(-2px);
+  }
+
+  .back-to-top:hover::before {
+    opacity: 1;
+  }
+
+  :global(.js) .back-to-top:global(.is-shown):active {
+    transform: translateY(1px) scale(0.96);
+    transition-duration: var(--duration-fast);
+  }
+
+  /* A cream band inside the ring keeps it legible over the evening and the footer too */
+  .back-to-top:focus-visible {
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 var(--focus-offset) var(--color-cream),
+      var(--shadow-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .back-to-top {
+      transform: none;
+    }
+  }
+
+  /* Focused content scrolls clear of the floating controls */
+  :global(html.js) {
+    scroll-padding-bottom: var(--floating-clearance);
+  }
+</style>

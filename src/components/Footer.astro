@@ -197,6 +197,11 @@ const year = new Date().getFullYear();
   }
 
   @media (width >= 48rem) {
+    /* The privacy link ends the row on the right, where «Torna su» floats: the page ends clear of it */
+    .footer {
+      padding-bottom: max(var(--space-xl), var(--floating-clearance));
+    }
+
     /* The links never narrower than their words: the email and the handle do not break mid-word */
     .footer__grid {
       grid-template-columns: minmax(0, 1.4fr) minmax(max-content, 1fr) minmax(max-content, 1.2fr);

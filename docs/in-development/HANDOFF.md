@@ -190,7 +190,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 | `src/styles/global.css` | Token: palette, caratteri, durate, raggi, bagliori |
 | `src/layouts/Base.astro` | Meta, JSON-LD, Lenis, comparse, focus sulle ancore |
 | `src/components/sections/*` | Una sezione per file, compresa `Instagram.astro` |
-| `src/components/{Heading,Mark,FloatingContact,NewTabHint}.astro` | Titoli a parole, linee del marchio, pulsante a galla, avviso «nuova scheda» |
+| `src/components/{Heading,Mark,FloatingContact,BackToTop,NewTabHint}.astro` | Titoli a parole, linee del marchio, «Contattami» a galla, freccia «Torna su», avviso «nuova scheda» |
 | `src/lib/{contact,content,dates,emphasis,images,indexing}.ts` | Helper |
 | `src/content.config.ts`, `.pages.yml` | Schema e campi del CMS. Una foto senza descrizione non va online (`describedImage`) |
 | `worker/index.ts` | Modulo di contatto |
@@ -208,8 +208,16 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
    - la regola `CMS-17` sui file scaricabili in `public/risorse/` va proposta all'utente;
    - ~~il sole della voce di menu accesa copia la misura del puntino di `.tag--lit`~~: risolto, è il
      token `--sun`;
-   - sul telefono il «Contattami» fluttuante può coprire le frecce del carosello di Ideando in certi
-     punti dello scorrimento (al tocco; la tastiera è a posto), con il `responsive-specialist`.
+   - ~~sul telefono il «Contattami» fluttuante può coprire le frecce del carosello di Ideando~~:
+     risolto, ora si scansa come la freccia «Torna su»;
+   - il menu del telefono, chiudendosi, rimette `inert = false` a tutta la pagina invece di
+     ripristinare lo stato di prima (`Header.astro`): oggi è innocuo, perché le due cose a galla
+     nascoste restano `visibility: hidden`;
+   - a 400 % di zoom (320×256) «Contattami» e «Torna su» coprono buona parte dello schermo: decidere
+     con il `design-specialist` se nasconderli sugli schermi molto bassi (`A11Y-05`);
+   - a 1440×900 il «Contattami» della scheda del laboratorio resta quasi tutto fuori dallo schermo
+     quando prende il focus: la scheda è fissa da `height >= 54rem` ma le servono circa 62,5rem
+     (`Workshop.astro`, `A11Y-05`).
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
    960 e 1250 px, nota d'acquisto, ~~Event JSON-LD~~ (fatto il 12 dic), AVIF per apertura e «Chi
    sono». Newsreader resta con l'asse ottico: scelta dell'utente il 12 dic (debito noto).
@@ -248,8 +256,10 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
    - come funziona: accesso da app.pagescms.org; ogni salvataggio è una pubblicazione e il sito si
      aggiorna da solo in pochi minuti; i campi obbligatori (se uno resta vuoto il sito non si
      aggiorna); come tornare a una versione precedente; le librerie «Immagini» e «PDF da scaricare»;
-   - impostazioni: nome, riga sotto il nome, «Contattami» unico per tutto il sito; l'email (i
-     messaggi del modulo arrivano alla casella impostata dal tecnico: cambiarla qui non li sposta);
+   - impostazioni: nome, riga sotto il nome, «Contattami» unico per tutto il sito (sul telefono
+     resta in basso mentre scorri, accanto a una freccia tonda che riporta all'inizio della pagina:
+     la freccia non ha testo e non si modifica dal CMS); l'email (i messaggi del modulo arrivano
+     alla casella impostata dal tecnico: cambiarla qui non li sposta);
      profilo Instagram, zona (scritta anche in «Zona» nelle informazioni pratiche del laboratorio:
      se cambia, aggiornarle entrambe), partita IVA; descrizione per Google (circa 155 caratteri); il
      mestiere per Google, che non compare sulla pagina; immagine social 1200×630, con la copertina
