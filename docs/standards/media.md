@@ -24,7 +24,9 @@ regole.
   solo le foto vere.
 - **MEDIA-03** — **Bambini**: una foto in cui un bambino è riconoscibile si pubblica solo con il
   **consenso scritto** dei genitori (o della scuola che lo raccoglie). In assenza, mani, lanterne,
-  bambini di spalle o fuori fuoco.
+  bambini di spalle o fuori fuoco, oppure con i **volti pixellati** a quadretti grandi, fatti sulla
+  foto alla misura finale e controllati uno per uno (deciso dall'utente il 12 dic 2026). Mai
+  bambini in costume o poco vestiti, nemmeno pixellati.
 - **MEDIA-04** — Ogni asset nuovo si **mostra e si fa approvare** prima di collegarlo al sito.
 
 ## Formati e peso
@@ -38,8 +40,9 @@ regole.
 
 ## Identità
 
-- **MEDIA-07** — Il **logo «Radici e Orizzonti»** è di Roberta. Si usa il file originale; un
-  ridisegno vettoriale è ammesso solo se **fedele**, senza reinterpretazioni, e approvato da Roberta.
+- **MEDIA-07** — Il **logo «Radici e Orizzonti»** è di Roberta e **resta su Instagram: sul sito non
+  compare** (decisione dell'utente, 12 dic 2026). Il segno del sito (`Mark.astro`) e la favicon
+  sono disegni del sito, non il logo, e non vanno spacciati per esso.
 - **MEDIA-08** — La **favicon** nasce da `public/favicon.svg`, con `public/apple-touch-icon.png`
   (180×180) ricavata dallo stesso disegno; si rigenerano insieme quando cambia l'identità.
 - **MEDIA-09** — Le **immagini segnaposto** sono riconoscibili come tali, elencate nell'handoff e non

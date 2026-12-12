@@ -2,6 +2,7 @@
 /*
  * Events the author held, organised or took part in, as the sun sets: an agenda of soft cards,
  * upcoming above past, beside a title that stays in view. Posters are shown whole, never cut.
+ * Under the agenda, photos from the events close the section, with their title when it has one.
  * Drafts never show, and without events the section is not rendered at all (CMS-11).
  */
 import { Picture } from 'astro:assets';
@@ -9,9 +10,10 @@ import { render } from 'astro:content';
 import Heading from '../Heading.astro';
 import Icon from '../Icon.astro';
 import NewTabHint from '../NewTabHint.astro';
+import PhotoCarousel from '../PhotoCarousel.astro';
 import { getEvents, getSection } from '../../lib/content';
 import { dateLeaf, isoDate, longDate } from '../../lib/dates';
-import { emphasize } from '../../lib/emphasis';
+import { emphasize, plainText } from '../../lib/emphasis';
 import { resolveImage } from '../../lib/images';
 
 const section = await getSection('eventsSection');
@@ -31,6 +33,12 @@ const groups = [
   { key: 'upcoming', title: section.upcoming_title, items: await prepare(upcoming) },
   { key: 'past', title: section.past_title, items: await prepare(past) },
 ];
+
+const photos = section.photos.flatMap((photo) => {
+  const image = resolveImage(photo.image);
+  return image ? [{ image, alt: photo.image_alt }] : [];
+});
+const photosTitle = section.photos_title.trim();
 
 const linkLabel = (url: string) => {
   if (section.link_label) return section.link_label;
@@ -131,6 +139,22 @@ const linkLabel = (url: string) => {
           ))}
         </div>
       </div>
+
+      {photos.length > 0 && (
+        <div class="events__photos">
+          {photosTitle && (
+            <div class="container events__photos-head">
+              <Heading as="h3" id="events-photos-title" class="title-display" text={photosTitle} />
+            </div>
+          )}
+          <PhotoCarousel
+            id="events-photos"
+            label={plainText(photosTitle) || 'Le foto degli eventi'}
+            labelledby={photosTitle ? 'events-photos-title' : undefined}
+            photos={photos}
+          />
+        </div>
+      )}
     </section>
   )
 }
@@ -300,6 +324,13 @@ const linkLabel = (url: string) => {
   /* The time only helps someone who still has to get there; this also covers events the script moves here */
   .events__group--past .event__time {
     display: none;
+  }
+
+  /* The day's last light on the events: their photos, along the full width under the agenda */
+  .events__photos {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-3xl);
   }
 
   @media (width >= 48rem) {

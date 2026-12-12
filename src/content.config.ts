@@ -223,7 +223,7 @@ const collaboration = defineCollection({
     .transform(describedImage('logo', 'logo_alt')),
 });
 
-// Headings of the events section; the events themselves are the `events` collection.
+// Headings and photos of the events section; the events themselves are the `events` collection.
 const eventsSection = defineCollection({
   loader: section('events.yml'),
   schema: z.object({
@@ -233,6 +233,11 @@ const eventsSection = defineCollection({
     upcoming_title: text,
     past_title: text,
     link_label: text,
+    // Photos from past events, in a carousel under the agenda; without photos it is not rendered.
+    photos_title: text,
+    photos: list(
+      z.object({ image: text, image_alt: text }).transform(describedImage('image', 'image_alt')),
+    ),
   }),
 });
 

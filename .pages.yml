@@ -294,7 +294,7 @@ content:
               - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede, es. «Belgiorno, il riccio, come marionetta da dito in feltro marrone». Compare anche, scritta, sotto la foto ingrandita. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
 
       - name: eventsSection
-        label: "8 · Eventi: titoli della sezione"
+        label: "8 · Eventi: titoli e foto"
         type: file
         path: src/content/home/events.yml
         format: yaml
@@ -305,6 +305,15 @@ content:
           - { name: upcoming_title, label: Titolo dei prossimi eventi, type: string, description: "Compare sopra gli eventi in programma, solo se ce n'è almeno uno. Una parola tra due asterischi compare in corsivo colorato" }
           - { name: past_title, label: Titolo degli eventi passati, type: string, description: "Compare sopra gli eventi già fatti, solo se ce n'è almeno uno. Una parola tra due asterischi compare in corsivo colorato" }
           - { name: link_label, label: Testo del link di un evento, type: string, description: "Il testo del link alla pagina di un evento, quando l'evento ne ha una, es. «Maggiori informazioni». Se è vuoto, al suo posto compare il nome del sito a cui porta il link" }
+          - { name: photos_title, label: Titolo delle foto, type: string, description: "Compare sopra il carosello delle foto, sotto l'elenco degli eventi, solo se c'è almeno una foto, es. «Momenti dagli *eventi*». Una parola tra due asterischi compare in corsivo colorato. Se è vuoto, il carosello compare senza titolo" }
+          - name: photos
+            label: Le foto degli eventi
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.image_alt}" } }
+            description: "Le foto degli eventi fatti, in un carosello sotto l'elenco degli eventi, nell'ordine di questa lista: compaiono intere, senza tagli, e verticali e orizzontali si possono mescolare. Cliccando una foto la si vede in grande, con la sua descrizione sotto. Funziona meglio con 6-12 foto. Se in una foto si riconosce un bambino, serve il consenso scritto dei genitori o della scuola che lo raccoglie: altrimenti scegli foto con mani, lanterne, bambini di spalle o fuori fuoco, oppure con i volti dei bambini pixellati. Le foto compaiono solo se c'è almeno un evento. Se la lista è vuota, il carosello e il suo titolo non compaiono"
+            fields:
+              - { name: image, label: Foto, type: image, description: "Una foto di un evento, verticale o orizzontale: compare intera. Serve anche la descrizione qui sotto: senza, la foto non compare" }
+              - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede, es. «Bambini di spalle con le lanterne accese nel parco». Compare anche, scritta, sotto la foto ingrandita. Senza descrizione la foto non compare. Se cambi la foto, aggiorna anche questa" }
 
       - name: instagram
         label: "9 · Instagram"
@@ -320,9 +329,9 @@ content:
             label: I post
             type: object
             list: { collapsible: { collapsed: true, summary: "{fields.image_alt}" } }
-            description: "I post da mostrare, in quest'ordine: ognuno è un riquadro quadrato che porta al post su Instagram. Con sei post, sugli schermi larghi stanno in una sola fila disposta ad arco, come il sole che sorge; con un numero diverso vanno su righe da tre (da due sul telefono), quindi meglio sei o un multiplo di tre. Se la lista è vuota restano il testo e il pulsante; se mancano anche quelli, la sezione non compare"
+            description: "I post da mostrare, in quest'ordine: ognuno è un riquadro verticale (3:4, come nella griglia del profilo Instagram) che porta al post su Instagram. Con sei post, sugli schermi larghi stanno in una sola fila disposta ad arco, come il sole che sorge; con un numero diverso vanno su righe da tre (da due sul telefono), quindi meglio sei o un multiplo di tre. Se la lista è vuota restano il testo e il pulsante; se mancano anche quelli, la sezione non compare"
             fields:
-              - { name: image, label: Foto, type: image, description: "Compare in un riquadro quadrato: di una foto verticale si vede un quadrato preso un po' sotto il centro, dove di solito c'è la scritta del post. Serve anche la descrizione qui sotto: senza, il riquadro non compare" }
+              - { name: image, label: Foto, type: image, description: "Compare in un riquadro verticale 3:4, come nella griglia del profilo Instagram. Di una foto più alta, come la copertina di un reel (9:16), si vede la parte centrale: resta fuori circa un ottavo in alto e uno in basso, quindi volto, mani e scritta non devono stare vicino ai bordi. Di una foto 4:5 si perde solo un filo ai lati; di una foto quadrata o orizzontale si vede solo la parte centrale e i lati restano fuori. Serve anche la descrizione qui sotto: senza, il riquadro non compare" }
               - { name: image_alt, label: Descrizione della foto, type: text, description: "Cosa si vede nella foto, in una frase, per chi non vede. Senza descrizione il riquadro non compare" }
               - { name: link, label: Link al post, type: string, description: "L'indirizzo del post: aprilo su Instagram e copia l'indirizzo, che inizia con https://www.instagram.com/. Se è vuoto, la foto compare senza link" }
 

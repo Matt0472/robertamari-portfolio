@@ -18,8 +18,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   in `.claude/launch.json`).
 - **Codice e chiavi CMS in inglese** (`CODE-01`, `CMS-05`). Restano in italiano solo i commenti di
   `wrangler.jsonc` e `.gitignore`.
-- **Caratteri**: Newsreader per i titoli, DM Sans per il testo. Da far approvare, poi vanno in
-  `DES-03`.
+- **Caratteri**: Newsreader per i titoli, DM Sans per il testo, approvati il 12 dic 2026 (`DES-03`).
 - **Animazioni**:
   - comparse `data-reveal` → `.is-visible`;
   - titoli che compaiono parola per parola (`src/components/Heading.astro`);
@@ -60,7 +59,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   - Campi: etichetta, titolo, testo, pulsante (`link_label` + `partner_link`), logo con
     descrizione, `photos` per il carosello, ognuna con la sua descrizione.
   - Componente `src/components/sections/Collaboration.astro`: logo piccolo, pulsante «Segui
-    @ideando.labart» e carosello a scorrimento con due frecce. Niente scorrimento automatico:
+    @ideando.labart» e carosello a scorrimento con due frecce (`src/components/PhotoCarousel.astro`,
+    lo stesso delle foto degli eventi). Niente scorrimento automatico:
     l'utente l'ha chiesto, poi ha scelto di toglierlo il 12 dic 2026 piuttosto che mostrare un
     pulsante di pausa (WCAG 2.2.2). Sotto le foto, una linea si accende fino all'ultima foto in
     vista, con il sole in punta (niente tacche, scartate dall'utente). Ogni foto si apre in grande
@@ -70,6 +70,13 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
     sopra email e telefono. Silvia ha dato il consenso a pubblicarli (confermato dall'utente il
     12 dic 2026). Foto, logo e carosello a tutta larghezza approvati dall'utente; il pulsante
     «Segui» è pieno come gli altri, su sua richiesta.
+- **Foto degli eventi** (12 dic 2026): carosello sotto l'elenco degli eventi, voce «8 · Eventi:
+  titoli e foto» di `.pages.yml` (`photos_title`, `photos` con foto e descrizione, che compare
+  solo sotto la foto ingrandita: niente didascalie né date sotto le foto, scelta dell'utente).
+  Lista vuota: né carosello né titolo. È `PhotoCarousel.astro`, lo stesso carosello di Ideando.
+  Le foto arrivano da Roberta via WhatsApp: 12 scelte su 20 e approvate dall'utente, con i volti
+  dei bambini pixellati e senza metadati; esclusa quella con bambini piccoli in costume
+  (`MEDIA-03`). Gli adulti non sono pixellati.
 - **Pulsanti Instagram**: il nome del profilo sta dentro il pulsante, «Segui @profilo», mai come
   testo accanto. Vale per la sezione Instagram (`button_label`) e per Ideando (`link_label`).
 - **Scala dei fondi** (12 dic 2026, approvata dall'utente): una sola scala dall'alba al piede, un
@@ -81,8 +88,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **Piede**: in basso «© Roberta Mari» a sinistra, «Realizzato con ♥» al centro, privacy a destra.
 - **Favicon** (12 dic 2026, approvata dall'utente): ridotta dal segno delle radici del piede, brace
   su crema e oro sul fondo radici con lo schema scuro; `apple-touch-icon.png` crema. Sostituisce la
-  lanterna blu della prima versione (`DES-10`). Quando arriva il logo originale di Roberta, va
-  confrontata con il suo sole e il suo orizzonte (`MEDIA-08`).
+  lanterna blu della prima versione (`DES-10`). Il logo di Roberta resta su Instagram: la favicon
+  non si rifà su di esso (`MEDIA-07`).
 - **Simboli degli obiettivi del laboratorio** (12 dic 2026, approvati dall'utente): ogni obiettivo
   ha il suo simbolo, scelto nel CMS (`goals[].symbol`); vuoto, compare il germoglio.
 - **Figure da colorare di Belgiorno e Stellafiore** (11 dic 2026): fatte con l'AI partendo dalle
@@ -102,22 +109,22 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 
 ## In attesa dell'utente
 
-- Giudizio sul restyling, e approvazione dei caratteri (`DES-03`).
-- Riquadri Instagram: quadrati (oggi, testa tagliata nella foto al mare) o 3:4.
+- Giudizio sul restyling (i caratteri sono approvati: `DES-03`, 12 dic 2026).
+- ~~Riquadri Instagram: quadrati o 3:4~~: 3:4, come nella griglia del profilo (scelta dell'utente,
+  12 dic 2026); le descrizioni dei post in `.pages.yml` spiegano come si tagliano le foto 9:16, 4:5
+  e quadrate.
 - Dominio: `robertamari.it` comprato dall'utente su register.it il 12 dic 2026 (intestato a lui),
-  ancora con i nameserver di register.it e senza DNSSEC; il passaggio a Cloudflare segue il
-  runbook (`GIT-07`).
+  con i nameserver di Cloudflare dallo stesso giorno.
 
 ## Dati da Roberta
 
-- **Foto originali** in alta risoluzione: la premiazione sul palco (oggi 720 px, da un video),
-  l'originale della foto del libro in libreria (oggi 600 px) e la copertina dell'editore (oggi
-  529×794). I fotogrammi dei video di Instagram (mare, «gratitudine») restano a 720 px.
-- **Logo «Radici e Orizzonti»**: il 12 dic 2026 l'utente ha mandato un JPG 1080×1080 (in
-  `materiali/logo/`, non vettoriale, angoli neri). È più ricco del segno del sito: sole pieno
-  arancio sopra l'orizzonte, tronco che scende nelle radici, colline verdi ai lati, due uccelli,
-  scritta «radici & orizzonti» in un tondo con il bordo terracotta. Il segno del sito
-  (`Mark.astro`) e la favicon vanno confrontati e, se serve, resi fedeli (`MEDIA-07`, `MEDIA-08`).
+- **Foto originali** in alta risoluzione: la premiazione sul palco (oggi 720 px, da un video) e
+  l'originale della foto del libro in libreria (oggi 600 px). La copertina è a posto: 1068×1602,
+  ricavata il 12 dic 2026 dal PDF di stampa dell'editore, con il bollino del premio (scelta
+  dell'utente). I fotogrammi dei video di Instagram (mare, «gratitudine») restano a 720 px.
+- ~~Logo «Radici e Orizzonti»~~: arrivato il 12 dic 2026 (JPG 1080×1080 in `materiali/logo/`), ma
+  l'utente ha deciso che **resta solo su Instagram**: sul sito non compare e il segno del sito non
+  si rifà sul logo (`MEDIA-07`).
 - ~~Date e ordine delle tappe; università, master, enti dei corsi~~: per ora non si mettono
   (decisione dell'utente, 12 dic 2026).
 - ~~Dettagli del laboratorio~~ (durata, materiali, spazio, costo): confermati così come sono il
@@ -128,6 +135,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   laboratorio, 404, pagine dopo l'invio, titoletti, contatti e Instagram, «Collaborazioni» con
   Ideando, valori, «Risorse gratuite» e il PDF, «Le schede della lanterna», biografia e tappe,
   libro, premio, e i testi corretti negli audit del 12 dic (`docs/audits/2026-12-12-sito-2.md`).
+  Dopo: «Momenti dagli *eventi*», titolo delle foto degli eventi, approvato dall'utente il 12 dic
+  2026.
 - **Eventi** (confermati dall'utente):
   - Bologna, 13 e 15 ottobre;
   - Cornaredo, 31 ottobre, con Roberta;
@@ -196,7 +205,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 | `src/styles/global.css` | Token: palette, caratteri, durate, raggi, bagliori |
 | `src/layouts/Base.astro` | Meta, JSON-LD, Lenis, comparse, focus sulle ancore |
 | `src/components/sections/*` | Una sezione per file, compresa `Instagram.astro` |
-| `src/components/{Heading,Mark,FloatingContact,BackToTop,NewTabHint}.astro` | Titoli a parole, linee del marchio, «Contattami» a galla, freccia «Torna su», avviso «nuova scheda» |
+| `src/components/{Heading,Mark,FloatingContact,BackToTop,NewTabHint,PhotoCarousel}.astro` | Titoli a parole, linee del marchio, «Contattami» a galla, freccia «Torna su», avviso «nuova scheda», carosello di foto con ingrandimento (Ideando, eventi) |
 | `src/lib/{contact,content,dates,emphasis,images,indexing}.ts` | Helper |
 | `src/content.config.ts`, `.pages.yml` | Schema e campi del CMS. Una foto senza descrizione non va online (`describedImage`) |
 | `worker/index.ts` | Modulo di contatto |
@@ -204,7 +213,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 ## Prossimi passi
 
 1. Raccogliere il giudizio dell'utente sul restyling e rifinire.
-2. Approvati i caratteri, scriverli in `DES-03`.
+2. ~~Approvati i caratteri, scriverli in `DES-03`~~: fatto il 12 dic 2026.
 3. Seguiti separati (`GIT-06`):
    - ~~JSON-LD con valori fissi in `Base.astro`~~: risolto nell'audit del 12 dic, ora sono i campi
      `settings.job_title`, `book.genre` e `book.reading_age`;
@@ -222,8 +231,9 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
    - ~~a 400 % di zoom «Contattami» e «Torna su» coprivano buona parte dello schermo~~: risolto,
      sotto i 25rem di altezza (zoom forte, telefono in orizzontale) non compaiono (`A11Y-05`);
    - ~~a 1440×900 il «Contattami» della scheda del laboratorio restava fuori dallo schermo~~:
-     risolto, la scheda resta fissa solo se lo script misura che ci sta tutta tra la testata e i
-     pulsanti a galla, anche quando Roberta allunga le liste dal CMS (`A11Y-05`).
+     risolto, la scheda segue lo scorrimento sotto la testata se lo script misura che ci sta tutta;
+     se è più alta, si ferma per il fondo sopra i pulsanti a galla, con «Contattami» sempre in vista,
+     anche quando Roberta allunga le liste dal CMS (`A11Y-05`; scelta dell'utente del 12 dic 2026).
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
    960 e 1250 px, nota d'acquisto, ~~Event JSON-LD~~ (fatto il 12 dic), AVIF per apertura e «Chi
    sono». Newsreader resta con l'asse ottico: scelta dell'utente il 12 dic (debito noto).
@@ -289,3 +299,7 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   vanno lasciati spenti, da controllare nel runbook. I testi devono dire in frasi chiare chi è
   Roberta, cosa fa, per chi e dove (scritti nell'audit del 12 dic e approvati da Roberta). Dopo il lancio si controlla a mano che le risposte AI citino il sito per «Roberta Mari»
   e «Il richiamo delle lanterne».
+  - Verificato il 12 dic 2026 in AI Crawl Control: nessun crawler bloccato; GPTBot, ClaudeBot,
+    PerplexityBot e BingBot hanno già avuto richieste consentite. «Bot Preference Sync» (che
+    anteporrebbe le regole di Cloudflare al nostro `robots.txt`), «Search for Agents» e «Markdown
+    for Agents» restano spenti.

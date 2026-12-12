@@ -20,9 +20,15 @@ const posts = instagram.posts.flatMap((post) => {
 });
 const profile = settings.instagram && instagram.button_label ? settings.instagram : '';
 
+// Six posts stand in one row on the arc on wide screens; any other count keeps the plain grid.
+const onArc = posts.length === 6;
 // Each tile's height on the arc: 1 at the ends, 0 at the middle.
 const middle = (posts.length - 1) / 2;
 const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).toFixed(2);
+// A tile's width in each layout, so each screen gets the smallest sharp file.
+const sizes = onArc
+  ? '(width >= 76rem) 11rem, (width >= 64rem) 14vw, (width >= 40rem) 30vw, 45vw'
+  : '(width >= 76rem) 23rem, (width >= 40rem) 30vw, 45vw';
 ---
 
 {
@@ -55,7 +61,7 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
         </div>
 
         {posts.length > 0 && (
-          <ul class="instagram__posts" role="list">
+          <ul class:list={['instagram__posts', { 'instagram__posts--arc': onArc }]} role="list">
             {posts.map((post, index) => {
               // A post without a link is shown as a plain picture.
               const Tile = post.link ? 'a' : 'div';
@@ -76,8 +82,8 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
                           alt={post.alt}
                           formats={['avif']}
                           fallbackFormat="webp"
-                          widths={[200, 300, 400, 600]}
-                          sizes="(width >= 64rem) 12rem, (width >= 40rem) 30vw, 45vw"
+                          widths={[200, 300, 400, 600, 800]}
+                          sizes={sizes}
                           class="post__image"
                         />
                       </span>
@@ -147,14 +153,15 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
   }
 
   /*
-   * Square, as on the profile grid. Vertical posts often carry their caption low in the frame,
-   * so the crop sits a little below the centre.
+   * Upright 3:4, as on the profile grid. A vertical frame (9:16) keeps three quarters of its height:
+   * the crop sits a touch above the centre, so raised arms stay whole, a caption low in the frame
+   * stays in, and writing high in it is not sliced through.
    */
   .post__image {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    object-position: 50% 66%;
+    object-position: 50% 46%;
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
@@ -204,13 +211,13 @@ const arc = (index: number) => (middle ? ((index - middle) / middle) ** 2 : 0).t
 
   @media (width >= 64rem) {
     /* One row of six, set on the arc of a rising sun */
-    .instagram__posts:has(> :nth-child(6):last-child) {
+    .instagram__posts--arc {
       grid-template-columns: repeat(6, minmax(0, 1fr));
       align-items: start;
       margin-top: var(--space-3xl);
     }
 
-    .instagram__posts:has(> :nth-child(6):last-child) .post {
+    .instagram__posts--arc .post {
       margin-top: calc(var(--arc) * var(--space-2xl));
     }
   }
