@@ -63,7 +63,6 @@ regressioni. Si sistemano quando si tocca quel codice (`GIT-06`).
 
 | Dove | Regola | Perché è ancora lì |
 |---|---|---|
-| PDF e immagini dell'anteprima GitHub Pages indicizzabili: `robots.txt` in una sottocartella non vale | `SEO-10` | Accettato dall'utente il 12 dic 2026, sono materiali gratuiti; finisce con il passaggio a Cloudflare |
-| Testi scritti da noi e dati del laboratorio non ancora approvati da Roberta | `CMS-10` | Bozze dichiarate, in attesa di Roberta; l'elenco è in «Dati da Roberta» dell'handoff |
+| Dettagli del laboratorio ipotizzati (durata, materiali, spazio, costo) | `CMS-10` | In attesa di Roberta, in «Dati da Roberta» dell'handoff; i testi scritti da noi li ha approvati il 12 dic 2026 |
 | Foto prese dai post Instagram di Roberta (720 px) e foto del libro in libreria da WhatsApp (600 px) | `MEDIA-01` | In attesa degli originali da Roberta |
 | Newsreader con l'asse ottico: 156 KB di caratteri in più al primo caricamento | `PERF-05`, `PERF-09` | Scelta dell'utente il 12 dic 2026, per tenere il disegno da titolo; su Lighthouse non pesa |

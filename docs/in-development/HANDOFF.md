@@ -96,14 +96,9 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 - **Revisioni** di accessibilità, codice e CMS fatte sul restyling; tutte le correzioni applicate.
   Il bloccante (un pulsante con il focus che restava invisibile) è risolto.
 - **Repository pubblico** `Matt0472/robertamari-portfolio` (branch `main`).
-- **Anteprima su GitHub Pages**: `https://matt0472.github.io/robertamari-portfolio/`, con il
-  workflow `.github/workflows/pages.yml` a ogni push su `main`.
-  - È statica e senza worker: il modulo dice che l'invio non è ancora attivo e propone l'email.
-  - Le pagine restano `noindex`. PDF e immagini invece possono finire su Google, perché in una
-    sottocartella `robots.txt` non vale: all'utente va bene (12 dic 2026), sono materiali gratuiti.
-  - Il sito vive nella sottocartella grazie a `BASE_PATH` e `withBase()` (`CODE-13`).
-  - L'account Cloudflare dell'utente è a disposizione: con il worker, il dominio ed Email Routing
-    prenderà il posto di questa anteprima.
+- **Anteprima su GitHub Pages**: spenta dall'utente il 12 dic 2026 e workflow tolto; il sito è su
+  `https://robertamari.it` (vedi «Da chiudere prima del go-live»). `BASE_PATH` e `withBase()`
+  restano, se un giorno il sito servisse da una sottocartella (`CODE-13`).
 
 ## In attesa dell'utente
 
@@ -122,49 +117,19 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   anno del corso di organizzazione eventi; ente della scuola di coaching.
 - **Dettagli del laboratorio**, oggi ipotizzati (durata, materiali, spazio, costo). Il gruppo, fino a 50
   bambini, l'ha deciso l'utente il 12 dic 2026.
-- **Bozze nostre da confermare**:
-  - la descrizione per Google, riscritta nell'audit del 12 dic 2026 (151 caratteri, con il premio
-    e la zona: «Romagna e Milano»);
-  - i dati per Google che non compaiono sulla pagina: mestiere «Autrice», genere «Favola
-    illustrata», età di lettura «Dai 3 anni» (quella dell'editore);
-  - l'informativa privacy: tempo di conservazione dei messaggi (oggi 24 mesi) e fornitore di posta;
-  - la riga sopra il nome nell'apertura e la riga sotto il nome («Autrice · Letture animate e
-    laboratori per bambini»);
-  - l'introduzione, le fasi e gli obiettivi del laboratorio, che descrivono come lo conduce
-    («gioco di respiro», «in cerchio»);
-  - i testi della pagina 404 («Ti sei perso nel *bosco*?»), che stanno nel CMS;
-  - i titoli delle pagine dopo l'invio, scritti nel codice come testi d'interfaccia (`CMS-02`):
-    «Il messaggio è *partito*» con l'etichetta «Messaggio inviato», e «Il messaggio non è
-    *partito*»;
-  - i titoletti;
-  - il testo dei contatti e di Instagram, compreso il pulsante «Segui @piccolicuoriconsapevoli»;
-  - «Collaborazioni» con Ideando: etichetta, titolo, testo e testo del pulsante («Segui
-    @ideando.labart»), e le descrizioni del logo e delle 12 foto del carosello; l'invito finale a
-    scrivere a Silvia su Instagram l'ha chiesto l'utente;
-  - la scheda nell'apertura;
-  - i testi dei quattro valori;
-  - i testi di «Risorse gratuite» (titolo, testo, descrizione del PDF, testo del pulsante) e il PDF
-    «La mindfulness della lanterna», approvato dall'utente per ora;
-  - titolo, testo e descrizione dell'anteprima de «Le schede della lanterna», e i testi delle
-    schede: esercizi approvati dall'utente, da far vedere a Roberta;
-  - la frase d'apertura della biografia («Sono l'autrice de…»), la chiusa della biografia che non
-    la ripete più («…ovunque ci siano bambini e adulti pronti ad ascoltare») e la voce «Zona» nelle
-    informazioni pratiche del laboratorio, aggiunte nell'audit del 12 dic 2026 per farsi citare
-    dagli assistenti AI (`SEO-08`), approvate dall'utente;
-  - i 18 testi corretti nell'audit del 12 dic 2026 (ripetizioni e frasi zoppicanti, «fiaba» →
-    «favola»), approvati dall'utente: prima e dopo in `docs/audits/2026-12-12-sito-2.md`;
-  - i testi riscritti a dicembre su indicazione dell'utente, da far rileggere a Roberta: la
-    biografia e le tappe di «Chi sono» (Romagna, scuola statale, corso di organizzazione eventi,
-    scuola di coaching), sottotitolo, personaggi, valori, origine e nota d'acquisto del libro, il
-    testo del premio, il laboratorio (maschere e marionette, quinto obiettivo «I quattro valori
-    della lanterna»), la frase dell'apertura (`DES-08`).
+- **Bozze nostre: approvate da Roberta il 12 dic 2026** (lo ha riferito l'utente). Sono tutti i
+  testi scritti da noi: descrizione e dati per Google, informativa privacy (conservazione dei
+  messaggi 24 mesi, fornitore di posta), apertura e scheda, introduzione, fasi e obiettivi del
+  laboratorio, 404, pagine dopo l'invio, titoletti, contatti e Instagram, «Collaborazioni» con
+  Ideando, valori, «Risorse gratuite» e il PDF, «Le schede della lanterna», biografia e tappe,
+  libro, premio, e i testi corretti negli audit del 12 dic (`docs/audits/2026-12-12-sito-2.md`).
 - **Eventi** (confermati dall'utente):
   - Bologna, 13 e 15 ottobre;
   - Cornaredo, 31 ottobre, con Roberta;
   - Chieri, 7 novembre, e BREMA, 14 novembre: tolti l'11 dicembre, perché poi non si sono fatti;
   - Cattolica, 16 dicembre, alla serra di piazza del Mercato comunale: da confermare con Roberta,
     con l'indirizzo; il testo nuovo («Lettura animata de…, poi ognuno costruisce e decora la sua
-    lanterna»), approvato dall'utente il 12 dic, è da far rileggere a lei;
+    lanterna») è approvato;
   - Lanternata: 7-8, 14-15 e 21 novembre;
   - premiazione, 21 novembre.
 
@@ -248,8 +213,8 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
 4. Seguiti dell'audit del 12 dic (`docs/audits/2026-12-12-sito.md`): impaginazione a 320 px e tra
    960 e 1250 px, nota d'acquisto, ~~Event JSON-LD~~ (fatto il 12 dic), AVIF per apertura e «Chi
    sono». Newsreader resta con l'asse ottico: scelta dell'utente il 12 dic (debito noto).
-5. Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`), al posto
-   dell'anteprima GitHub Pages. L'account c'è.
+5. ~~Cloudflare (worker, dominio, Email Routing, Turnstile) con runbook (`GIT-07`)~~: fatto il
+   12 dic 2026, il sito è su `https://robertamari.it`.
 6. Pages CMS: collegare `app.pagescms.org` al repository e dare accesso a Roberta. `.pages.yml` è
    pronto e controllato da `npm run check:cms`. Ogni salvataggio di Roberta è un commit su `main`,
    quindi una pubblicazione.
@@ -327,12 +292,12 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
     arrivata nella posta in arrivo di Roberta.
   - Turnstile rifiuta i browser automatici (errore 600010): la prova del modulo dal vivo la fa una
     persona, non un agente.
-  - DMARC: è ancora il nostro `p=none` (Cloudflare proponeva `p=reject`). Se «Mostra originale»
-    sul messaggio di prova dà SPF, DKIM e DMARC PASS, passare a `p=reject` con l'ok dell'utente.
-  - poi: spegnere l'anteprima GitHub Pages (`.github/workflows/pages.yml` e Pages nelle
-    impostazioni del repository) e togliere la riga di debito `SEO-10` nel README; al lancio,
-    variabile di build `PUBLIC_SITE_INDEXABLE=true` (`SITE_URL` non serve: il predefinito è già
-    `https://robertamari.it`).
+  - email: sul messaggio di prova SPF, DKIM (dominio `robertamari.it`) e DMARC tutti PASS; DMARC
+    portato a `p=reject` dall'utente il 12 dic 2026, così nessuno può spedire fingendosi
+    `@robertamari.it`.
+  - anteprima GitHub Pages spenta dall'utente e workflow tolto il 12 dic 2026.
+  - al lancio: variabile di build `PUBLIC_SITE_INDEXABLE=true` in Workers Builds (`SITE_URL` non
+    serve: il predefinito è già `https://robertamari.it`).
 - Invio delle email (verificato sulla documentazione Cloudflare, 12 dic 2026): verso un indirizzo
   verificato l'invio è gratuito anche su Workers Free, senza quota («0 / ∞» nel pannello). Se
   l'invio non è pronto (dominio non abilitato, destinatario non verificato) il worker risponde
@@ -355,6 +320,5 @@ Direzione grafica: **«la giornata della luce»** (`DES-09`), palette dal riferi
   poter essere citato (`SEO-08`, `SEO-09`). In produzione `robots.txt` deve ammettere anche i
   crawler AI, e Cloudflare non deve bloccarli: l'opzione «Block AI bots» e il «robots.txt gestito»
   vanno lasciati spenti, da controllare nel runbook. I testi devono dire in frasi chiare chi è
-  Roberta, cosa fa, per chi e dove (bozze già proposte nell'audit del 12 dic, da far approvare a
-  Roberta). Dopo il lancio si controlla a mano che le risposte AI citino il sito per «Roberta Mari»
+  Roberta, cosa fa, per chi e dove (scritti nell'audit del 12 dic e approvati da Roberta). Dopo il lancio si controlla a mano che le risposte AI citino il sito per «Roberta Mari»
   e «Il richiamo delle lanterne».

@@ -1,11 +1,9 @@
 # Git, produzione e anteprime — `GIT-`
 
-Il repository è **pubblico**: `Matt0472/robertamari-portfolio`. Per ora il sito si pubblica come
-**anteprima su GitHub Pages** (`https://matt0472.github.io/robertamari-portfolio/`), con
-`.github/workflows/pages.yml`: statica, senza worker, quindi il modulo propone l'email diretta, e
-sempre `noindex` (decisione dell'utente, 24 nov 2026). Cloudflare, con il worker e il dominio,
-arriverà dopo. Si lavora su **`main`**, e **ogni push su `main` va online**, come ogni salvataggio di
-Roberta in Pages CMS.
+Il repository è **pubblico**: `Matt0472/robertamari-portfolio`. Il sito è su **Cloudflare**
+(`https://robertamari.it`): Workers Builds lo ricostruisce a ogni push su `main` e il worker serve
+la build e il modulo (`CODE-18`). L'anteprima su GitHub Pages è spenta dal 12 dic 2026. Si lavora su
+**`main`**, e **ogni push su `main` va online**, come ogni salvataggio di Roberta in Pages CMS.
 
 ## Commit e push
 

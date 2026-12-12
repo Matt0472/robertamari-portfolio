@@ -87,7 +87,7 @@
 
 - **CODE-13** — **Dominio**: costante `SITE_URL` in `astro.config.mjs` (override con env `SITE_URL`);
   la riga `Sitemap` di `robots.txt` si ricava da lì (`src/pages/robots.txt.ts`). **Sottocartella**:
-  env `BASE_PATH` (radice per default, `/robertamari-portfolio` nell'anteprima GitHub Pages); ogni
+  env `BASE_PATH` (radice per default; serve solo per una build in una sottocartella); ogni
   percorso interno assoluto passa da `withBase()` in `src/lib/paths.ts`, mai scritto a mano come `"/…"`.
 - **CODE-14** — **Indicizzabilità**: un solo flag di build, `PUBLIC_SITE_INDEXABLE` (`SEO-10`).
 - **CODE-15** — **Segreti**: `TURNSTILE_SECRET` solo con `wrangler secret put` in produzione e in

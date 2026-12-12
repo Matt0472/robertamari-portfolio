@@ -3,11 +3,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { excludedPages } from './src/lib/indexing.ts';
 
-// Public address of the site; SITE_URL overrides it, as the GitHub Pages preview does (CODE-13).
+// Public address of the site; SITE_URL overrides it for a build served elsewhere (CODE-13).
 const SITE_URL = process.env.SITE_URL ?? 'https://robertamari.it';
 
-// Sub-folder the site is served from: "/" on its own domain, "/<repository>" for the GitHub Pages
-// preview (set by the workflow in .github/workflows/pages.yml). Internal links use src/lib/paths.ts.
+// Sub-folder the site is served from: "/" on its own domain; BASE_PATH sets another one for a build
+// served under a path. Internal links use src/lib/paths.ts.
 const BASE_PATH = process.env.BASE_PATH ?? '/';
 const basePrefix = BASE_PATH.replace(/\/$/, '');
 
